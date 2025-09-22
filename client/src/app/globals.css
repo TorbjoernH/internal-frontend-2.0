@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme {
+  /* Color */
+  --color-*: initial;
+  --color-offwhite-primary: oklch(0.9461 0 0);
+  --color-white: oklch(1 0 0);
+  --color-offblack-secondary: oklch(0.2178 0 0);
+  --color-lightblack: oklch(0.3116 0.0015 197.07);
+  --color-textlightblack: oklch(0.6068 0.0015 197.07);
+  --color-green-tertiary: oklch(0.7138 0.1577 161.15);
+  --color-green-trailblaze: oklch(0.8704 0.1928 160.99);
+
+  /*Fonte Size*/
+  --text-*: initial;
+  --text-h1size: clamp(3.0518rem, 2.8114rem + 0.8361vw, 3.8147rem);
+  --text-h2size: clamp(2.4414rem, 2.2491rem + 0.6689vw, 3.0518rem);
+  --text-h3size: clamp(1.9531rem, 1.7993rem + 0.5351vw, 2.4414rem);
+  --text-h4size: clamp(1.5625rem, 1.4394rem + 0.4281vw, 1.9531rem);
+  --text-h5size: clamp(1.25rem, 1.1515rem + 0.3425vw, 1.5625rem);
+  --text-h6size: clamp(1rem, 0.9212rem + 0.274vw, 1.25rem);
+  --text-bodysize: clamp(0.8rem, 0.737rem + 0.2192vw, 1rem);
+
+  /*Fonte Family*/
+  --font-*: initial;
+  --font-playfairdisplay: "Playfair Display", serif;
+  --font-opensans: "Open Sans", sans-serif;
+
+  /* Font Weight */
+  --font-normal: 400;
+  --font-semibold: 600;
+  --font-extrabold: 800;
+  --font-black: 900;
+
+  /* Padding and Margins */
+  --spacing-*: initial;
+  --spacing-0_5rem: clamp(0.5rem, 0.4606rem + 0.137vw, 0.625rem);
+  --spacing-1rem: clamp(1rem, 0.9212rem + 0.274vw, 1.25rem);
+  --spacing-1_5rem: clamp(1.5rem, 1.3818rem + 0.411vw, 1.875rem);
+  --spacing-2rem: clamp(2rem, 1.8425rem + 0.5479vw, 2.5rem);
+  --spacing-3rem: clamp(3rem, 2.7637rem + 0.8219vw, 3.75rem);
+  --spacing-4rem: clamp(4rem, 3.6849rem + 1.0959vw, 5rem);
+  --spacing-6rem: clamp(6rem, 5.5274rem + 1.6438vw, 7.5rem);
+}
+
+
+
+@layer base {
+  /* default styling */
+  /* (any base styles, e.g. heading, paragraphs, images - it is modified normalize.css */
+  * {
+    font-family: var(--font-opensans);
+  }
+  main {
+    display: grid;
+    grid-template-columns: minmax(2rem, 2fr) minmax(0, 1200px) minmax(2rem, 2fr);
+    grid-template-rows: auto 1fr;
+  }
+  main > *:not(.fullbleed) {
+    grid-column: 2;
+  }
+  .fullbleed {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: subgrid;
+
+    > * {
+      grid-column: 2;
+    }
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: "DM Sans", Helvetica, sans-serif;
+  }
+
+  /* Default */
+  h1 {
+    font-size: var(--text-h1size);
+  }
+  h2 {
+    font-size: var(--text-h2size);
+  }
+  h3 {
+    font-size: var(--text-h3size);
+  }
+  strong {
+    color: var(--color-green-tertiary);
+  }
+  p {
+    font-size: var(--text-bodysize);
+  }
+  a {
+    font-size: var(--text-h6size);
+    font-weight: var(--font-semibold);
+  }
+}
+
+
