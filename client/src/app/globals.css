@@ -101,6 +101,10 @@
     font-size: var(--text-h6size);
     font-weight: var(--font-semibold);
   }
+
+  input, select {
+    padding: 0.5rem;
+  }
 }
 
 
