@@ -1,7 +1,6 @@
 const StudentInfo = () => {
-    console.log("Ahhhh");
     return ( 
-        <p>StudentInffffo</p>
+        <p>StudentInfo</p>
      );
 }
  
