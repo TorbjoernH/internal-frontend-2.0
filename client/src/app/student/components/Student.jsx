@@ -1,4 +1,4 @@
-import StudentInfo from "./studentinfo/StudentInfo";
+import StudentInfo from "../(pages)/information/StudentInfo";
 
 const Student = () => {
     return ( 

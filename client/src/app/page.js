@@ -1,5 +1,5 @@
 import Image from "next/image";
-import StudentInfo from "./student/components/studentinfo/StudentInfo";
+import StudentInfo from "./student/(pages)/information/StudentInfo";
 import StudentBody from "./components/StudentBody";
 import Header from "./(global)/components/Header";
 
