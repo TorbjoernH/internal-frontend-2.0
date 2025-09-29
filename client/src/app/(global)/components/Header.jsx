@@ -1,4 +1,5 @@
 import Link from "next/link";
+import logo from "../../../assets/Logo gennemsigtig hvid tekst.png";
 import Image from "next/image";
 
 const Header = () => {
@@ -6,7 +7,7 @@ const Header = () => {
         <header className="fullbleed flex items-center justify-between text-white bg-offblack-secondary" >
             <Link href="/" target={"_blank"} rel={"noreferrer"} className="">
                 <Image 
-                    src="/assets/Logo gennemsigtig hvid tekst.png"
+                    src={logo}
                     alt="Trailblaze logo"
                     width={100}
                     height={100}

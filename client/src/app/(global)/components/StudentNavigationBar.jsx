@@ -2,15 +2,13 @@ import Link from "next/link";
 
 const StudentNavigationBar = ({ categories }) => {
   return (
-    <div>
-      <ul className="fullbleed flex items-center justify-around">
-        {categories.map((category) => (
-          <li key={category.name}>
-            <Link href={category.path}>{category.title}</Link>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <ul className="fullbleed flex items-center justify-around">
+      {categories.map((category) => (
+        <li key={category.name} >
+          <Link href={category.path} className="hover:text-green-tertiary">{category.title}</Link>
+        </li>
+      ))}
+    </ul>
   );
 };
 
