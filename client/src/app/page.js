@@ -6,10 +6,10 @@ export default function Home() {
   const sampleStudent = SampleStudents;
 
   return (
-    <main>
+    <>
       <Header />
-      <div className="bg-offblack-secondary grid w-full justify-self-center p-1rem gap-0.5rem">
-        <div className="grid grid-cols-[4fr_1fr_1fr] gap-x-0.5rem">
+      <main className="bg-offblack-secondary grid w-full justify-self-center p-1rem gap-0.5rem">
+        <section className="grid grid-cols-[4fr_1fr_1fr] gap-x-0.5rem">
           <input
             type="search"
             placeholder="SØG EFTER STUDERENDE"
@@ -22,25 +22,37 @@ export default function Home() {
           <button className="bg-white hover:bg-offwhite-primary hover:cursor-pointer">
             +
           </button>
-        </div>
-
-        <div className="grid grid-cols-[1fr_7fr_2fr_2fr] gap-x-0.5rem">
-          <h4 className="bg-white p-0.5rem">ID</h4>
-          <h4 className="bg-white p-0.5rem">NAVN</h4>
-          <h4 className="bg-white p-0.5rem">STATUS</h4>
-          <h4 className="bg-white p-0.5rem">STATUS LØN</h4>
-        </div>
-
-        {sampleStudent.map((student) => (
-          <StudentRow
-            key={student.id}
-            id={student.id}
-            name={student.name}
-            status={student.status}
-            salaryStatus={student.salaryStatus}
-          />
-        ))}
-      </div>
-    </main>
+        </section>
+        <table className=" gap-x-0.5rem">
+          <thead className="grid grid-cols-[4fr_1fr_1fr] grid-rows-1">
+            <tr className=" grid grid-cols-subgrid *:col-span-1 ">
+              <th>
+                <h4 className="bg-white p-0.5rem">ID</h4>
+              </th>
+              <th>
+                <h4 className="bg-white p-0.5rem">NAVN</h4>
+              </th>
+              <th>
+                <h4 className="bg-white p-0.5rem">STATUS</h4>
+              </th>
+              <th>
+                <h4 className="bg-white p-0.5rem">STATUS LØN</h4>
+              </th>
+            </tr>
+          </thead>
+        </table>
+        <ul>
+          {sampleStudent.map((student) => (
+            <StudentRow
+              key={student.id}
+              id={student.id}
+              name={student.name}
+              status={student.status}
+              salaryStatus={student.salaryStatus}
+            />
+          ))}
+        </ul>
+      </main>
+    </>
   );
 }
