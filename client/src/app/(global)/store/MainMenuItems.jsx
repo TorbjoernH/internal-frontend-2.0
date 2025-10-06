@@ -4,7 +4,6 @@ export const MainMenuItems = [
     {name: "skills", title: "Kompetencer", path: "/student/skills"},
     {name: "hours", title: "Timer", path: "/student/hours"},
     {name: "documents", title: "Dokumenter", path: "/student/documents"}
-    
 ]
 
 return MainMenuItems;
