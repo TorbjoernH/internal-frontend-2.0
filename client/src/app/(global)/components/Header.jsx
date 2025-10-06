@@ -4,7 +4,7 @@ import Image from "next/image";
 
 const Header = () => {
     return ( 
-        <header className="fullbleed flex items-center justify-between text-white bg-offblack-secondary" >
+        <header className="fullbleed flex items-center justify-between text-white bg-offblack-secondary p-0.5rem" >
             <Link href="/" target={"_blank"} rel={"noreferrer"} className="">
                 <Image 
                     src={logo}

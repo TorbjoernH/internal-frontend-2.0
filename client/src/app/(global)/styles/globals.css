@@ -59,7 +59,7 @@
   }
   main {
     display: grid;
-    grid-template-columns: minmax(2rem, 2fr) minmax(0, 1200px) minmax(2rem, 2fr);
+    grid-template-columns: minmax(2rem, 2fr) minmax(0, 8fr) minmax(2rem, 2fr);
     grid-template-rows: auto 1fr;
   }
   main > *:not(.fullbleed) {
