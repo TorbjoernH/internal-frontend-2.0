@@ -1,27 +1,28 @@
-const InputField = ({type, id, title, placeholder, size}) => {
+const InputField = ({type, id, title, placeholder, size, row}) => {
     let boxSize = "";
     switch (size) {
         case "xs":
-            boxSize = "col-span-1";
+            boxSize = "md:col-span-1";
             break;
         case "s":
-            boxSize = "col-span-2";
+            boxSize = "md:col-span-2";
             break;
         case "m":
-            boxSize = "col-span-3";
+            boxSize = "md:col-span-3";
             break;
         case "l":
-            boxSize = "col-span-4";
+            boxSize = "md:col-span-4";
             break;
         default:
-            boxSize = "col-span-2";
+            boxSize = "md:col-span-2";
             break;
     }
     return (
 
-        <div className={`flex flex-col ${boxSize} `}>
+        <div className={`flex flex-col ${boxSize} row-start-${row}`}>
             <label htmlFor={id}>{title}</label>
             <input 
+                className="border-solid border-2 h-2.5rem"
                 type={type} 
                 placeholder={placeholder} 
                 id={id}
