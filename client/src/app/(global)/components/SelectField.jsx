@@ -22,7 +22,7 @@ const SelectField = ({id, title, size, options}) => {
         <div className={`flex flex-col ${boxSize} h-auto`}>
             <label htmlFor={id}>{title}</label>
             <select 
-                className="border-solid border-2 min-h-[2.5rem]" 
+                className="border-solid border-2 min-h-[2.5rem] bg-offwhite-primary" 
                 id={id}
             >
                 {options.map((option) => (

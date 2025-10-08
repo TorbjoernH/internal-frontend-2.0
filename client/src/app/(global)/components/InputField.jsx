@@ -13,6 +13,9 @@ const InputField = ({type, id, title, placeholder, size, row}) => {
         case "l":
             boxSize = "md:col-span-4";
             break;
+        case "xl":
+            boxSize = "md:col-span-8";
+            break;
         default:
             boxSize = "md:col-span-2";
             break;
@@ -20,13 +23,21 @@ const InputField = ({type, id, title, placeholder, size, row}) => {
     return (
 
         <div className={`flex flex-col ${boxSize} row-start-${row}`}>
-            <label htmlFor={id}>{title}</label>
-            <input 
-                className="border-solid border-2 h-2.5rem"
-                type={type} 
-                placeholder={placeholder} 
-                id={id}
-            />
+            <label htmlFor={id} className="font-bold">{title}</label>
+            {
+                type === "textarea" ? 
+                <textarea
+                    className="border-solid border-2 h-2.5rem p-0.5rem "
+                    placeholder={placeholder} 
+                    id={id}
+                />
+                : <input 
+                    className="border-solid border-2 h-2.5rem bg-offwhite-primary rounded-sm"
+                    type={type} 
+                    placeholder={placeholder} 
+                    id={id}
+                /> 
+            }
         </div>
     )
 }
