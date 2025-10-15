@@ -8,6 +8,13 @@ export default function General({ params }) {
   const mainMenuItems = MainMenuItems;
   const sideMenuItems = ApplicationMenuItems;
 
+
+  /*
+    - Motiveret ansøgning
+    - Linkedin profil
+    - Status
+    - Download CV
+  */ 
   return (
     <main>
       <Header />

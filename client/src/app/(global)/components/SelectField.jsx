@@ -18,7 +18,6 @@ const SelectField = ({id, title, size, options}) => {
             break;
     }
     return (
-
         <div className={`flex flex-col ${boxSize} h-auto`}>
             <label htmlFor={id}>{title}</label>
             <select 
@@ -26,7 +25,7 @@ const SelectField = ({id, title, size, options}) => {
                 id={id}
             >
                 {options.map((option) => (
-                    <option>{option}</option>
+                    <option key={option}>{option}</option>
                 ))}        
             </select>
         </div>

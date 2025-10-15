@@ -18,7 +18,7 @@ export default function StandardInfo({ params }) {
         <InputField type={"text"} id={"last-name"} placeholder={"Efternavn"} title={"Efternavn"} size={"s"}/>
 
         <InputField type={"date"} id={"birthday"} placeholder={""} title={"Fødselsdag"} size={"s"}/>
-        <SelectField id={"gender"} title={"Køn"} size={"s"} options={["Mand", "Kvinde", "Andet"]}/>
+        <InputField type={"select"} id={"gender"} title={"Køn"} size={"s"} options={["Mand", "Kvinde", "Andet"]}/>
 
         <InputField type={"text"} id={"address"} placeholder={"Adresse"} title={"Adresse"} size={"l"}/>
         <InputField type={"text"} id={"city"} placeholder={"By"} title={"By"} size={"s"}/>

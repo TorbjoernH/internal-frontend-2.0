@@ -1,4 +1,4 @@
-const InputField = ({type, id, title, placeholder, size, row}) => {
+const InputField = ({type, id, title, placeholder = "", size, options = []}) => {
     let boxSize = "";
     switch (size) {
         case "xs":
@@ -21,25 +21,46 @@ const InputField = ({type, id, title, placeholder, size, row}) => {
             break;
     }
     return (
-
-        <div className={`flex flex-col ${boxSize} row-start-${row}`}>
+        
+        <div className={`flex flex-col ${boxSize}`}>
             <label htmlFor={id} className="font-bold">{title}</label>
-            {
-                type === "textarea" ? 
-                <textarea
-                    className="border-solid border-2 h-2.5rem p-0.5rem "
-                    placeholder={placeholder} 
-                    id={id}
-                />
-                : <input 
-                    className="border-solid border-2 h-2.5rem bg-offwhite-primary rounded-sm"
-                    type={type} 
-                    placeholder={placeholder} 
-                    id={id}
-                /> 
-            }
+            { renderInput(type, id, placeholder, options) }
         </div>
     )
+}
+
+
+function renderInput(type, id, placeholder, options) {
+    switch (type) {
+        case "textarea":
+            return (
+                <textarea
+                className="border-solid border-2 h-2.5rem p-0.5rem rounded-sm"
+                placeholder={placeholder} 
+                id={id}
+                />
+            )
+        case "select":
+            return (
+                <select 
+                    className="border-solid border-2 min-h-[2.5rem] bg-offwhite-primary" 
+                    id={id}
+                    >
+                    {options.map((option) => (
+                        <option key={option}>{option}</option>
+                ))}        
+                </select>
+            )
+        default:
+            return (
+                <input 
+                className="border-solid border-2 h-2.5rem bg-offwhite-primary rounded-sm"
+                type={type} 
+                placeholder={placeholder} 
+                id={id}
+                />
+            )
+    }
 }
 
 export default InputField;
