@@ -1,4 +1,4 @@
-const InputField = ({type, id, title, placeholder = "", size, options = []}) => {
+const InputField = ({type, id, title, placeholder = "", size, options = [], otherCSS}) => {
     let boxSize = "";
     switch (size) {
         case "xs":
@@ -14,6 +14,9 @@ const InputField = ({type, id, title, placeholder = "", size, options = []}) => 
             boxSize = "md:col-span-4";
             break;
         case "xl":
+            boxSize = "md:col-span-5";
+            break;
+        case "2xl":
             boxSize = "md:col-span-8";
             break;
         default:
@@ -30,19 +33,19 @@ const InputField = ({type, id, title, placeholder = "", size, options = []}) => 
 }
 
 
-function renderInput(type, id, placeholder, options) {
+function renderInput(type, id, placeholder, options, otherCSS) {
     switch (type) {
         case "textarea":
             return (
                 <textarea
-                className="input h-6rem"
+                className={`input h-6rem ${otherCSS}`}
                 placeholder={placeholder} 
                 id={id}
                 />
             )
         case "select":
             return (
-                <select className="input" id={id}>
+                <select className={`input ${otherCSS}`} id={id}>
                     {options.map((option) => (
                         <option key={option}>{option}</option>
                     ))}        
