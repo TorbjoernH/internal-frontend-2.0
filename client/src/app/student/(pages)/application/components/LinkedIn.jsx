@@ -9,10 +9,9 @@ const LinkedIn = () => {
 
     const [url, setUrl] = useState("https://localhost:3000");
 
-    const UpdateLinkedIn = (event) => {
-        let anchor = event.target.value;
-        if (anchor !== "" && anchor.includes("www.linkedin.com")) {
-
+    const updateLinkedIn = (event) => {
+        let anchor = event.target.value.trim();
+        if (anchor !== "" && anchor.includes("linkedin.com")) {
             if (!/^https?:\/\//i.test(anchor)) {
                 anchor = "https://" + anchor;
             }
@@ -26,9 +25,9 @@ const LinkedIn = () => {
     return <div className="flex flex-col col-span-5">
         <label htmlFor="linkedIn-link" className="font-bold">LinkedIn profil</label>
         <div className="flex flex-row gap-0.5rem">
-            <input type="text" id="linkedIn-link" placeholder="LinkedIn profil" className="input w-full" onChange={UpdateLinkedIn}/>
+            <input type="text" id="linkedIn-link" placeholder="LinkedIn profil" className="input w-full" onChange={updateLinkedIn}/>
             <Link href={url} target="_blank">
-                <Image src={linkedInLogo} alt="LinkedIn" height={40} className="h-3.5rem"/>
+                <Image src={linkedInLogo} alt="LinkedIn" height={40}/>
             </Link>
         </div>
     </div>
