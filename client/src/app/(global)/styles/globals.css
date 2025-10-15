@@ -75,6 +75,25 @@
     }
   }
 
+  .content-grid {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 1.5rem;
+    padding: 1.5rem;
+    grid-auto-rows: min-content;
+    grid-auto-flow: row;
+    /* grid grid-cols-8 auto-rows-min grid-flow-row p-1.5rem gap-1.5rem */
+  }
+
+  .input {
+    border-width: 2px;
+    border-style: solid;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-offwhite-primary);
+    height: 2.5rem;
+    /* border-solid border-2 h-2.5rem bg-offwhite-primary rounded-sm */
+  }
+
   body {
     background: var(--background);
     color: var(--foreground);

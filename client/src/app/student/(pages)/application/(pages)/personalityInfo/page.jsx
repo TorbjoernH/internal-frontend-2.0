@@ -12,7 +12,7 @@ export default function PersonalityInfo({ params }) {
     <main>
       <Header />
       <StudentNavigationBar categories={mainMenuItems} />
-      <form className="grid grid-cols-8 auto-rows-min gap-6rem p-1.5rem">
+      <form className="content-grid gap-6rem">
         <InputField type={"textarea"} id={"workplace-offer"} title={"De vigtigste ting som arbejdspladsen skal tilbyde"} placeholder={"De vigtigste ting som arbejdspladsen skal tilbyde skrevet af den studerende"} size={"xl"}/>
         <InputField type={"textarea"} id={"preferred-work-method"} title={"Foretrukken arbejdsmåde på en arbejdsplads"} placeholder={"Foretrukken arbejdsmåde på en arbejdsplads skrevet af den studerende"} size={"xl"}/>
         <InputField type={"textarea"} id={"other"} title={"Andre relevanter personlighedsinformationer"} placeholder={"Andre relevanter personlighedsinformationer skrevet af den studerende"} size={"xl"}/>

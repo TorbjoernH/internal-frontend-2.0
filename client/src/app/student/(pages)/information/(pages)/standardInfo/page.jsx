@@ -13,7 +13,7 @@ export default function StandardInfo({ params }) {
     <main>
       <Header />
       <StudentNavigationBar categories={mainMenuItems} />
-      <form className="grid grid-cols-8 auto-rows-min grid-flow-row p-1.5rem gap-1.5rem">
+      <form className="content-grid">
         <InputField type={"text"} id={"first-name"} placeholder={"Fornavn"} title={"Fornavn"} size={"s"}/>
         <InputField type={"text"} id={"last-name"} placeholder={"Efternavn"} title={"Efternavn"} size={"s"}/>
 

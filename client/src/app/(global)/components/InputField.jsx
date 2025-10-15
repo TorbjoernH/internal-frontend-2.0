@@ -35,26 +35,23 @@ function renderInput(type, id, placeholder, options) {
         case "textarea":
             return (
                 <textarea
-                className="border-solid border-2 h-2.5rem p-0.5rem rounded-sm"
+                className="input h-6rem"
                 placeholder={placeholder} 
                 id={id}
                 />
             )
         case "select":
             return (
-                <select 
-                    className="border-solid border-2 min-h-[2.5rem] bg-offwhite-primary" 
-                    id={id}
-                    >
+                <select className="input" id={id}>
                     {options.map((option) => (
                         <option key={option}>{option}</option>
-                ))}        
+                    ))}        
                 </select>
             )
         default:
             return (
                 <input 
-                className="border-solid border-2 h-2.5rem bg-offwhite-primary rounded-sm"
+                className="input"
                 type={type} 
                 placeholder={placeholder} 
                 id={id}
