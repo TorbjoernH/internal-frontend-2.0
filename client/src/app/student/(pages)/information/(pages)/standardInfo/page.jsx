@@ -30,7 +30,7 @@ export default function StandardInfo({ params }) {
 
         <InputField type={"text"} id={"education-id"} placeholder={"Uddannelses ID"} title={"Uddannelses ID"} size={"s"}/>
         <InputField type={"number"} id={"semester"} placeholder={"Semester"} title={"Semester"} size={"s"}/>
-        <InputField type={"checkbox"} id={"has-car"} placeholder={""} title={"Har de bil?"} size={"s"}/>
+        <InputField type={"checkbox"} id={"has-car"} title={"Har de bil?"} size={"s"}/>
         <InputField type={"number"} id={"transport-range"} placeholder={"Transportvillighed"} title={"Transportvillighed"} size={"s"}/>
       </form>
       

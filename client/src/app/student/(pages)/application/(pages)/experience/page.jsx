@@ -1,3 +1,5 @@
+"use client"
+
 import Header from "@/app/(global)/components/Header";
 import { MainMenuItems } from "@/app/(global)/store/MainMenuItems";
 import { ApplicationMenuItems } from "../../ApplicationMenuItems";
@@ -15,9 +17,15 @@ export default function Experience({ params }) {
       <div className="flex flex-col p-1.5rem gap-1.5rem">
         <WorkExperience/>
         <WorkExperience/>
-        <button className="border-2 h">Tilføj Erfaring</button>
+        <button className="border-2 h" onClick={() => {
+          <WorkExperience/>
+        }}>Tilføj Erfaring</button>
       </div>
       <StudentNavigationBar categories={sideMenuItems} sidebar={true} />
     </main>
   );
+}
+
+function addExperience() {
+
 }

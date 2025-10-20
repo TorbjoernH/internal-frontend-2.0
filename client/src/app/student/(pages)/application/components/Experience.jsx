@@ -7,7 +7,13 @@ const WorkExperience = () => {
         <InputField type={"text"} id={"experience-company"} title={"Virksomhedens navn"} placeholder="Virksomhedens navn" size={"l"}/>
         <InputField type={"date"} id={"experience-start"} title={"Start dato"} size={"s"}/>
         <InputField type={"date"} id={"experience-end"} title={"Slut dato"} size={"s"}/>
+        
+        <button className="col-start-8 border-2 hover:bg-textlightblack" onClick={removeExperience}>Fjern Erfaring</button>
     </form>
+}
+
+function removeExperience () {
+
 }
 
 export default WorkExperience;

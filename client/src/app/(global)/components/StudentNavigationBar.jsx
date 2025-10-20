@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SaveButton from "./SaveButton";
 
 const StudentNavigationBar = ({ categories , sidebar = false}) => {
   return (
@@ -8,7 +9,10 @@ const StudentNavigationBar = ({ categories , sidebar = false}) => {
         <li key={category.name} >
           <Link href={category.path} className="hover:text-green-tertiary">{category.title}</Link>
         </li>
-      ))}
+      ))
+    }
+    {sidebar && (<SaveButton saved={false}/>)}
+    
     </ul>
   );
 };
