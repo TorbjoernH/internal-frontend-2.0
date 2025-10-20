@@ -1,4 +1,4 @@
-const InputField = ({type, id, title, placeholder = "", size, options = [], otherCSS}) => {
+const InputField = ({type, id, title, placeholder = "", size, options = [], otherCSS = ""}) => {
     let boxSize = "";
     switch (size) {
         case "xs":
@@ -25,7 +25,7 @@ const InputField = ({type, id, title, placeholder = "", size, options = [], othe
     }
     return (
         
-        <div className={`flex flex-col ${boxSize}`}>
+        <div className={`flex flex-col ${boxSize} ${otherCSS}`}>
             <label htmlFor={id} className="font-bold">{title}</label>
             { renderInput(type, id, placeholder, options) }
         </div>
@@ -33,19 +33,19 @@ const InputField = ({type, id, title, placeholder = "", size, options = [], othe
 }
 
 
-function renderInput(type, id, placeholder, options, otherCSS) {
+function renderInput(type, id, placeholder, options) {
     switch (type) {
         case "textarea":
             return (
                 <textarea
-                className={`input h-6rem ${otherCSS}`}
+                className={`input h-full`}
                 placeholder={placeholder} 
                 id={id}
                 />
             )
         case "select":
             return (
-                <select className={`input ${otherCSS}`} id={id}>
+                <select className={`input`} id={id}>
                     {options.map((option) => (
                         <option key={option}>{option}</option>
                     ))}        
