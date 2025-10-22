@@ -1,6 +1,6 @@
 "use client"
 
-const SaveButton = ({saved, onClick, type }) => {
+const SaveButton = ({saved = true, onClick, type }) => {
   return (
     <button
       onClick={onClick}
