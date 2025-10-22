@@ -1,9 +1,10 @@
 "use client"
 
-const SaveButton = ({ buttonName, saved, onClick }) => {
+const SaveButton = ({saved, onClick, type }) => {
   return (
     <button
       onClick={onClick}
+      type={type}
       className={
         saved
           ? "w-full h-4rem mt-6rem whitespace-nowrap px-1rem py-[0.32rem] border-4 border-callToAction rounded-xs font-bold text-h5size text-callToAction opacity-40 border-green-tertiary hover:text-green-tertiary hover:animate-smoothHover hover:cursor-pointer"
