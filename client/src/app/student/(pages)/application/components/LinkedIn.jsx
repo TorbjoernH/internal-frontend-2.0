@@ -5,9 +5,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
 
-const LinkedIn = () => {
+const LinkedIn = ({id, value, onChange}) => {
 
-    const [url, setUrl] = useState("https://localhost:3000");
+    //const [url, setUrl] = useState("https://localhost:3000");
 
     const updateLinkedIn = (event) => {
         let anchor = event.target.value.trim();
@@ -15,9 +15,9 @@ const LinkedIn = () => {
             if (!/^https?:\/\//i.test(anchor)) {
                 anchor = "https://" + anchor;
             }
-            setUrl(anchor);
+            onChange?.(id, anchor);
         } else {
-            setUrl("#");
+            onChange?.(id, "");
             console.log("Ugyldigt link");
         }
     }
@@ -26,7 +26,7 @@ const LinkedIn = () => {
         <label htmlFor="linkedIn-link" className="font-bold">LinkedIn profil</label>
         <div className="flex flex-row gap-0.5rem">
             <input type="text" id="linkedIn-link" placeholder="LinkedIn profil" className="input w-full" onChange={updateLinkedIn}/>
-            <Link href={url} target="_blank">
+            <Link href={value || "#"} target="_blank">
                 <Image src={linkedInLogo} alt="LinkedIn" height={40}/>
             </Link>
         </div>
