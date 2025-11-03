@@ -16,6 +16,7 @@
   --color-textlightblack: oklch(0.6068 0.0015 197.07);
   --color-green-tertiary: oklch(0.7138 0.1577 161.15);
   --color-green-trailblaze: oklch(0.8704 0.1928 160.99);
+  --color-red: oklch(0.6597 0.1593 23.79);
 
   /*Fonte Size*/
   --text-*: initial;
