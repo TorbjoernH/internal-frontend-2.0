@@ -1,28 +1,8 @@
 import StudentRow from "./StudentRow";
-
-const students = [
-    {
-        id: 0,
-        name: "Helt Stor Bjørn Ad",
-        status: "ANSØGT",
-        salaryStatus: "IGANGVÆRENDE"        
-    },
-    {
-        id: 1,
-        name: "Navn nummer 2",
-        status: "AFVIST",
-        salaryStatus: "N/A"        
-    },
-    {
-        id: 2,
-        name: "Daniel?",
-        status: "SAMTALE",
-        salaryStatus: "N/A"    
-    }
-];
-
+import { SampleStudents } from "../(global)/store/SampleStudents";
 
 const StudentBody = () => {
+    const students = SampleStudents;
     return ( 
         <div className="bg-offblack-secondary grid w-full justify-self-center p-1rem gap-0.5rem" >
             <div className="grid grid-cols-[4fr_1fr_1fr] gap-x-0.5rem">
