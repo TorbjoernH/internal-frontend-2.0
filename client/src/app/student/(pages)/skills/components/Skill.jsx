@@ -16,7 +16,7 @@ const Skill = ({title, level, selected}) => {
         :
         <>
             <select className="flex items-center justify-center w-4rem h-3rem text-h5size bg-offblack-secondary rounded-sm text-white text-center">
-                <option >1</option>
+                <option>1</option>
                 <option>2</option>
                 <option>3</option>
                 <option>4</option>
