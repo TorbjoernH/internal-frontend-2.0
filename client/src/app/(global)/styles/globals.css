@@ -74,9 +74,6 @@
     > * {
       grid-column: 2;
     }
-    .sidebar {
-      grid-column: 3;
-    }
   }
 
   .content-grid {
