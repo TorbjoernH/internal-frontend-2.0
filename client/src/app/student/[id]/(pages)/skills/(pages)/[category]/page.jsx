@@ -1,0 +1,23 @@
+import Header from "@/app/(global)/components/Header";
+import { getMainMenuItems } from "@/app/(global)/store/MainMenuItems";
+import { getSkillMenuItems } from "../../SkillMenuItems";
+import StudentNavigationBar from "@/app/(global)/components/StudentNavigationBar";
+import { SampleSkills } from "../../SampleSkills";
+import SkillList from "../../components/SkillList";
+
+
+
+export default async function SkillCategory ({params}) {
+    const { id, category } = await params;
+    const mainMenuItems = getMainMenuItems(id);
+    const sideMenuItems = getSkillMenuItems(id);
+    const skills = SampleSkills.filter((skill) => skill.tags.includes(category));
+    return (
+        <main>
+            <Header/>
+            <StudentNavigationBar categories={mainMenuItems}/>
+            <SkillList category={skills} selected={true}/>
+            <StudentNavigationBar categories={sideMenuItems} sidebar={true}/>
+        </main>
+    )
+}

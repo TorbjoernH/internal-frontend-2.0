@@ -4,7 +4,7 @@ import { getSkillMenuItems } from "../../SkillMenuItems";
 import StudentNavigationBar from "@/app/(global)/components/StudentNavigationBar";
 import InputField from "@/app/(global)/components/InputField";
 import Skill from "../../components/Skill";
-import SkillList from "./SkillList";
+import AddSkillList from "./AddSkillList";
 
 
 
@@ -17,7 +17,7 @@ export default async function AddSkill ({params}) {
         <main>
             <Header/>
             <StudentNavigationBar categories={mainMenuItems}/>
-            <SkillList sideMenuItems={sideMenuItems}/>
+            <AddSkillList sideMenuItems={sideMenuItems}/>
         </main>
     )
 }

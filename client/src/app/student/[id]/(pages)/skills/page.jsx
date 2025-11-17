@@ -3,6 +3,8 @@ import { getMainMenuItems } from "@/app/(global)/store/MainMenuItems";
 import { SkillMenuItems } from "./SkillMenuItems";
 import StudentNavigationBar from "../../../../(global)/components/StudentNavigationBar";
 
+
+
 export default function Skills({ params }) {
   const { id } = params;
   const mainMenuItems = getMainMenuItems(id);
