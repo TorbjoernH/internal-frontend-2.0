@@ -1,14 +1,15 @@
 import Header from "@/app/(global)/components/Header";
-import StudentNavigationBar from "@/app/(global)/components/StudentNavigationBar";
 import { getMainMenuItems } from "@/app/(global)/store/MainMenuItems";
 import { getSkillMenuItems } from "../../SkillMenuItems";
+import StudentNavigationBar from "@/app/(global)/components/StudentNavigationBar";
 import InputField from "@/app/(global)/components/InputField";
 import Skill from "../../components/Skill";
+import SkillList from "./SkillList";
 
 
 
-export default function AddSkill ({params}) {
-    const { id } = params;
+export default async function AddSkill ({params}) {
+    const { id } = await params;
     const mainMenuItems = getMainMenuItems(id);
     const sideMenuItems = getSkillMenuItems(id);
 
@@ -16,31 +17,7 @@ export default function AddSkill ({params}) {
         <main>
             <Header/>
             <StudentNavigationBar categories={mainMenuItems}/>
-            <div>
-
-                <div className="content-grid">
-                    <InputField type={"search"} id={"skillSearch"} size={"l"}/>
-                    <InputField type={"select"} size={"s"}/>
-                    <InputField type={"select"} size={"s"}/>
-                </div>
-                <div className="grid grid-cols-2 gap-1rem">
-                    <Skill title={"Uvalgt Færdighed"} selected={false}/>
-                    <Skill title={"Uvalgt Færdighed"} selected={false}/>
-                    <Skill title={"Uvalgt Færdighed"} selected={false}/>
-                    <Skill title={"Uvalgt Færdighed"} selected={false}/>
-                    <Skill title={"Uvalgt Færdighed"} selected={false}/>
-                    <Skill title={"Uvalgt Færdighed"} selected={false}/>
-                    <Skill title={"Uvalgt Færdighed"} selected={false}/>
-                    <Skill title={"Uvalgt Færdighed"} selected={false}/>
-                    <Skill title={"Uvalgt Færdighed"} selected={false}/>
-                    <Skill title={"Uvalgt Færdighed"} selected={false}/>
-                    <Skill title={"Uvalgt Færdighed"} selected={false}/>
-                    <Skill title={"Uvalgt Færdighed"} selected={false}/>
-                    <Skill title={"Uvalgt Færdighed"} selected={false}/>
-                    <Skill title={"Valgt Færdighed"} level={"4"} selected={true}/>
-                </div>
-            </div>
-            <StudentNavigationBar categories={sideMenuItems} sidebar={true} showButton={false}/>
+            <SkillList sideMenuItems={sideMenuItems}/>
         </main>
     )
 }
