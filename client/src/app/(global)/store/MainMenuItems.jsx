@@ -1,9 +1,9 @@
-export const MainMenuItems = [
-    {name: "info", title: "Information", path: "/student/information/standardInfo"},
-    {name: "application", title: "Ansøgning", path: "/student/application/general"},
-    {name: "skills", title: "Kompetencer", path: "/student/skills/addSkill"},
-    {name: "hours", title: "Timer", path: "/student/hours"},
-    {name: "documents", title: "Dokumenter", path: "/student/documents"}
+export const getMainMenuItems = (id) => [
+    { name: "info", title: "Information", path: `/student/${id}/information/standardInfo` },
+    { name: "application", title: "Ansøgning", path: `/student/${id}/application/general` },
+    { name: "skills", title: "Kompetencer", path: `/student/${id}/skills/addSkill` },
+    { name: "hours", title: "Timer", path: `/student/${id}/hours` },
+    { name: "documents", title: "Dokumenter", path: `/student/${id}/documents` }
 ]
 
-return MainMenuItems;
+return getMainMenuItems;
