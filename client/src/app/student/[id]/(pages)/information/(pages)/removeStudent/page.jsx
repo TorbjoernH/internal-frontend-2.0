@@ -3,8 +3,8 @@ import { getMainMenuItems } from "@/app/(global)/store/MainMenuItems";
 import { getInformationMenuItem } from "../../InformationMenuItem";
 import StudentNavigationBar from "../../../../../../(global)/components/StudentNavigationBar";
 
-export default function RemoveStudent({ params }) {
-  const { id } = params;
+export default async function RemoveStudent({ params }) {
+  const { id } = await params;
   const mainMenuItems = getMainMenuItems(id);
   const sideMenuItems = getInformationMenuItem(id);
 

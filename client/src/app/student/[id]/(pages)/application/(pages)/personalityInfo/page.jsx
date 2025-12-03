@@ -5,8 +5,8 @@ import StudentNavigationBar from "../../../../../../(global)/components/StudentN
 import InputField from "@/app/(global)/components/InputField";
 import PersonalityInfoForm from "./PersonalityInfoForm";
 
-export default function PersonalityInfo({ params }) {
-  const { id } = params;
+export default async function PersonalityInfo({ params }) {
+  const { id } = await params;
   const mainMenuItems = getMainMenuItems(id);
   const sideMenuItems = getApplicationMenuItems(id);
 

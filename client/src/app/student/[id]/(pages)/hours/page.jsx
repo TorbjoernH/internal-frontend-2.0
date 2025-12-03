@@ -2,8 +2,8 @@ import Header from "@/app/(global)/components/Header";
 import { getMainMenuItems } from "@/app/(global)/store/MainMenuItems";
 import StudentNavigationBar from "../../../../(global)/components/StudentNavigationBar";
 
-export default function Hours({ params }) {
-  const { id } = params;
+export default async function Hours({ params }) {
+  const { id } = await params;
   const mainMenuItems = getMainMenuItems(id);
 
   return (

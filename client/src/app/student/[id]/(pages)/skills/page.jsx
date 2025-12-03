@@ -5,8 +5,8 @@ import StudentNavigationBar from "../../../../(global)/components/StudentNavigat
 
 
 
-export default function Skills({ params }) {
-  const { id } = params;
+export default async function Skills({ params }) {
+  const { id } = await params;
   const mainMenuItems = getMainMenuItems(id);
   const sideMenuItems = SkillMenuItems;
 

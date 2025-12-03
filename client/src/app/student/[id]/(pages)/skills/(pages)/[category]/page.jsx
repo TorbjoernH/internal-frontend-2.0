@@ -17,7 +17,7 @@ export default async function SkillCategory ({params}) {
             <Header/>
             <StudentNavigationBar categories={mainMenuItems}/>
             <SkillList category={skills} selected={true}/>
-            <StudentNavigationBar categories={sideMenuItems} sidebar={true}/>
+            {/* <StudentNavigationBar categories={sideMenuItems} sidebar={true}/> */}
         </main>
     )
 }

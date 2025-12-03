@@ -4,8 +4,8 @@ import { getInformationMenuItem } from "../../InformationMenuItem";
 import StudentNavigationBar from "../../../../../../(global)/components/StudentNavigationBar";
 
 
-export default function LoginInfo({ params }) {
-  const { id } = params;
+export default async function LoginInfo({ params }) {
+  const { id } = await params;
   const mainMenuItems = getMainMenuItems(id);
   const sideMenuItems = getInformationMenuItem(id);
 

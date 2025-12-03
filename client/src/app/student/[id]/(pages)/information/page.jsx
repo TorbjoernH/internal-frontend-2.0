@@ -3,8 +3,8 @@ import { getMainMenuItems } from "@/app/(global)/store/MainMenuItems";
 import { InformationMenuItem } from "./InformationMenuItem";
 import StudentNavigationBar from "../../../../(global)/components/StudentNavigationBar";
 
-export default function Information({ params }) {
-  const { id } = params;
+export default async function Information({ params }) {
+  const { id } = await params;
   const mainMenuItems = getMainMenuItems(id);
   const sideMenuItems = InformationMenuItem;
 

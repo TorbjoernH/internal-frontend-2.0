@@ -5,8 +5,8 @@ import StudentNavigationBar from "../../../../../../(global)/components/StudentN
 import WorkExperience from "../../components/Experience";
 import ExperienceList from "./ExperienceList";
 
-export default function Experience({ params }) {
-  const { id } = params;
+export default async function Experience({ params }) {
+  const { id } = await params;
   const mainMenuItems = getMainMenuItems(id);
   const sideMenuItems = getApplicationMenuItems(id);
 

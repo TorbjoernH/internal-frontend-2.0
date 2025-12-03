@@ -6,8 +6,8 @@ import InputField from "@/app/(global)/components/InputField";
 import LinkedIn from "../../components/LinkedIn";
 import GeneralForm from "./GeneralForm";
 
-export default function General({ params }) {
-  const { id } = params;
+export default async function General({ params }) {
+  const { id } = await params;
   const mainMenuItems = getMainMenuItems(id);
   const sideMenuItems = getApplicationMenuItems(id);
 

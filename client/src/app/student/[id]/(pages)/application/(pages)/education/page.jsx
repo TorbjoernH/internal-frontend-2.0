@@ -5,8 +5,8 @@ import StudentNavigationBar from "../../../../../../(global)/components/StudentN
 import InputField from "@/app/(global)/components/InputField";
 import EducationForm from "./EducationForm";
 
-export default function Education({ params }) {
-  const { id } = params;
+export default async function Education({ params }) {
+  const { id } = await params;
   const mainMenuItems = getMainMenuItems(id);
   const sideMenuItems = getApplicationMenuItems(id);
 

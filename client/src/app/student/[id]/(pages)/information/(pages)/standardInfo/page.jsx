@@ -6,8 +6,8 @@ import InputField from "@/app/(global)/components/InputField";
 import SelectField from "@/app/(global)/components/SelectField";
 import StandardInfoForm from "./StandardInfoForm";
 
-export default function StandardInfo({ params }) {
-  const { id } = params;
+export default async function StandardInfo({ params }) {
+  const { id } = await params;
   const mainMenuItems = getMainMenuItems(id);
   const sideMenuItems = getInformationMenuItem(id);
   
