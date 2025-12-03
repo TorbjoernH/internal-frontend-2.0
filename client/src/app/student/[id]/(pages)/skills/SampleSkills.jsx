@@ -11,16 +11,16 @@ class Skill {
 
 export const SampleSkills = [];
 
-SkillCategories.forEach(category => {
-    let index = SkillCategories.indexOf(category)
-    const skills = [];
-
+SkillCategories.forEach((category, index) => {
     for (let i = 1; i <= 5; i++) {
-        skills.push(new Skill(DanishSkillCategoryTitles[index] + " " + i, 3, [category]))
+        SampleSkills.push({
+            title: `${DanishSkillCategoryTitles[index]} ${i}`,
+            level: 3,
+            tags: [category],
+        });
     }
 
-    SampleSkills.push(...skills);
-})
+});
 
 
 

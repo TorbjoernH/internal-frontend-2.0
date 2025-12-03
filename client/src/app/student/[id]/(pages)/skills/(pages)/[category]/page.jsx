@@ -4,6 +4,7 @@ import { getSkillMenuItems } from "../../SkillMenuItems";
 import StudentNavigationBar from "@/app/(global)/components/StudentNavigationBar";
 import { SampleSkills } from "../../SampleSkills";
 import SkillList from "../../components/SkillList";
+import SkillListWrapper from "../../components/SkillListWrapper";
 
 
 
@@ -16,7 +17,8 @@ export default async function SkillCategory ({params}) {
         <main>
             <Header/>
             <StudentNavigationBar categories={mainMenuItems}/>
-            <SkillList category={skills} selected={true}/>
+            <SkillListWrapper sideMenuItems={sideMenuItems} addSkill={false} skills={skills}/>
+            {/* <SkillList category={skills} selected={true}/> */}
             {/* <StudentNavigationBar categories={sideMenuItems} sidebar={true}/> */}
         </main>
     )

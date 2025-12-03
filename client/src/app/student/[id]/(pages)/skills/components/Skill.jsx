@@ -8,23 +8,28 @@ const Levels = [
 ];
 
 
-const Skill = ({title, level, selected}) => {
+const Skill = ({title, level, selected, onChange}) => {
 
     const [applied, setApplied] = useState(selected);
     const [skillData, setSkillLevel] = useState({skillLevel: level || "1"});
+    
 
     function ApplySkill() {
         setApplied(true);
+        onChange();
     }
 
     function RemoveSkill() {
         setApplied(false);
+        onChange();
     }
 
     function handleChange(e){
         const newValue = e.target.value
         setSkillLevel({skillLevel: newValue});
     }
+
+
 
     return <div className="flex gap-[5]">
         <p className="bg-offwhite-primary rounded-sm p-1rem  w-2xl flex items-center justify-center h-3rem">{title}</p>
