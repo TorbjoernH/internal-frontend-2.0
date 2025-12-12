@@ -13,10 +13,15 @@ export default async function AddSkill ({params}) {
     const { id } = await params;
     const mainMenuItems = getMainMenuItems(id);
     const sideMenuItems = getSkillMenuItems(id);
-    const sampleSkills = SampleSkills;
     const savedSkills = []; // Update when database connection has been implemented
+    const sampleSkills = SampleSkills.filter((s) => !findAppliedSkill(s, savedSkills));
     
-
+    function findAppliedSkill(skill, targetList) {
+        for (const s of targetList) {
+            if (skill.title === s.title)
+                return true;
+        }
+    }
 
     return (
         <main>

@@ -11,21 +11,23 @@ import { useSkillStore } from "@/app/(global)/store/useSkillStore";
 
 export default function SkillListWrapper ({sideMenuItems, savedSkills, suggestedSkills, userId, addSkill}) {
     const store = useSkillStore();
-
     const saved = !store.unsaved;
-
-    const handleChange = () => {
-        store.setUnsaved(true);
+    const sampleSkills = addSkill ? suggestedSkills.filter((s) => !findAppliedSkill(s, store.activeSkills)) : suggestedSkills;
+    
+    function findAppliedSkill(skill, targetList) {
+        for (const s of targetList) {
+            if (skill.title === s.title)
+                return true;
+        }
     }
 
     function saveSkill() {
         store.setUnsaved(false);
     }
 
-
     useEffect(() => {
         if (addSkill) {
-            store.initialize(userId, savedSkills, suggestedSkills);
+            store.initialize(userId, savedSkills, sampleSkills);
         }
     }, [userId]);
 
@@ -38,10 +40,10 @@ export default function SkillListWrapper ({sideMenuItems, savedSkills, suggested
                     <InputField type={"select"} size={"s"}/>
                     <InputField type={"select"} size={"s"}/>
                 </div>
-                <SkillList skills={store.suggestedSkills || []} selected={false} onChange={handleChange}/>
+                <SkillList skills={sampleSkills || []} selected={false}/>
             </div> )
             : (
-                <SkillList skills={store.activeSkills || []} selected={true} onChange={handleChange}/>
+                <SkillList skills={store.activeSkills || []} selected={true}/>
             
             )}
             
