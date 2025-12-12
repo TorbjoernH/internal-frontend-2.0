@@ -14,7 +14,7 @@ export default async function AddSkill ({params}) {
     const mainMenuItems = getMainMenuItems(id);
     const sideMenuItems = getSkillMenuItems(id);
     const sampleSkills = SampleSkills;
-
+    const savedSkills = []; // Update when database connection has been implemented
     
 
 
@@ -22,7 +22,7 @@ export default async function AddSkill ({params}) {
         <main>
             <Header/>
             <StudentNavigationBar categories={mainMenuItems}/>
-            <SkillListWrapper sideMenuItems={sideMenuItems} addSkill={true} skills={sampleSkills}/>
+            <SkillListWrapper sideMenuItems={sideMenuItems} savedSkills={savedSkills} suggestedSkills={sampleSkills} userId={id} addSkill={true}/>
         </main>
     )
 }

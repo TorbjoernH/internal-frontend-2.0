@@ -1,6 +1,7 @@
 "use client"
 
 import InputField from "@/app/(global)/components/InputField";
+import { useSkillStore } from "@/app/(global)/store/useSkillStore";
 import { useState } from "react";
 
 const Levels = [
@@ -12,14 +13,19 @@ const Skill = ({title, level, selected, onChange}) => {
 
     const [applied, setApplied] = useState(selected);
     const [skillData, setSkillLevel] = useState({skillLevel: level || "1"});
+
+    const addSkill = useSkillStore((state) => state.addSkill);
+    const removeSkill = useSkillStore((state) => state.removeSkill);
     
 
     function ApplySkill() {
+        addSkill({title, level});
         setApplied(true);
         onChange();
     }
 
     function RemoveSkill() {
+        removeSkill(title);
         setApplied(false);
         onChange();
     }

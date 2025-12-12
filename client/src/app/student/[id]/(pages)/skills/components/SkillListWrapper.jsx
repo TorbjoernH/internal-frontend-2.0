@@ -5,20 +5,29 @@ import InputField from "@/app/(global)/components/InputField";
 import Skill from "./Skill";
 import SkillList from "./SkillList";
 import { SampleSkills } from "../SampleSkills";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSkillStore } from "@/app/(global)/store/useSkillStore";
 
 
-const SkillListWrapper = ({sideMenuItems, addSkill, skills}) => {
+export default function SkillListWrapper ({sideMenuItems, savedSkills, suggestedSkills, userId, addSkill}) {
+    const store = useSkillStore();
 
-    const [saved, setSaved] = useState(true);
+    const saved = !store.unsaved;
 
     const handleChange = () => {
-        setSaved(false);
+        store.setUnsaved(true);
     }
 
     function saveSkill() {
-        setSaved(true);
+        store.setUnsaved(false);
     }
+
+
+    useEffect(() => {
+        if (addSkill) {
+            store.initialize(userId, savedSkills, suggestedSkills);
+        }
+    }, [userId]);
 
     return (
         <div className="fullbleed">
@@ -29,10 +38,10 @@ const SkillListWrapper = ({sideMenuItems, addSkill, skills}) => {
                     <InputField type={"select"} size={"s"}/>
                     <InputField type={"select"} size={"s"}/>
                 </div>
-                <SkillList category={skills} selected={false} onChange={handleChange}/>
+                <SkillList skills={store.suggestedSkills || []} selected={false} onChange={handleChange}/>
             </div> )
             : (
-                <SkillList category={skills} selected={true} onChange={handleChange}/>
+                <SkillList skills={store.activeSkills || []} selected={true} onChange={handleChange}/>
             
             )}
             
@@ -41,4 +50,3 @@ const SkillListWrapper = ({sideMenuItems, addSkill, skills}) => {
         ) 
 }
 
-export default SkillListWrapper;
