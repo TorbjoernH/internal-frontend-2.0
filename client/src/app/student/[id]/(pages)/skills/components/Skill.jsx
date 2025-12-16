@@ -9,7 +9,7 @@ const Levels = [
 ];
 
 
-const Skill = ({title, level, selected}) => {
+const Skill = ({title, level, selected, tags = []}) => {
     const store = useSkillStore();
 
     const [skillLevel, setSkillLevel] = useState(level?.toString() || "1");
@@ -20,7 +20,7 @@ const Skill = ({title, level, selected}) => {
 
     function ApplySkill() {
         // const skilllevel = skillData.skillLevel;
-        addSkill({title, level: Number(skillLevel)});
+        addSkill({title, level: Number(skillLevel), tags: tags});
         store.setUnsaved(true);
     }
 
@@ -30,8 +30,7 @@ const Skill = ({title, level, selected}) => {
     }
 
     function handleChange(e){
-        const newValue = e.target.value
-        setSkillLevel({skillLevel: newValue});
+        setSkillLevel(e.target.value)
     }
 
 
@@ -46,7 +45,7 @@ const Skill = ({title, level, selected}) => {
         :
         <>
             <select className="flex items-center justify-center w-4rem h-3rem text-h5size bg-offblack-secondary rounded-sm text-white text-center" 
-                    onChange={(e) => setSkillLevel(e.target.value)}
+                    onChange={handleChange}
                     value={skillLevel}>
                 {Levels.map((lvl) => (
                     <option key={lvl} value={lvl}>

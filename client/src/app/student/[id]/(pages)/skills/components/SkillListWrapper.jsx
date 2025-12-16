@@ -9,10 +9,11 @@ import { useEffect, useState } from "react";
 import { useSkillStore } from "@/app/(global)/store/useSkillStore";
 
 
-export default function SkillListWrapper ({sideMenuItems, savedSkills, suggestedSkills, userId, addSkill}) {
+export default function SkillListWrapper ({sideMenuItems, savedSkills, suggestedSkills, userId, addSkill, category}) {
     const store = useSkillStore();
     const saved = !store.unsaved;
     const sampleSkills = addSkill ? suggestedSkills.filter((s) => !findAppliedSkill(s, store.activeSkills)) : suggestedSkills;
+    const categorySkills = addSkill ? [] : store.activeSkills.filter((s) => (s.tags.some((t) => category === t)))
     
     function findAppliedSkill(skill, targetList) {
         for (const s of targetList) {
@@ -43,7 +44,7 @@ export default function SkillListWrapper ({sideMenuItems, savedSkills, suggested
                 <SkillList skills={sampleSkills || []} selected={false}/>
             </div> )
             : (
-                <SkillList skills={store.activeSkills || []} selected={true}/>
+                <SkillList skills={categorySkills || []} selected={true}/>
             
             )}
             
