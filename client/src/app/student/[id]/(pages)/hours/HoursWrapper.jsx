@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { useHoursStore } from "@/app/(global)/store/useHoursStore";
 import { SampleStudents } from "@/app/(global)/store/SampleStudents";
 
+// Helper component for initializing the zustand store for the student
 export default function HoursWrapper({ children, userId }) {
   const id = Number(userId);
   const student = SampleStudents.find(s => s.id === id);

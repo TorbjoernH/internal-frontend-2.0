@@ -1,3 +1,4 @@
+// Creates the sidemenu items, will only display months for the selected year
 export default function getHourMenuItems(hours, id, selectedYear) {
     const monthNames = ["Januar", "Februar", "Marts", "April", "Maj", "Juni", "Juli", "August", "September", "Oktober", "November", "December"];
     
@@ -25,7 +26,7 @@ export default function getHourMenuItems(hours, id, selectedYear) {
                 index[year].forEach(month => {
                     menuItems.push({
                         name: `${year}-${month}`, 
-                        title: monthNames[month], 
+                        title: `- ${monthNames[month]}`, 
                         path: `/student/${id}/hours/${year}/${monthNames[month]}`
                     });
                 });

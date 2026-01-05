@@ -1,11 +1,11 @@
+// Builds object that contains all the years and months the student has worked
 export function buildHoursIndex(workHours) {
     const index = {};
-    console.log(workHours);
     workHours.forEach(entry => {
         const day = new Date(entry.date);
 
         if (Number.isNaN(day.getTime())) {
-            console.log("Error in getting date");
+            console.log("Error while getting date");
             return;
         }
 
