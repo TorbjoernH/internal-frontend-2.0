@@ -2,17 +2,17 @@ import Header from "@/app/(global)/components/Header";
 import { getMainMenuItems } from "@/app/(global)/store/MainMenuItems";
 import StudentNavigationBar from "@/app/(global)/components/StudentNavigationBar";
 import HourMenu from "../../../HoursMenu";
-
+import MonthTable from "../../../components/MonthTable";
 
 export default async function Hours({ params }) {
-  const { id, year } = await params;
+  const { id, month, year } = await params;
   const mainMenuItems = getMainMenuItems(id);
 
   return (
     <main>
-      <Header />
+      <Header/>
       <StudentNavigationBar categories={mainMenuItems} />
-      <HourMenu selectedYear={year}/>
+      <MonthTable id={id} month={month} year={year}/>
     </main>
   );
 }

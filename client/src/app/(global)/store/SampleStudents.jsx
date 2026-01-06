@@ -8,32 +8,41 @@ export const SampleStudents = [
       {
         date: "1970-01-01",
         hours: 5,
-        minutter: 0
+        minutes: 0
       },
       {
         date: "2024-12-1",
         hours: 5,
-        minutter: 0
+        minutes: 0,
+        notes: "Jeg gjorde noget mere"
       },
       {
         date: "2025-10-1",
         hours: 5,
-        minutter: 0
+        minutes: 10,
+        notes: "Jeg gjorde noget"
       },
       {
         date: "2025-11-2",
-        hours: 5,
-        minutter: 0
+        hours: 6,
+        minutes: 0,
+        notes: "Jeg gjorde noget"
       },
       {
         date: "2025-12-1",
-        hours: 5,
-        minutter: 0
+        hours: 4,
+        minutes: 30,
+        notes: "Jeg gjorde noget"
       },
       {
         date: "2025-12-2",
         hours: 5,
-        minutter: 0
+        minutes: 15
+      },
+      {
+        date: "2025-12-25",
+        hours: 5,
+        minutes: 15
       },
     ]
   },
@@ -46,7 +55,7 @@ export const SampleStudents = [
       {
         date: "1970-01-01",
         hours: 5,
-        minutter: 0
+        minutes: 0
       },
     ]
   },
@@ -59,7 +68,7 @@ export const SampleStudents = [
       {
         date: "1970-01-01",
         hours: 5,
-        minutter: 0
+        minutes: 0
       },
     ]
   },

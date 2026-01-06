@@ -12,7 +12,7 @@ export default async function Hours({ params }) {
     <main>
       <Header />
       <StudentNavigationBar categories={mainMenuItems} />
-      <HourMenu selectedYear={year}/>
+      <HourMenu selectedYear={year} id={id}/>
     </main>
   );
 }
