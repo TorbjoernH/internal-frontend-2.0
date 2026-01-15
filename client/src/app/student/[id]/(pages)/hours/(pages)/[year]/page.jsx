@@ -2,6 +2,7 @@ import Header from "@/app/(global)/components/Header";
 import { getMainMenuItems } from "@/app/(global)/store/MainMenuItems";
 import StudentNavigationBar from "@/app/(global)/components/StudentNavigationBar";
 import HourMenu from "../../HoursMenu";
+import YearTable from "../../components/YearTable";
 
 
 export default async function Hours({ params }) {
@@ -12,7 +13,7 @@ export default async function Hours({ params }) {
     <main>
       <Header />
       <StudentNavigationBar categories={mainMenuItems} />
-      <HourMenu selectedYear={year} id={id}/>
+      <YearTable id={id} year={year}/>
     </main>
   );
 }

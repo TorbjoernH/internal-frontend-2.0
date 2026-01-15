@@ -10,11 +10,11 @@ const MonthTable = ({id, month, year}) => {
     const index = useHoursStore(state => state.hoursIndex);
     
     const workDays = index[id][year][month];
-
+    console.log(workDays);
     return (
         <>
         <div className="p-1rem">
-            <MonthHeader month={month}/>
+            <MonthHeader id={id} month={month} year={year}/>
             <table className="w-full border-separate border-spacing-y-1rem table-fixed">
                 <thead className="">
                     <tr className="h-3rem">

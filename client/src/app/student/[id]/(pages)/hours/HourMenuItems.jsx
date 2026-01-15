@@ -27,7 +27,6 @@ export default function getHourMenuItems(hours, id, selectedYear) {
                 if(hasSelectedYear && Number(selectedYear) === year) {
                 Object.keys(index[year])
                 .map(Number)
-                .sort()
                 .forEach(month => {
                     menuItems.push({
                         name: `${year}/${month}`,
