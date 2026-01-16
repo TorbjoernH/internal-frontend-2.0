@@ -15,11 +15,11 @@ function calculateHours (workDays) {
     });
 
     if (minutesWorked >= 60) {
-        hoursWorked += (minutesWorked % 60 === 0 ? 1 : (minutesWorked - (minutesWorked % 60)));
+        hoursWorked += (minutesWorked % 60 === 0 ? (minutesWorked / 60) : (minutesWorked - (minutesWorked % 60)));
     }
 
 
-    let output = hoursWorked +  " Timer " + ((minutesWorked === 60 || 0) ? 0 : minutesWorked)  + " Minutter";
+    let output = hoursWorked +  " Timer " + ((minutesWorked % 60 === 0) ? 0 : minutesWorked)  + " Minutter";
     
     return output;
 }

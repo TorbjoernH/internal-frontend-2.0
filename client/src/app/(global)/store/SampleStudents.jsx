@@ -17,6 +17,24 @@ export const SampleStudents = [
         notes: "Jeg gjorde noget mere"
       },
       {
+        date: "2024-12-16",
+        hours: 5,
+        minutes: 0,
+        notes: "Jeg gjorde noget mere"
+      },
+      {
+        date: "2024-12-17",
+        hours: 5,
+        minutes: 0,
+        notes: "Jeg gjorde noget mere"
+      },
+      {
+        date: "2024-12-18",
+        hours: 5,
+        minutes: 0,
+        notes: "Jeg gjorde noget mere"
+      },
+      {
         date: "2025-10-1",
         hours: 5,
         minutes: 10,
@@ -44,11 +62,50 @@ export const SampleStudents = [
         hours: 5,
         minutes: 15
       },
+      {
+        date: "1970-01-11",
+        hours: 5,
+        minutes: 0
+      },
+      {
+        date: "2024-12-11",
+        hours: 5,
+        minutes: 0,
+        notes: "Jeg gjorde noget mere"
+      },
+      {
+        date: "2025-10-11",
+        hours: 5,
+        minutes: 10,
+        notes: "Jeg gjorde noget"
+      },
+      {
+        date: "2025-11-22",
+        hours: 6,
+        minutes: 0,
+        notes: "Jeg gjorde noget"
+      },
+      {
+        date: "2025-12-21",
+        hours: 4,
+        minutes: 30,
+        notes: "Jeg gjorde noget"
+      },
+      {
+        date: "2025-12-12",
+        hours: 5,
+        minutes: 15
+      },
+      {
+        date: "2025-12-24",
+        hours: 5,
+        minutes: 15
+      },
     ]
   },
   {
     id: 1,
-    name: "Navn nummer 2",
+    name: "Snugma",
     status: "AFVIST",
     salaryStatus: "N/A",
     workHours: [
@@ -61,7 +118,7 @@ export const SampleStudents = [
   },
   {
     id: 2,
-    name: "Daniel?",
+    name: "Rablende Wilda",
     status: "SAMTALE",
     salaryStatus: "N/A",
     workHours: [
