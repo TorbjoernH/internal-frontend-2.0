@@ -1,6 +1,7 @@
 import { create } from "zustand";
 import { persist, createJSONStorage} from "zustand/middleware";
 import { buildHoursIndex } from "@/app/student/[id]/(pages)/hours/BuildHoursIndex";
+import { BuildMonthIndex } from "@/app/student/[id]/(pages)/hours/BuildMonthIndex";
 
 export const useHoursStore = create(
     persist(
@@ -9,10 +10,11 @@ export const useHoursStore = create(
             hoursIndex: {},
             isInitialized: false,
 
-            initialize: (userId, hours) => {
+            initialize: (userId, hours, months) => {
                 if (get().isInitialized) return;
                 
-                const index = buildHoursIndex(hours);
+                const monthIndex = BuildMonthIndex(months);
+                const index = buildHoursIndex(hours, monthIndex);
 
                 set(state => ({
                     userId,

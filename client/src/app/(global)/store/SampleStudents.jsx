@@ -101,6 +101,48 @@ export const SampleStudents = [
         hours: 5,
         minutes: 15
       },
+      {
+        date: "2026-1-24",
+        hours: 5,
+        minutes: 15
+      },
+    ],
+    months: [
+      {
+        month: 0,
+        year: 1970,
+        status: "Udbetalt"
+      },
+      {
+        month: 11,
+        year: 2024,
+        status: "Udbetalt"
+      },
+      {
+        month: 0,
+        year: 2025,
+        status: "Udbetalt"
+      },
+      {
+        month: 9,
+        year: 2025,
+        status: "Udbetalt"
+      },
+      {
+        month: 10,
+        year: 2025,
+        status: "Udbetalt"
+      },
+      {
+        month: 11,
+        year: 2025,
+        status: "Beregnet"
+      },
+      {
+        month: 0,
+        year: 2026,
+        status: "Igangværende"
+      },
     ]
   },
   {

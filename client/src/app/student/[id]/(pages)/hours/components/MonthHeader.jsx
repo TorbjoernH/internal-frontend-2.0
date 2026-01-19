@@ -25,8 +25,10 @@ function calculateHours (workDays) {
 }
 
 const MonthHeader = ({id, month, year, status, statusDropdownEnabled = true}) => {
+    console.log(status);
+
     const index = useHoursStore(state => state.hoursIndex);
-    const workDays = index[id][year][month];
+    const workDays = index[id][year][month].hours;
     const hoursWorked = calculateHours(workDays);
 
     const monthStatuses = ["Beregnet", "Udbetalt", "Igangværende"];

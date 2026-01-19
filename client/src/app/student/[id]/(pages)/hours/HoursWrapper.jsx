@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { useHoursStore } from "@/app/(global)/store/useHoursStore";
 import { SampleStudents } from "@/app/(global)/store/SampleStudents";
+import { BuildMonthIndex } from "./BuildMonthIndex";
 
 // Helper component for initializing the zustand store for the student
 export default function HoursWrapper({ children, userId }) {
@@ -14,7 +15,7 @@ export default function HoursWrapper({ children, userId }) {
 
   useEffect(() => {
     if (!student) return;
-    initialize(student.id, student.workHours);
+    initialize(student.id, student.workHours, student.months);
   }, [student?.id]);
 
   return children;
