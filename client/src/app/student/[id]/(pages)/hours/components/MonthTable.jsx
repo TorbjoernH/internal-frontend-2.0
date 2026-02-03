@@ -6,14 +6,11 @@ import MonthTableRow from "./MonthTableRow";
 import { useHoursStore } from "@/app/(global)/store/useHoursStore";
 import { useState } from "react";
 
-
-// Main content component for months
 const MonthTable = ({id, month, year}) => {
     const index = useHoursStore(state => state.hoursIndex);
-    console.log(typeof(year));
-    console.log(index);
-    const workDays = index[id][Number(year)][month].hours;
-    const status = index[id][Number(year)][month].status;
+    
+    const workDays = index[id][year][month].hours;
+    const status = index[id][year][month].status;
     
     return (
         <>

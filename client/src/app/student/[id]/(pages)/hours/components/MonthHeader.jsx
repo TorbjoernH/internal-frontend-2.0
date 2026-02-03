@@ -25,15 +25,15 @@ function calculateHours (workDays) {
 }
 
 const MonthHeader = ({id, month, year, status, statusDropdownEnabled = true}) => {
-    const store = useHoursStore();
+    console.log(status);
+
     const index = useHoursStore(state => state.hoursIndex);
     const workDays = index[id][year][month].hours;
     const hoursWorked = calculateHours(workDays);
 
     const monthStatuses = ["Beregnet", "Udbetalt", "Igangværende"];
 
-    //const [monthStatus, setMonthStatus] = useState(status || "Igangværende")
-    const monthStatus = index[id][year][month].status;
+    const [monthStatus, setMonthStatus] = useState(status || "Igangværende") 
 
     let statusColor = "";
     switch (monthStatus) {
@@ -50,9 +50,7 @@ const MonthHeader = ({id, month, year, status, statusDropdownEnabled = true}) =>
     }
 
     function handleChange(e) {
-        store.setMonthStatus(id, year, month, e.target.value);
-        // setMonthStatus(e.target.value)
-        // store.setUnsaved(true);
+        setMonthStatus(e.target.value)
     }
 
     return (

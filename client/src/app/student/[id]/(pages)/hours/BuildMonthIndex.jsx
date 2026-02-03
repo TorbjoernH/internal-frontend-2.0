@@ -11,5 +11,7 @@ export function BuildMonthIndex (months) {
         }
     });
 
+    console.log(index);
+
     return index;
 }

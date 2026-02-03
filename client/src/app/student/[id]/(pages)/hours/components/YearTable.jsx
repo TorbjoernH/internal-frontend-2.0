@@ -7,7 +7,7 @@ import { useHoursStore } from "@/app/(global)/store/useHoursStore";
 
 const YearTable = ({id, year}) => {
     const index = useHoursStore(state => state.hoursIndex);
-    const months = index[id][Number(year)];
+    const months = index[id][year];
     return (
         <>
             <div className="p-1.5rem">

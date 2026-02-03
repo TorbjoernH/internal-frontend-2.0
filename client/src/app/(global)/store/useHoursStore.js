@@ -9,7 +9,6 @@ export const useHoursStore = create(
             userId: null,
             hoursIndex: {},
             isInitialized: false,
-            unSaved: false,
 
             initialize: (userId, hours, months) => {
                 if (get().isInitialized) return;
@@ -27,20 +26,7 @@ export const useHoursStore = create(
                 }));
             },
 
-            setUnsaved: ((value) => {set({unSaved: value})}),
-
-            setMonthStatus: (userId, year, month, status) => {
-                set (state => {
-                    const newIndex = structuredClone(state.hoursIndex);
-
-                    newIndex[userId][year][month].status = status;
-
-                    return {
-                        hoursIndex: newIndex,
-                        unSaved: true,
-                    };
-                })
-            }
+            
         }),
         {
             name: `hours`,
