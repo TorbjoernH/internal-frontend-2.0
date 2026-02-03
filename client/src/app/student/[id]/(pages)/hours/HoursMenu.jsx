@@ -7,6 +7,8 @@ import StudentNavigationBar from "@/app/(global)/components/StudentNavigationBar
 
 // Component for retrieving side menu items and creating side menu
 export default function HourMenu({ selectedYear, id }) {
+  const saved = !useHoursStore(state => state.unsaved);
+  const setunsaved = useHoursStore(state => state.setunsaved);
   const hoursIndex = useHoursStore(state => state.hoursIndex);
   const userId = useHoursStore(state => state.userId);
 
@@ -15,5 +17,9 @@ export default function HourMenu({ selectedYear, id }) {
 
   items.unshift(overview)
     
-  return <StudentNavigationBar categories={items} sidebar={true}/>;
+  function saveChanges() {
+    setunsaved(false);
+  }
+
+  return <StudentNavigationBar categories={items} sidebar={true} saved={saved} onClick={saveChanges}/>;
 }
