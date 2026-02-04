@@ -2,10 +2,14 @@
 
 import InputField from "@/app/(global)/components/InputField";
 import StudentNavigationBar from "@/app/(global)/components/StudentNavigationBar";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useInfoStore } from "@/app/(global)/store/useInfoStore";
 
 const StandardInfoForm = ({sideMenuItems}) => {   
-
+    const store = useInfoStore();
+    const initialize = useInfoStore(
+        state => state.initialize
+      );
     const [formData, setFormData] = useState({
         firstName: "",
         lastName: "",
@@ -37,6 +41,11 @@ const StandardInfoForm = ({sideMenuItems}) => {
 
         setSaved(true);
     }
+
+    useEffect(() => {
+        initialize(formData);
+        console.log("Creating info store");
+    }, [])
 
     return <div className="fullbleed">
         <form className="content-grid">
