@@ -6,10 +6,10 @@ import { useEffect, useState } from "react";
 import { useInfoStore } from "@/app/(global)/store/useInfoStore";
 
 const StandardInfoForm = ({sideMenuItems}) => {   
-    const store = useInfoStore();
-    const initialize = useInfoStore(
-        state => state.initialize
-      );
+    const information = useInfoStore(state => state.information);
+    const updateInfo = useInfoStore(state => state.updateInfo)
+    const initialize = useInfoStore(state => state.initialize);
+    
     const [formData, setFormData] = useState({
         firstName: "",
         lastName: "",
@@ -30,8 +30,12 @@ const StandardInfoForm = ({sideMenuItems}) => {
     const [saved, setSaved] = useState(true);
 
     const handleChange = (id, value) => {
-        setFormData((prev) => ({...prev, [id]: value}));
-        if (saved) setSaved(false);
+        setFormData((prev) => {
+
+            const next = {...prev, [id]: value};
+            updateInfo(next);
+            return next;
+            })
     }
 
     const handleSubmit = (e) => {
@@ -43,8 +47,11 @@ const StandardInfoForm = ({sideMenuItems}) => {
     }
 
     useEffect(() => {
-        initialize(formData);
-        console.log("Creating info store");
+        if (information && Object.keys(information) > 0) {
+            setFormData(information);
+        } else {
+            initialize(formData);
+        }
     }, [])
 
     return <div className="fullbleed">

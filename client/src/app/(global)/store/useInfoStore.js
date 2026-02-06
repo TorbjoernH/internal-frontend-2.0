@@ -4,29 +4,26 @@ import { persist, createJSONStorage } from "zustand/middleware";
 export const useInfoStore = create(
     persist(
         (set, get) => ({
-            userId: null,
             information: {},
             isInitialized: false,
             unsaved: false,
 
-            initialize: (userId, input) => {
-                if (!get.isInitialized) return;
+            initialize: (input) => {
+
+                if (get().isInitialized) return;
 
                 set({
-                    userId: userId,
                     information: input,
                     isInitialized: true
                 })
-
-                
             },
             
             updateInfo: (input) => {
                 
-                set((state) => {
-                    state.information = input;
-                })
-
+                set({
+                    information: input,
+                    unsaved: true
+                });
             },
 
             setunsaved: ((value) => {set({unsaved: value})}),
