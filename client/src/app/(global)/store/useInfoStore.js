@@ -4,16 +4,31 @@ import { persist, createJSONStorage } from "zustand/middleware";
 export const useInfoStore = create(
     persist(
         (set, get) => ({
-            information: {},
+            information: {
+                firstName: "",
+                lastName: "",
+                birthday: "",
+                gender: "",
+                address: "",
+                city: "",
+                zip: 0,
+                homeAddress: "",
+                homeCity: "",
+                homeZip: 0,
+                educationId: "",
+                semester: 0,
+                hasCar: false,
+                transportRange: 0,
+                notes: ""
+            },
             isInitialized: false,
             unsaved: false,
-
-            initialize: (input) => {
-
+            
+            initialize: () => {
+                
                 if (get().isInitialized) return;
-
+                
                 set({
-                    information: input,
                     isInitialized: true
                 })
             },
@@ -26,8 +41,15 @@ export const useInfoStore = create(
                 });
             },
 
+            saveInfo: () => {
+                console.log("Gemt", get().information);
+                set({
+                    unsaved: false
+                })
+            },
+            
             setunsaved: ((value) => {set({unsaved: value})}),
-
+            
         }),
         {
             name: "information",
