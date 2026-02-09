@@ -9,7 +9,7 @@ const StandardInfoForm = ({sideMenuItems}) => {
     const information = useInfoStore(state => state.information);
     const updateInfo = useInfoStore(state => state.updateInfo);
     const saveInfo = useInfoStore(state => state.saveInfo);
-    const saved = !useInfoStore(state => state.unsaved)
+    const saved = !useInfoStore(state => state.unsaved);
     
     // const{
     //     information,
