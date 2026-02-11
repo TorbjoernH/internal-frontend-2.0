@@ -1,12 +1,12 @@
 import Header from "@/app/(global)/components/Header";
 import { getMainMenuItems } from "@/app/(global)/store/MainMenuItems";
-import { ApplicationMenuItems } from "./ApplicationMenuItems";
+import { getApplicationMenuItems } from "./ApplicationMenuItems";
 import StudentNavigationBar from "../../../../(global)/components/StudentNavigationBar";
 
 export default async function Application({ params }) {
   const { id } = await params;
   const mainMenuItems = getMainMenuItems(id);
-  const sideMenuItems = getApplicationMenuItems;
+  const sideMenuItems = getApplicationMenuItems(id);
 
   return (
     <main>

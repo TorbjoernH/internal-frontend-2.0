@@ -5,9 +5,11 @@ import StudentNavigationBar from "@/app/(global)/components/StudentNavigationBar
 import { useState } from "react"
 import { getApplicationMenuItems } from "../../ApplicationMenuItems"
 import LinkedIn from "../../components/LinkedIn"
+import { useApplicationStore } from "@/app/(global)/store/useApplicationStore"
 
 
 const GeneralForm = ({sideMenuItems}) => {
+    
     const [formData, setFormData] = useState({
         motivatedApplication: "",
         status: "",

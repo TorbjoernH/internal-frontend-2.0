@@ -1,20 +1,12 @@
 "use client"
 
 import StudentNavigationBar from "@/app/(global)/components/StudentNavigationBar";
-import { getInformationMenuItem } from "../../InformationMenuItem";
 import InputField from "@/app/(global)/components/InputField";
-import { useState } from "react";
 import { useInfoStore } from "@/app/(global)/store/useInfoStore";
 
 
 
-const NotesForm = ({sideMenuItems}) => {    
-    // const [formData, setFormData] = useState({
-    //     notes: ""
-    // });
-    
-    // const [saved, setSaved] = useState(true);
-    
+const NotesForm = ({sideMenuItems}) => {       
     const information = useInfoStore(state => state.information);
     const updateInfo = useInfoStore(state => state.updateInfo);
     const saveInfo = useInfoStore(state => state.saveInfo);
