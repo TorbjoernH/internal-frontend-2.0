@@ -40,7 +40,7 @@ const InputField = ({type, id, title, placeholder = "", size, options = [], othe
 }
 
 
-function renderInput({type, id, placeholder, options, value, checked, onChange}) {
+function renderInput({type, id, placeholder, options, value, onChange}) {
     switch (type) {
         case "textarea":
             return (
@@ -67,7 +67,7 @@ function renderInput({type, id, placeholder, options, value, checked, onChange})
                 id={id}
                 className="input w-5 h-5 mt-2"
                 type="checkbox"
-                checked={checked}
+                checked={value}
                 onChange={onChange}
                 />
             )

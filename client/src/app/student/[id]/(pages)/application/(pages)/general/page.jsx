@@ -11,13 +11,6 @@ export default async function General({ params }) {
   const mainMenuItems = getMainMenuItems(id);
   const sideMenuItems = getApplicationMenuItems(id);
 
-
-  /*
-    - Motiveret ansøgning
-    - Linkedin profil
-    - Status
-    - Download CV
-  */ 
   return (
     <main>
       <Header />
