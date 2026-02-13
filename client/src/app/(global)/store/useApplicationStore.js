@@ -10,7 +10,14 @@ export const useApplicationStore = create(
                 status: "",
                 linkedInUrl: ""
             },
-            experiences: [],
+            experiences: [{
+                    title: "",
+                    companyName: "",
+                    dateStart: "",
+                    dateEnd: "",
+                    description: "",
+                },
+            ],
             education: {
                 educationName: "",
                 educationOther: "",
@@ -30,8 +37,6 @@ export const useApplicationStore = create(
             
             initialize: () => {        
                 if (get().isInitialized) return;
-                
-                console.log("ALIFNLAIFNALWIFN")
 
                 set({
                     isInitialized: true
@@ -49,8 +54,40 @@ export const useApplicationStore = create(
                 }))
             },
 
-            updateExperience: (input) => {
+            addExperience: () => {
+                set(state => ({
+                    experiences: [
+                        ...state.experiences,
+                        {
+                            title: "",
+                            companyName: "",
+                            dateStart: "",
+                            dateEnd: "",
+                            description: "",
+                        },
+                    ],
+                    unsaved: true,
+                }));
+            },
 
+            removeExperience: (index) => {
+                set(state => ({
+                    experiences: state.experiences.filter((_, i) => i !== index),
+                    unsaved: true,
+                }));
+            },
+
+            updateExperience: (index, field, value) => {
+                set(state => {
+                    const updated = state.experiences.map((exp, i) =>
+                        i === index ? {...exp, [field]: value} : exp
+                    );
+
+                    return {
+                        experiences: updated,
+                        unsaved: true,
+                    }
+                })
             },
 
             
