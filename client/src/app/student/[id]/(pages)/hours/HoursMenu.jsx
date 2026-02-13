@@ -16,7 +16,8 @@ export default function HourMenu({ selectedYear, id }) {
   const items = getHourMenuItems(hoursIndex, userId, selectedYear);
 
   items.unshift(overview)
-    
+  
+  // TODO: forbind til backend
   function saveChanges() {
     setunsaved(false);
   }

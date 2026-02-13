@@ -6,33 +6,28 @@ import { BuildMonthIndex } from "@/app/student/[id]/(pages)/hours/BuildMonthInde
 export const useHoursStore = create(
     persist(
         (set, get) => ({
-            userId: null,
             hoursIndex: {},
             isInitialized: false,
             unsaved: false,
 
-            initialize: (userId, hours, months) => {
+            initialize: (hours, months) => {
                 if (get().isInitialized) return;
                 
                 const monthIndex = BuildMonthIndex(months);
                 const index = buildHoursIndex(hours, monthIndex);
 
-                set(state => ({
-                    userId,
-                    hoursIndex: {
-                        ...state.hoursIndex,
-                        [userId]: index,
-                    },
+                set({
+                    hoursIndex: index,
                     isInitialized: true,
-                }));
+                });
             },
             setunsaved: ((value) => {set({unsaved: value})}),
 
-            setMonthStatus: (userId, year, month, status) => {
+            setMonthStatus: (year, month, status) => {
                 set (state => {
                     const newIndex = structuredClone(state.hoursIndex);
 
-                    newIndex[userId][year][month].status = status;
+                    newIndex[year][month].status = status;
 
                     return {
                         hoursIndex: newIndex,

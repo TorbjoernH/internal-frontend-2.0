@@ -15,7 +15,7 @@ export default function HoursWrapper({ children, userId }) {
 
   useEffect(() => {
     if (!student) return;
-    initialize(student.id, student.workHours, student.months);
+    initialize(student.workHours, student.months);
     console.log("Creating store")
   }, [student?.id]);
 

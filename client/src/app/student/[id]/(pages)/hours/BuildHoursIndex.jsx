@@ -4,6 +4,8 @@ export function buildHoursIndex(workHours, monthIndex) {
     const periodEndDay = 17;
     const currentDate = new Date();
 
+    console.log(workHours)
+
     workHours.forEach(entry => {
         const date = new Date(entry.date);
 
