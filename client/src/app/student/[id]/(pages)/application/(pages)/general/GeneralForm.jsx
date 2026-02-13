@@ -7,35 +7,27 @@ import { getApplicationMenuItems } from "../../ApplicationMenuItems"
 import LinkedIn from "../../components/LinkedIn"
 import { useApplicationStore } from "@/app/(global)/store/useApplicationStore"
 
-
 const GeneralForm = ({sideMenuItems}) => {
+    const updateApplication = useApplicationStore(state => state.updateApplication);
+    const saved = !useApplicationStore(state => state.unsaved);
+    const saveApplication = useApplicationStore(state => state.saveApplication);
+    const application = useApplicationStore(state => state.application);
     
-    const [formData, setFormData] = useState({
-        motivatedApplication: "",
-        status: "",
-        linkedInUrl: ""
-    });
-    
-    const [saved, setSaved] = useState(true);
     
     const handleChange = (id, value) => {
-        setFormData((prev) => ({...prev, [id]: value}));
-        if (saved) setSaved(false);
+        updateApplication(id, value, "application");
     }
     
     const handleSubmit = (e) => {
         if (e) e.preventDefault();
-        
-        console.log("Gemt:", formData)
-        
-        setSaved(true);
+        saveApplication();
     }
 
     return <div className="fullbleed">
         <form className="content-grid">
-            <InputField type={"textarea"} id={"motivatedApplication"} placeholder={"Motiveret Ansøgning"} title={"Motiveret Ansøgning"} size={"xl"} value={formData.motivatedApplication} onChange={handleChange}/>
-            <InputField type={"select"} id={"status"} title={"Status"} size={"l"} options={["Førstekontakt", "Afslag", "Fremtidig", "Process", "Interesseret", "Søgende", "Review"]} value={formData.status} onChange={handleChange}/>
-            <LinkedIn className={"col-span-8"} id={"linkedInUrl"} value={formData.linkedInUrl} onChange={handleChange}/>
+            <InputField type={"textarea"} id={"motivatedApplication"} placeholder={"Motiveret Ansøgning"} title={"Motiveret Ansøgning"} size={"xl"} value={application.motivatedApplication} onChange={handleChange}/>
+            <InputField type={"select"} id={"status"} title={"Status"} size={"l"} options={["Førstekontakt", "Afslag", "Fremtidig", "Process", "Interesseret", "Søgende", "Review"]} value={application.status} onChange={handleChange}/>
+            <LinkedIn className={"col-span-8"} id={"linkedInUrl"} value={application.linkedInUrl} onChange={handleChange}/>
         </form>
         <StudentNavigationBar categories={sideMenuItems} sidebar={true} saved={saved} onClick={handleSubmit}/>
     </div>

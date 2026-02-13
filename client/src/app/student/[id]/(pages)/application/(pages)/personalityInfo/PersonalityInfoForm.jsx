@@ -8,8 +8,8 @@ import { useApplicationStore } from "@/app/(global)/store/useApplicationStore";
 
 const PersonalityInfoForm = ({sideMenuItems}) => {
     const updateApplication = useApplicationStore(state => state.updateApplication);
-    const personality = useApplicationStore(state => state.personality);
     const saved = !useApplicationStore(state => state.unsaved);
+    const personality = useApplicationStore(state => state.personality);
 
     const handleChange = (id, value) => {
         updateApplication(id, value, "personality");

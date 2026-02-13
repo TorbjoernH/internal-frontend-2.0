@@ -54,8 +54,10 @@ export const useApplicationStore = create(
             },
 
             
-            saveApp: () => {
-
+            saveApplication: () => {
+                set ({
+                    unsaved: false
+                })
             }
         }),
         {
