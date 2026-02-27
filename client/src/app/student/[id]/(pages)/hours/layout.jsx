@@ -1,10 +1,10 @@
-import HoursWrapper from "./HoursWrapper";
+import HoursInitializer from "../../_initializers/HourInitializer";
 
 export default async function HoursLayout({ children, params }) {
     const {id} = await params;
   return (
-    <HoursWrapper userId={id}>
+    <HoursInitializer userId={id}>
       {children}
-    </HoursWrapper>
+    </HoursInitializer>
   );
 }

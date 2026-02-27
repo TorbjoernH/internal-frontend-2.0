@@ -4,20 +4,17 @@ import { persist, createJSONStorage} from "zustand/middleware"
 export const useSkillStore = create(
         persist(
             (set, get) => ({
-                userId: null,
                 activeSkills: [],
                 suggestedSkills: [],
                 unsaved: false,
                 isInitialized: false,
 
-                initialize: (userId, savedSkills, suggestedSkills) => {
+                initialize: (savedSkills) => {
                     
                     if (get().isInitialized) return;
 
                     set({
-                        userId,
                         activeSkills: savedSkills,
-                        suggestedSkills,
                         unsaved: false,
                         isInitialized: true,
                     });
@@ -35,11 +32,19 @@ export const useSkillStore = create(
                 },
                 
                 
-                removeSkill: (title) =>
+                removeSkill: (title) => {
                     set((state) => ({
                         activeSkills: state.activeSkills.filter((s) => s.title !== title),
                         unsaved: true,
-                    })),
+                    }));
+                },
+
+                saveSkills: () => {
+                    set({
+                        unsaved: false
+                    })
+                },
+                
 
                 setUnsaved: (value) => set({ unsaved: value}),
             }),
@@ -48,7 +53,7 @@ export const useSkillStore = create(
                 storage: createJSONStorage(() => sessionStorage),
 
                 partialize: (state) => ({
-                    [`user-${state.userId}`]: {
+                    [`skills`]: {
                         activeSkills: state.activeSkills,
                         suggestedSkills: state.suggestedSkills,
                     },

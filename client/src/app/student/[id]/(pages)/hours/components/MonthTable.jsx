@@ -8,14 +8,14 @@ import { useState } from "react";
 
 const MonthTable = ({id, month, year}) => {
     const index = useHoursStore(state => state.hoursIndex);
-    
-    const workDays = index[id][year][month].hours;
-    const status = index[id][year][month].status;
+    console.log(index);
+    const workDays = index[year][month].hours;
+    const status = index[year][month].status;
     
     return (
         <>
         <div className="p-1rem">
-            <MonthHeader id={id} month={month} year={year} status={status}/>
+            <MonthHeader month={month} year={year} status={status}/>
             <table className="w-full border-separate border-spacing-y-1rem table-fixed">
                 <thead className="">
                     <tr className="h-3rem">

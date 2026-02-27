@@ -2,18 +2,16 @@
 
 import StudentNavigationBar from "@/app/(global)/components/StudentNavigationBar";
 import InputField from "@/app/(global)/components/InputField";
-import Skill from "./Skill";
 import SkillList from "./SkillList";
-import { SampleSkills } from "../SampleSkills";
-import { useEffect, useState } from "react";
 import { useSkillStore } from "@/app/(global)/store/useSkillStore";
 
 
-export default function SkillListWrapper ({sideMenuItems, savedSkills, suggestedSkills, userId, addSkill, category}) {
-    const store = useSkillStore();
-    const saved = !store.unsaved;
-    const sampleSkills = addSkill ? suggestedSkills.filter((s) => !findAppliedSkill(s, store.activeSkills)) : suggestedSkills;
-    const categorySkills = addSkill ? [] : store.activeSkills.filter((s) => (s.tags.some((t) => category === t)))
+export default function SkillListWrapper ({sideMenuItems, suggestedSkills, addSkill, category}) {
+    const saved = !useSkillStore(state => state.unsaved);
+    const saveSkills = useSkillStore(state => state.saveSkills);
+    const activeSkills = useSkillStore(state => state.activeSkills);
+    const sampleSkills = addSkill ? suggestedSkills.filter((s) => !findAppliedSkill(s, activeSkills)) : suggestedSkills;
+    const categorySkills = addSkill ? [] : activeSkills.filter((s) => (s.tags.some((t) => category === t)))
     
     function findAppliedSkill(skill, targetList) {
         for (const s of targetList) {
@@ -21,16 +19,6 @@ export default function SkillListWrapper ({sideMenuItems, savedSkills, suggested
                 return true;
         }
     }
-
-    function saveSkill() {
-        store.setUnsaved(false);
-    }
-
-    useEffect(() => {
-        if (addSkill) {
-            store.initialize(userId, savedSkills, sampleSkills);
-        }
-    }, [userId]);
 
     return (
         <div className="fullbleed">
@@ -48,7 +36,7 @@ export default function SkillListWrapper ({sideMenuItems, savedSkills, suggested
             
             )}
             
-            <StudentNavigationBar categories={sideMenuItems} sidebar={true} showButton={true} saved={saved} onClick={saveSkill}/>
+            <StudentNavigationBar categories={sideMenuItems} sidebar={true} showButton={true} saved={saved} onClick={saveSkills}/>
         </div>
         ) 
 }

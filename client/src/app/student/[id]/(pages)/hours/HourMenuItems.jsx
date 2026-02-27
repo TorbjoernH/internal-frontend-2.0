@@ -3,7 +3,7 @@ import { MonthNames } from "./monthNames";
 // Creates the sidemenu items, will only display months for the selected year
 export default function getHourMenuItems(hours, id, selectedYear) {
 
-    const index = hours[id]
+    const index = hours
     if (!index) {
         console.log("Could not find hours for student: ", id);
         return [];
