@@ -2,26 +2,23 @@
 
 import StudentNavigationBar from "@/app/(global)/components/StudentNavigationBar";
 import InputField from "@/app/(global)/components/InputField";
-import Skill from "./Skill";
 import SkillList from "./SkillList";
-import { SampleSkills } from "../SampleSkills";
-import { useEffect, useState } from "react";
 import { useSkillStore } from "@/app/(global)/store/useSkillStore";
 
 
-export default function SkillListWrapper ({sideMenuItems, savedSkills, suggestedSkills, userId, addSkill, category}) {
-    const store = useSkillStore();
-    const saved = !store.unsaved;
+export default function SkillListWrapper ({sideMenuItems, suggestedSkills, addSkill, category}) {
+    const saved = !useSkillStore(state => state.unsaved);
     const saveSkills = useSkillStore(state => state.saveSkills);
-    const sampleSkills = addSkill ? suggestedSkills.filter((s) => !findAppliedSkill(s, store.activeSkills)) : suggestedSkills;
-    const categorySkills = addSkill ? [] : store.activeSkills.filter((s) => (s.tags.some((t) => category === t)))
+    const activeSkills = useSkillStore(state => state.activeSkills);
+    const sampleSkills = addSkill ? suggestedSkills.filter((s) => !findAppliedSkill(s, activeSkills)) : suggestedSkills;
+    const categorySkills = addSkill ? [] : activeSkills.filter((s) => (s.tags.some((t) => category === t)))
     
     function findAppliedSkill(skill, targetList) {
         for (const s of targetList) {
             if (skill.title === s.title)
                 return true;
         }
-    }   
+    }
 
     return (
         <div className="fullbleed">

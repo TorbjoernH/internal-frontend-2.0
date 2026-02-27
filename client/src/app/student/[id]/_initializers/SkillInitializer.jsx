@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { useSkillStore } from "@/app/(global)/store/useSkillStore";
 
-export default function SkillInitializer ({children, userid}) {
+export default function SkillInitializer ({children}) {
     const isInitialized = useSkillStore(state => state.isInitialized)
     const initialize = useSkillStore(state => state.initialize)
 
@@ -11,7 +11,7 @@ export default function SkillInitializer ({children, userid}) {
     const savedSkills = []
 
     useEffect(() => {
-        initialize(userid, savedSkills);
+        initialize(savedSkills);
     }, [isInitialized, initialize]);
 
     return children;
