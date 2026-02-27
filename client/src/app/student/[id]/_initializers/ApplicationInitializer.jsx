@@ -10,7 +10,6 @@ export default function ApplicationInitializer({ children }) {
     useEffect(() => {
         if (!isInitialized) {
             initialize();
-            console.log("Creating app store")
         }
 
     }, [isInitialized, initialize])

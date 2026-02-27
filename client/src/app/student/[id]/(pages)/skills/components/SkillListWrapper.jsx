@@ -12,6 +12,7 @@ import { useSkillStore } from "@/app/(global)/store/useSkillStore";
 export default function SkillListWrapper ({sideMenuItems, savedSkills, suggestedSkills, userId, addSkill, category}) {
     const store = useSkillStore();
     const saved = !store.unsaved;
+    const saveSkills = useSkillStore(state => state.saveSkills);
     const sampleSkills = addSkill ? suggestedSkills.filter((s) => !findAppliedSkill(s, store.activeSkills)) : suggestedSkills;
     const categorySkills = addSkill ? [] : store.activeSkills.filter((s) => (s.tags.some((t) => category === t)))
     
@@ -20,17 +21,7 @@ export default function SkillListWrapper ({sideMenuItems, savedSkills, suggested
             if (skill.title === s.title)
                 return true;
         }
-    }
-
-    function saveSkill() {
-        store.setUnsaved(false);
-    }
-
-    useEffect(() => {
-        if (addSkill) {
-            store.initialize(userId, savedSkills, sampleSkills);
-        }
-    }, [userId]);
+    }   
 
     return (
         <div className="fullbleed">
@@ -48,7 +39,7 @@ export default function SkillListWrapper ({sideMenuItems, savedSkills, suggested
             
             )}
             
-            <StudentNavigationBar categories={sideMenuItems} sidebar={true} showButton={true} saved={saved} onClick={saveSkill}/>
+            <StudentNavigationBar categories={sideMenuItems} sidebar={true} showButton={true} saved={saved} onClick={saveSkills}/>
         </div>
         ) 
 }

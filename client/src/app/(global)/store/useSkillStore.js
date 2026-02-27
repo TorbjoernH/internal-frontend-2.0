@@ -10,14 +10,13 @@ export const useSkillStore = create(
                 unsaved: false,
                 isInitialized: false,
 
-                initialize: (userId, savedSkills, suggestedSkills) => {
+                initialize: (userId, savedSkills) => {
                     
                     if (get().isInitialized) return;
 
                     set({
                         userId,
                         activeSkills: savedSkills,
-                        suggestedSkills,
                         unsaved: false,
                         isInitialized: true,
                     });
@@ -35,11 +34,19 @@ export const useSkillStore = create(
                 },
                 
                 
-                removeSkill: (title) =>
+                removeSkill: (title) => {
                     set((state) => ({
                         activeSkills: state.activeSkills.filter((s) => s.title !== title),
                         unsaved: true,
-                    })),
+                    }));
+                },
+
+                saveSkills: () => {
+                    set({
+                        unsaved: false
+                    })
+                },
+                
 
                 setUnsaved: (value) => set({ unsaved: value}),
             }),
