@@ -4,29 +4,26 @@ import InputField from "@/app/(global)/components/InputField";
 import StudentNavigationBar from "@/app/(global)/components/StudentNavigationBar";
 import { useEffect, useState } from "react";
 import { useInfoStore } from "@/app/(global)/store/useInfoStore";
+import { fetchStudent } from "@/lib/api/student";
 
 const StandardInfoForm = ({sideMenuItems}) => {   
     const information = useInfoStore(state => state.information);
     const updateInfo = useInfoStore(state => state.updateInfo);
     const saveInfo = useInfoStore(state => state.saveInfo);
     const saved = !useInfoStore(state => state.unsaved);
+
+    async function testGet() {
+        const testId = "019c2816-0e22-76a8-b2a5-9ef328055bae";
+        try {
+            const response = await fetchStudent(testId);
+
+            console.log(response);
+        } catch (err) {
+            console.error(err);
+        }
+
+    }
     
-    // const{
-    //     information,
-    //     updateInfo,
-    //     saveInfo,
-    //     unsaved,
-    // } = useInfoStore(state => ({
-    //     information: state.information,
-    //     updateInfo: state.updateInfo,
-    //     saveInfo: state.saveInfo,
-
-    //     unsaved: state.unsaved,
-    // }))
-    // const saved = !unsaved;
-
-    // const [formData, setFormData] = useState(information);
-
     const handleChange = (id, value) => {
         updateInfo({ ...information, [id]: value });
     }
@@ -37,6 +34,7 @@ const StandardInfoForm = ({sideMenuItems}) => {
     }
 
     return <div className="fullbleed">
+        <button className="hover:cursor-pointer hover:border-2" onClick={testGet}>TEST GET</button>
         <form className="content-grid">
             <InputField type={"text"} id={"firstName"} placeholder={"Fornavn"} title={"Fornavn"} size={"s"} value={information.firstName} onChange={handleChange}/>
             <InputField type={"text"} id={"lastName"} placeholder={"Efternavn"} title={"Efternavn"} size={"s"} value={information.lastName} onChange={handleChange}/>
