@@ -1,6 +1,7 @@
 export const SampleStudents = [
   {
-    id: 0,
+    id: "019c2816-0e22-76a8-b2a5-9ef328055bae",
+    number: 0,
     name: "Helt Stor Bjørn Ad",
     status: "ANSØGT",
     salaryStatus: "IGANGVÆRENDE",
@@ -146,7 +147,8 @@ export const SampleStudents = [
     ]
   },
   {
-    id: 1,
+    id: "019cb428-42b1-7464-8891-ee2e674c0abc",
+    number: 1,
     name: "Snugma",
     status: "AFVIST",
     salaryStatus: "N/A",
@@ -159,7 +161,8 @@ export const SampleStudents = [
     ]
   },
   {
-    id: 2,
+    id: "019cb428-e4d2-7c61-8511-7cbc6b5df45a",
+    number: 2,
     name: "Rablende Wilda",
     status: "SAMTALE",
     salaryStatus: "N/A",

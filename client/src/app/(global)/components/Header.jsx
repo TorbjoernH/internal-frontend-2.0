@@ -3,6 +3,7 @@ import logo from "../../../assets/Logo gennemsigtig hvid tekst.png";
 import Image from "next/image";
 
 const Header = () => {
+    const username = "";
     return ( 
         <header className="fullbleed flex items-center justify-between text-white bg-offblack-secondary p-0.5rem" >
             <Link href="/" target={"_blank"} rel={"noreferrer"} className="">
@@ -14,7 +15,7 @@ const Header = () => {
                 />
             </Link>
             <h4>
-                BRUGERNAVN
+                {username}
             </h4>
             <button>
                 LOG UD
