@@ -35,6 +35,7 @@ export default function Home() {
           <StudentRow
             key={student.id}
             id={student.id}
+            number={student.number}
             name={student.name}
             status={student.status}
             salaryStatus={student.salaryStatus}

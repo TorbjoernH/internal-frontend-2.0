@@ -158,7 +158,8 @@ export const SampleStudents = [
         hours: 5,
         minutes: 0
       },
-    ]
+    ],
+    months: [],
   },
   {
     id: "019cb428-e4d2-7c61-8511-7cbc6b5df45a",
@@ -172,7 +173,8 @@ export const SampleStudents = [
         hours: 5,
         minutes: 0
       },
-    ]
+    ],
+    months: [],
   },
 ];
 return SampleStudents;
