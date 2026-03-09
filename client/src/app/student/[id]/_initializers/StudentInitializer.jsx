@@ -10,10 +10,8 @@ export default function StudentInitializer({ children, studentId}) {
 
     useEffect(() => {
         async function loadStudent() {
-
             if (!isInitialized && studentId) {
                 const student = await fetchStudent(studentId);
-                console.log(student);
                 initialize(student);
             }
         }

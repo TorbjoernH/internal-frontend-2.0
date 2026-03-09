@@ -2,15 +2,16 @@
 
 import InputField from "@/app/(global)/components/InputField";
 import StudentNavigationBar from "@/app/(global)/components/StudentNavigationBar";
-import { useEffect, useState } from "react";
 import { useInfoStore } from "@/app/(global)/store/useInfoStore";
 import { fetchStudent } from "@/lib/api/student";
+import { useStudentStore } from "@/app/(global)/store/useStudentStore";
 
 const StandardInfoForm = ({sideMenuItems}) => {   
     const information = useInfoStore(state => state.information);
     const updateInfo = useInfoStore(state => state.updateInfo);
     const saveInfo = useInfoStore(state => state.saveInfo);
     const saved = !useInfoStore(state => state.unsaved);
+    const studentId = useStudentStore(state => state.studentId);
 
     async function testGet() {
         const testId = "019c2816-0e22-76a8-b2a5-9ef328055bae";
@@ -24,36 +25,46 @@ const StandardInfoForm = ({sideMenuItems}) => {
 
     }
     
-    const handleChange = (id, value) => {
-        updateInfo({ ...information, [id]: value });
+    const handleChange = (compositeId, value, type = "text") => {
+        const [section, key] = compositeId.split('.');
+
+        let parsedValue = value;
+        if (type === "number") parsedValue = Number(value);
+        if (type === "checkbox") parsedValue = Boolean(value);
+
+        updateInfo(section, key, parsedValue);
     }
 
     const handleSubmit = (e) => {
         if (e) e.preventDefault();
-        saveInfo();
+        saveInfo(studentId);
     }
 
     return <div className="fullbleed">
         <button className="hover:cursor-pointer hover:border-2" onClick={testGet}>TEST GET</button>
         <form className="content-grid">
-            <InputField type={"text"} id={"firstName"} placeholder={"Fornavn"} title={"Fornavn"} size={"s"} value={information.firstName} onChange={handleChange}/>
-            <InputField type={"text"} id={"lastName"} placeholder={"Efternavn"} title={"Efternavn"} size={"s"} value={information.lastName} onChange={handleChange}/>
+            <InputField type={"text"} id={"generalInfo.firstName"} placeholder={"Fornavn"} title={"Fornavn"} size={"s"} value={information.generalInfo.firstName} onChange={handleChange}/>
+            <InputField type={"text"} id={"generalInfo.lastName"} placeholder={"Efternavn"} title={"Efternavn"} size={"s"} value={information.generalInfo.lastName} onChange={handleChange}/>
 
-            <InputField type={"date"} id={"birthday"} placeholder={""} title={"Fødselsdag"} size={"s"} value={information.birthday} onChange={handleChange}/>
-            <InputField type={"select"} id={"gender"} title={"Køn"} size={"s"} options={["Mand", "Kvinde", "Andet"]} value={information.gender} onChange={handleChange}/>
+            <InputField type={"text"} id={"generalInfo.email"} placeholder={"Email"} title={"Email"} size={"s"} value={information.generalInfo.email} onChange={handleChange}/>
+            <InputField type={"text"} id={"generalInfo.phoneNumber"} placeholder={"Telefon"} title={"Telefon"} size={"s"} value={information.generalInfo.phoneNumber} onChange={handleChange}/>
 
-            <InputField type={"text"} id={"address"} placeholder={"Adresse"} title={"Adresse"} size={"l"} value={information.address} onChange={handleChange}/>
-            <InputField type={"text"} id={"city"} placeholder={"By"} title={"By"} size={"s"} value={information.city} onChange={handleChange}/>
-            <InputField type={"number"} id={"zip"} placeholder={"Postnummer"} title={"Postnummer"} size={"s"} value={information.zip} onChange={handleChange}/>
+            <InputField type={"date"} id={"generalInfo.birthday"} placeholder={""} title={"Fødselsdag"} size={"s"} value={information.generalInfo.birthday} onChange={handleChange}/>
+            <InputField type={"select"} id={"generalInfo.gender"} title={"Køn"} size={"s"} options={["Mand", "Kvinde", "Andet"]} value={information.generalInfo.gender} onChange={handleChange}/>
 
-            <InputField type={"text"} id={"homeAddress"} placeholder={"Hjemby Adresse"} title={"Hjemby Adresse"} size={"l"} value={information.homeAddress} onChange={handleChange}/>
-            <InputField type={"text"} id={"homeCity"} placeholder={"Hjemby"} title={"Hjemby"} size={"s"} value={information.homeCity} onChange={handleChange}/>
-            <InputField type={"number"} id={"homeZip"} placeholder={"Hjemby Postnummer"} title={"Hjemby Postnummer"} size={"s"} value={information.homeZip} onChange={handleChange}/>
+            <InputField type={"checkbox"} id={"transport.hasCar"} title={"Har de bil?"} size={"s"} value={information.transport.hasCar} onChange={(id, val) => handleChange(id, val, "checkbox")}/>
+            <InputField type={"number"} id={"transport.transportRange"} placeholder={"Transportvillighed"} title={"Transportvillighed"} size={"s"} value={information.transport.transportRange} onChange={(id, val) => handleChange(id, val, "number")}/>
 
-            <InputField type={"text"} id={"educationId"} placeholder={"Uddannelses ID"} title={"Uddannelses ID"} size={"s"} value={information.educationId} onChange={handleChange}/>
-            <InputField type={"number"} id={"semester"} placeholder={"Semester"} title={"Semester"} size={"s"} value={information.semester} onChange={handleChange}/>
-            <InputField type={"checkbox"} id={"hasCar"} title={"Har de bil?"} size={"s"} value={information.hasCar} onChange={handleChange}/>
-            <InputField type={"number"} id={"transportRange"} placeholder={"Transportvillighed"} title={"Transportvillighed"} size={"s"} value={information.transportRange} onChange={handleChange}/>
+            <InputField type={"text"} id={"address.address"} placeholder={"Adresse"} title={"Adresse"} size={"l"} value={information.address.address} onChange={handleChange}/>
+            <InputField type={"text"} id={"address.city"} placeholder={"By"} title={"By"} size={"s"} value={information.address.city} onChange={handleChange}/>
+            <InputField type={"number"} id={"address.zip"} placeholder={"Postnummer"} title={"Postnummer"} size={"s"} value={information.address.zip} onChange={handleChange}/>
+
+            <InputField type={"text"} id={"address.homeAddress"} placeholder={"Hjemby Adresse"} title={"Hjemby Adresse"} size={"l"} value={information.address.homeAddress} onChange={handleChange}/>
+            <InputField type={"text"} id={"address.homeCity"} placeholder={"Hjemby"} title={"Hjemby"} size={"s"} value={information.address.homeCity} onChange={handleChange}/>
+            <InputField type={"number"} id={"address.homeZip"} placeholder={"Hjemby Postnummer"} title={"Hjemby Postnummer"} size={"s"} value={information.address.homeZip} onChange={(id, val) => handleChange(id, val, "number")}/>
+
+            <InputField type={"text"} id={"education.educationId"} placeholder={"Uddannelses ID"} title={"Uddannelses ID"} size={"s"} value={information.education.educationId} onChange={handleChange}/>
+            <InputField type={"number"} id={"education.semester"} placeholder={"Semester"} title={"Semester"} size={"s"} value={information.education.semester} onChange={(id, val) => handleChange(id, val, "number")}/>
         </form>
       <StudentNavigationBar categories={sideMenuItems} sidebar={true} saved={saved} type="submit" onClick={handleSubmit}/>
     </div>

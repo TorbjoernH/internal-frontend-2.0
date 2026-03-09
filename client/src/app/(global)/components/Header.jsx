@@ -2,8 +2,8 @@ import Link from "next/link";
 import logo from "../../../assets/Logo gennemsigtig hvid tekst.png";
 import Image from "next/image";
 
-const Header = () => {
-    const username = "";
+const Header = ({username}) => {
+    //const username = "";
     return ( 
         <header className="fullbleed flex items-center justify-between text-white bg-offblack-secondary p-0.5rem" >
             <Link href="/" target={"_blank"} rel={"noreferrer"} className="">

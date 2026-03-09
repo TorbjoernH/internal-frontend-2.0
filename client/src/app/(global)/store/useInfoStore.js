@@ -1,3 +1,4 @@
+import { saveInformation } from "@/lib/api/information";
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 
@@ -5,21 +6,31 @@ export const useInfoStore = create(
     persist(
         (set, get) => ({
             information: {
-                firstName: "",
-                lastName: "",
-                birthday: "",
-                gender: "",
-                address: "",
-                city: "",
-                zip: 0,
-                homeAddress: "",
-                homeCity: "",
-                homeZip: 0,
-                educationId: "",
-                semester: 0,
-                hasCar: false,
-                transportRange: 0,
-                notes: ""
+                generalInfo: {
+                    firstName: "",
+                    lastName: "",
+                    email: "",
+                    gender: 0,
+                    phoneNumber: "",
+                    note: ""
+                },
+                address: {
+                    street: "",
+                    city: "",
+                    zip: "",
+                    homeCity: "",
+                    homeCityAddress: "",
+                    homeCityZip: ""
+                },
+                transport: {
+                    hasCar: false,
+                    transportRange: 0,
+                    transport: null
+                },
+                education: {
+                    educationId: "",
+                    semester: 0
+                }
             },
             isInitialized: false,
             unsaved: false,
@@ -33,16 +44,23 @@ export const useInfoStore = create(
                 })
             },
             
-            updateInfo: (input) => {
+            updateInfo: (section, key, value) => {
                 
-                set({
-                    information: input,
+                set((state) => ({
+                    information: {
+                        ...state.information,
+                        [section]: {
+                            ...state.information[section],
+                            [key]: value
+                        }
+                    },
                     unsaved: true
-                });
+                }));
             },
-
-            saveInfo: () => {
+            
+            saveInfo: async (studentId) => {
                 console.log("Gemt", get().information);
+                await saveInformation(studentId, get().information)
                 set({
                     unsaved: false
                 })

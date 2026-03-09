@@ -4,7 +4,7 @@ import StudentRow from "./homeComponents/StudentRow";
 
 export default function Home() {
   const sampleStudent = SampleStudents;
-
+  
   return (
     <main>
       <Header />
