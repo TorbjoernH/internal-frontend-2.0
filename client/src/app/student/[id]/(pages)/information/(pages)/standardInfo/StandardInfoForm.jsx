@@ -30,7 +30,8 @@ const StandardInfoForm = ({sideMenuItems}) => {
 
         let parsedValue = value;
         if (type === "number") parsedValue = Number(value);
-        if (type === "checkbox") parsedValue = Boolean(value);
+        else if (type === "checkbox") parsedValue = Boolean(value);
+        
 
         updateInfo(section, key, parsedValue);
     }
@@ -39,6 +40,12 @@ const StandardInfoForm = ({sideMenuItems}) => {
         if (e) e.preventDefault();
         saveInfo(studentId);
     }
+
+    const genderOptions = [
+        { label: "Mand", value: 0 },
+        { label: "Kvinde", value: 1 },
+        { label: "Andet", value: 2 }
+    ];
 
     return <div className="fullbleed">
         <button className="hover:cursor-pointer hover:border-2" onClick={testGet}>TEST GET</button>
@@ -50,21 +57,20 @@ const StandardInfoForm = ({sideMenuItems}) => {
             <InputField type={"text"} id={"generalInfo.phoneNumber"} placeholder={"Telefon"} title={"Telefon"} size={"s"} value={information.generalInfo.phoneNumber} onChange={handleChange}/>
 
             <InputField type={"date"} id={"generalInfo.birthday"} placeholder={""} title={"Fødselsdag"} size={"s"} value={information.generalInfo.birthday} onChange={handleChange}/>
-            <InputField type={"select"} id={"generalInfo.gender"} title={"Køn"} size={"s"} options={["Mand", "Kvinde", "Andet"]} value={information.generalInfo.gender} onChange={handleChange}/>
+            <InputField type={"select"} id={"generalInfo.gender"} title={"Køn"} size={"s"} options={genderOptions} value={information.generalInfo.gender} onChange={(id, val) => handleChange(id, val, "number")}/>
 
             <InputField type={"checkbox"} id={"transport.hasCar"} title={"Har de bil?"} size={"s"} value={information.transport.hasCar} onChange={(id, val) => handleChange(id, val, "checkbox")}/>
             <InputField type={"number"} id={"transport.transportRange"} placeholder={"Transportvillighed"} title={"Transportvillighed"} size={"s"} value={information.transport.transportRange} onChange={(id, val) => handleChange(id, val, "number")}/>
 
             <InputField type={"text"} id={"address.address"} placeholder={"Adresse"} title={"Adresse"} size={"l"} value={information.address.address} onChange={handleChange}/>
             <InputField type={"text"} id={"address.city"} placeholder={"By"} title={"By"} size={"s"} value={information.address.city} onChange={handleChange}/>
-            <InputField type={"number"} id={"address.zip"} placeholder={"Postnummer"} title={"Postnummer"} size={"s"} value={information.address.zip} onChange={handleChange}/>
+            <InputField type={"number"} id={"address.zip"} placeholder={"Postnummer"} title={"Postnummer"} size={"s"} value={information.address.zip} onChange={(id, val) => handleChange(id, val, "number")}/>
 
-            <InputField type={"text"} id={"address.homeAddress"} placeholder={"Hjemby Adresse"} title={"Hjemby Adresse"} size={"l"} value={information.address.homeAddress} onChange={handleChange}/>
+            <InputField type={"text"} id={"address.homeCityAddress"} placeholder={"Hjemby Adresse"} title={"Hjemby Adresse"} size={"l"} value={information.address.homeCityAddress} onChange={handleChange}/>
             <InputField type={"text"} id={"address.homeCity"} placeholder={"Hjemby"} title={"Hjemby"} size={"s"} value={information.address.homeCity} onChange={handleChange}/>
-            <InputField type={"number"} id={"address.homeZip"} placeholder={"Hjemby Postnummer"} title={"Hjemby Postnummer"} size={"s"} value={information.address.homeZip} onChange={(id, val) => handleChange(id, val, "number")}/>
+            <InputField type={"number"} id={"address.homeCityZip"} placeholder={"Hjemby Postnummer"} title={"Hjemby Postnummer"} size={"s"} value={information.address.homeCityZip} onChange={(id, val) => handleChange(id, val, "number")}/>
 
-            <InputField type={"text"} id={"education.educationId"} placeholder={"Uddannelses ID"} title={"Uddannelses ID"} size={"s"} value={information.education.educationId} onChange={handleChange}/>
-            <InputField type={"number"} id={"education.semester"} placeholder={"Semester"} title={"Semester"} size={"s"} value={information.education.semester} onChange={(id, val) => handleChange(id, val, "number")}/>
+            
         </form>
       <StudentNavigationBar categories={sideMenuItems} sidebar={true} saved={saved} type="submit" onClick={handleSubmit}/>
     </div>
@@ -72,3 +78,5 @@ const StandardInfoForm = ({sideMenuItems}) => {
 
 export default StandardInfoForm;
 
+{/* <InputField type={"text"} id={"education.educationId"} placeholder={"Uddannelses ID"} title={"Uddannelses ID"} size={"s"} value={information.education.educationId} onChange={handleChange}/> */}
+            // <InputField type={"number"} id={"education.semester"} placeholder={"Semester"} title={"Semester"} size={"s"} value={information.education.semester} onChange={(id, val) => handleChange(id, val, "number")}/>

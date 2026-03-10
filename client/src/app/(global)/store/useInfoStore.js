@@ -10,27 +10,27 @@ export const useInfoStore = create(
                     firstName: "",
                     lastName: "",
                     email: "",
-                    gender: 0,
+                    gender: null,
                     phoneNumber: "",
                     note: ""
                 },
                 address: {
                     street: "",
                     city: "",
-                    zip: "",
+                    zip: 0,
                     homeCity: "",
                     homeCityAddress: "",
-                    homeCityZip: ""
+                    homeCityZip: 0
                 },
                 transport: {
                     hasCar: false,
                     transportRange: 0,
                     transport: null
                 },
-                education: {
-                    educationId: "",
-                    semester: 0
-                }
+                // education: {
+                //     educationId: "",
+                //     semester: 0
+                // }
             },
             isInitialized: false,
             unsaved: false,

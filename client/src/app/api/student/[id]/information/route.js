@@ -2,8 +2,8 @@ import { NextResponse } from "next/server";
 import { BACKEND_URL } from "@/lib/config";
 
 export async function PUT(request, {params}) {
-    const { id } = params;
-    const body = request.json();
+    const { id } = await params;
+    const body = await request.json();
 
     const res = await fetch(`${BACKEND_URL}/Student/${id}/UpdateStudentInformation`, {
         method: 'PUT',

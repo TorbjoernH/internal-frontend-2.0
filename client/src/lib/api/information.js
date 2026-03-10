@@ -9,3 +9,4 @@ export async function saveInformation(studentId, information) {
 
     if (!res.ok) throw new Error("Failed to save information");
 }
+
