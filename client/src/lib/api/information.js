@@ -7,6 +7,15 @@ export async function saveInformation(studentId, information) {
         body: JSON.stringify(information)
     });
 
-    if (!res.ok) throw new Error("Failed to save information");
+    if (!res.ok) throw new Error("Failed to save information for studentId:", studentId);
 }
 
+export async function fetchInformation(studentId) {
+    const res = await fetch(`/api/student/${studentId}/information`);
+
+    if (!res.ok) {
+        throw new Error("Failed to get information for studentid:", studentId);
+    }
+
+    return res.json();
+}

@@ -75,8 +75,7 @@ const StandardInfoForm = ({sideMenuItems}) => {
       <StudentNavigationBar categories={sideMenuItems} sidebar={true} saved={saved} type="submit" onClick={handleSubmit}/>
     </div>
 }
+{/* <InputField type={"text"} id={"education.educationId"} placeholder={"Uddannelses ID"} title={"Uddannelses ID"} size={"s"} value={information.education.educationId} onChange={handleChange}/> */}
+{/* <InputField type={"number"} id={"education.semester"} placeholder={"Semester"} title={"Semester"} size={"s"} value={information.education.semester} onChange={(id, val) => handleChange(id, val, "number")}/> */}
 
 export default StandardInfoForm;
-
-{/* <InputField type={"text"} id={"education.educationId"} placeholder={"Uddannelses ID"} title={"Uddannelses ID"} size={"s"} value={information.education.educationId} onChange={handleChange}/> */}
-            // <InputField type={"number"} id={"education.semester"} placeholder={"Semester"} title={"Semester"} size={"s"} value={information.education.semester} onChange={(id, val) => handleChange(id, val, "number")}/>

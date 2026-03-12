@@ -22,3 +22,16 @@ export async function PUT(request, {params}) {
     return NextResponse.json(data);
     
 }
+
+export async function GET(request, {params}) {
+    const { id } = await params;
+
+    const res = await fetch(`${BACKEND_URL}/Student/${id}/GetStudentInformation`);
+
+    if (!res.ok) {
+        return NextResponse.json({ error: "Failed to get information for studentid:", id}, { status: 500 });
+    }
+
+    const data = await res.json();
+    return NextResponse.json(data);
+}
