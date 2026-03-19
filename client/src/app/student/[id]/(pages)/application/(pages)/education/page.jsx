@@ -12,7 +12,6 @@ export default async function Education({ params }) {
 
   return (
     <main>
-      <Header />
       <StudentNavigationBar categories={mainMenuItems} />
       <EducationForm sideMenuItems={sideMenuItems}/>
     </main>

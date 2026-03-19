@@ -10,7 +10,6 @@ export default async function RemoveStudent({ params }) {
 
   return (
     <main>
-      <Header />
       <StudentNavigationBar categories={mainMenuItems} />
       <StudentNavigationBar categories={sideMenuItems} sidebar={true}/>
     </main>

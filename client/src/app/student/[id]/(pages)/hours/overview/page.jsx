@@ -11,7 +11,6 @@ export default async function Hours({ params }) {
 
   return (
     <main>
-      <Header />
       <StudentNavigationBar categories={mainMenuItems} />
       <OverviewWrapper id={id}/>
       <HourMenu selectedYear={year} id={id}/>

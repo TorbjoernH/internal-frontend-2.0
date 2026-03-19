@@ -12,7 +12,6 @@ export default async function Notes({ params }) {
 
   return (
     <main>
-      <Header />
       <StudentNavigationBar categories={mainMenuItems} />
       <NotesForm sideMenuItems={sideMenuItems}/>
     </main>

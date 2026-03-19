@@ -9,7 +9,7 @@ const SkillList = ({skills, selected}) => {
                             level={skill.level} 
                             selected={selected} 
                             tags={skill.tags}
-                            />
+                        />
                     )}
                 </div>
 }

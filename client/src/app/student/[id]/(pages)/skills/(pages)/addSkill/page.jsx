@@ -25,7 +25,6 @@ export default async function AddSkill ({params}) {
 
     return (
         <main>
-            <Header/>
             <StudentNavigationBar categories={mainMenuItems}/>
             <SkillListWrapper sideMenuItems={sideMenuItems} savedSkills={savedSkills} suggestedSkills={sampleSkills} userId={id} addSkill={true}/>
         </main>

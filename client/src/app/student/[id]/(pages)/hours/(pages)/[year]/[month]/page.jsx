@@ -10,7 +10,6 @@ export default async function Hours({ params }) {
 
   return (
     <main>
-      <Header/>
       <StudentNavigationBar categories={mainMenuItems} />
       <MonthTable id={id} month={month} year={year}/>
     </main>

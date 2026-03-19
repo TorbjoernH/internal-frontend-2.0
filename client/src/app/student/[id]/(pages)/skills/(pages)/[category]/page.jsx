@@ -18,7 +18,6 @@ export default async function SkillCategory ({params}) {
     const skills = SampleSkills.filter((skill) => skill.tags.includes(category));
     return (
         <main>
-            <Header/>
             <StudentNavigationBar categories={mainMenuItems}/>
             <SkillListWrapper 
                 sideMenuItems={sideMenuItems} 

@@ -12,7 +12,6 @@ export default async function PersonalityInfo({ params }) {
 
   return (
     <main>
-      <Header />
       <StudentNavigationBar categories={mainMenuItems} />
       <PersonalityInfoForm sideMenuItems={sideMenuItems}/>
     </main>

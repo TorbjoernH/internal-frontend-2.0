@@ -12,7 +12,6 @@ export default async function Experience({ params }) {
 
   return (
     <main>
-      <Header />
       <StudentNavigationBar categories={mainMenuItems} />
       <ExperienceList sideMenuItems={sideMenuItems}/>
     </main>

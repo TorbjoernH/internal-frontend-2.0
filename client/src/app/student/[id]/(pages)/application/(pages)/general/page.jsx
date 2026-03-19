@@ -13,7 +13,6 @@ export default async function General({ params }) {
 
   return (
     <main>
-      <Header />
       <StudentNavigationBar categories={mainMenuItems} />
       <GeneralForm sideMenuItems={sideMenuItems}/>
     </main>
