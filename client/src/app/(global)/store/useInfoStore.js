@@ -10,6 +10,7 @@ export const useInfoStore = create(
                     firstName: "",
                     lastName: "",
                     email: "",
+                    birthday: "",
                     gender: null,
                     phoneNumber: "",
                     note: ""
@@ -25,21 +26,22 @@ export const useInfoStore = create(
                 transport: {
                     hasCar: false,
                     transportRange: 0,
-                    transport: null
                 },
-                // education: {
-                //     educationId: "",
-                //     semester: 0
-                // }
+                education: {
+                    id: null,
+                    nameOfEducation: "",
+                    semester: 0,
+                    currentEducation: null
+                }
             },
             isInitialized: false,
             unsaved: false,
             
-            initialize: () => {
-                
+            initialize: (inputInfo) => {
                 if (get().isInitialized) return;
-                
+
                 set({
+                    information: inputInfo,
                     isInitialized: true
                 })
             },

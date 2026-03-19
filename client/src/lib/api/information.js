@@ -1,3 +1,5 @@
+import { mapStudentToInformation } from "./mappers/information";
+
 export async function saveInformation(studentId, information) {
     const res = await fetch(`/api/student/${studentId}/information`, {
         method: 'PUT',
@@ -12,10 +14,12 @@ export async function saveInformation(studentId, information) {
 
 export async function fetchInformation(studentId) {
     const res = await fetch(`/api/student/${studentId}/information`);
-
+    
     if (!res.ok) {
         throw new Error("Failed to get information for studentid:", studentId);
     }
 
-    return res.json();
+    const data = await res.json();
+
+    return mapStudentToInformation(data);
 }

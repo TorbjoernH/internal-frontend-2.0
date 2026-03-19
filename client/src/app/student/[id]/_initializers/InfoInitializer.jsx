@@ -2,16 +2,21 @@
 
 import { useEffect } from "react";
 import { useInfoStore } from "@/app/(global)/store/useInfoStore";
+import { fetchInformation } from "@/lib/api/information";
 
-export default function InfoInitializer({ children }) {
+export default function InfoInitializer({ children, studentId }) {
     const initialize = useInfoStore(state => state.initialize);
     const isInitialized = useInfoStore(state => state.isInitialized);
 
     useEffect(() => {
-        if (!isInitialized) {
-            initialize();
+        async function loadInfo() {
+            if (studentId) {
+                const information = await fetchInformation(studentId);
+                initialize(information);
+            }
         }
-    }, [isInitialized, initialize]);
+        loadInfo();
+    }, [studentId]);
 
     return children;
 }

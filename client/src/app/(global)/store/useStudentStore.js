@@ -7,15 +7,17 @@ export const useStudentStore = create(
             studentNumber: null,
             studentId: null,
             studentName: "",
+            student: {},
             isInitialized: false,
             
-            initialize: (student) => {
+            initialize: (inputStudent) => {
                 if (get().isInitialized) { return; }
 
                 set({
-                    studentNumber: student.studentNumber,
-                    studentId: student.id,
-                    studentName: student.firstName,
+                    studentNumber: inputStudent.studentNumber,
+                    studentId: inputStudent.id,
+                    studentName: inputStudent.firstName,
+                    student: inputStudent,
                     isInitialized: true
                 })
             },

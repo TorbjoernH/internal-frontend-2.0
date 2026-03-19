@@ -17,7 +17,6 @@ export async function PUT(request, {params}) {
         console.log("response: ",  res);
         return NextResponse.json({ error: "Failed to update information for studentid:" + id}, { status: 500 });
     }
-
     const data = await res.json();
     return NextResponse.json(data);
     

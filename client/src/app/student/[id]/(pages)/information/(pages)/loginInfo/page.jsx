@@ -12,8 +12,7 @@ export default async function LoginInfo({ params }) {
   return (
     <main>
       <StudentNavigationBar categories={mainMenuItems} />
-      <StudentNavigationBar categories={sideMenuItems} sidebar={true}/>
-      
+      <StudentNavigationBar categories={sideMenuItems} sidebar={true}/> 
     </main>
   );
 }

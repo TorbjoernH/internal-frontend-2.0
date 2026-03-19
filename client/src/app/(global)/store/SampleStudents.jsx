@@ -1,6 +1,6 @@
 export const SampleStudents = [
   {
-    id: "019c2816-0e22-76a8-b2a5-9ef328055bae",
+    id: "019d0602-cce8-73fd-9d14-accbf8624752",
     number: 0,
     name: "Helt Stor Bjørn Ad",
     status: "ANSØGT",
@@ -147,7 +147,7 @@ export const SampleStudents = [
     ]
   },
   {
-    id: "019cb428-42b1-7464-8891-ee2e674c0abc",
+    id: "019d0602-f96e-7588-b3b8-d78f1299989e",
     number: 1,
     name: "Snugma",
     status: "AFVIST",
@@ -162,7 +162,7 @@ export const SampleStudents = [
     months: [],
   },
   {
-    id: "019cb428-e4d2-7c61-8511-7cbc6b5df45a",
+    id: "019d0603-0965-7c96-b13a-d9ef174d2639",
     number: 2,
     name: "Rablende Wilda",
     status: "SAMTALE",
