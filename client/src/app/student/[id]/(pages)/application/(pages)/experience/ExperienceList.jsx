@@ -4,6 +4,7 @@ import StudentNavigationBar from "@/app/(global)/components/StudentNavigationBar
 import { useState } from "react";
 import { getApplicationMenuItems } from "../../ApplicationMenuItems";
 import { useApplicationStore } from "@/app/(global)/store/useApplicationStore";
+import { useStudentStore } from "@/app/(global)/store/useStudentStore";
 
 
 const ExperienceList = ({sideMenuItems}) => {
@@ -13,12 +14,13 @@ const ExperienceList = ({sideMenuItems}) => {
     const addExperience = useApplicationStore(state => state.addExperience);
     const updateExperience = useApplicationStore(state => state.updateExperience);
     const removeExperience = useApplicationStore(state => state.removeExperience);
+    const studentId = useStudentStore(state => state.studentId)
 
     const handleSubmit = (e) => {
         e.preventDefault();
         
-        
-        saveApplication();
+        console.log(experiences);
+        saveApplication(studentId, "experience");
     }
 
     return <div className="fullbleed">

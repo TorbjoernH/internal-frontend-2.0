@@ -57,6 +57,7 @@ export async function fetchExperience(studentId) {
 }
 
 export async function saveExperience(studentId, experience) {
+    console.log(experience);
     const res = await fetch(`/api/student/${studentId}/application/experience`, {
         method: "PUT",
         headers: {
@@ -66,30 +67,31 @@ export async function saveExperience(studentId, experience) {
     });
 
     if (!res.ok) {
+        console.log(res);
         throw new Error("Failed to save experience");
     }
 }
 
-export async function fetchExperience(studentId) {
-    const res = await fetch(`/api/student/${studentId}/application/experience`);
+export async function fetchEducation(studentId) {
+    const res = await fetch(`/api/student/${studentId}/application/education`);
 
     if (!res.ok) {
-        throw new Error("Failed to fetch experience");
+        throw new Error("Failed to fetch education");
     }
 
     return res.json();
 }
 
-export async function saveExperience(studentId, experience) {
-    const res = await fetch(`/api/student/${studentId}/application/experience`, {
+export async function saveEducation(studentId, education) {
+    const res = await fetch(`/api/student/${studentId}/application/education`, {
         method: "PUT",
         headers: {
             "Content-Type": "application/json"
         },
-        body: JSON.stringify(experience)
+        body: JSON.stringify(education)
     });
 
     if (!res.ok) {
-        throw new Error("Failed to save experience");
+        throw new Error("Failed to save education");
     }
 }

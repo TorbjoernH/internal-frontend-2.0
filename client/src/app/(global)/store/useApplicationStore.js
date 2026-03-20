@@ -1,20 +1,26 @@
 import Application from "@/app/student/[id]/(pages)/application/page";
+import { saveApplication, saveEducation, saveExperience, savePersonality } from "@/lib/api/application";
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
+import { v4 as uuidv4 } from "uuid";
+import { uuidv7 } from "uuidv7";
 
 export const useApplicationStore = create(
     persist(
         (set, get) => ({
+            
             application: {
                 motivatedApplication: "",
                 status: "",
                 linkedInUrl: ""
             },
             experiences: [{
-                    title: "",
-                    companyName: "",
-                    dateStart: "",
-                    dateEnd: "",
+                    id: "019d0b64-3d2b-7e42-95b0-b09ae9ce84af",
+                    experienceTitle: "",
+                    experienceCompany: "",
+                    experienceStartDate: "",
+                    experienceEndDate: "",
+                    expeirenceTasks: "DET HER ER OVERFLØDIGT",
                     description: "",
                 },
             ],
@@ -35,10 +41,11 @@ export const useApplicationStore = create(
             isInitialized: false,
             unsaved: false,
             
-            initialize: () => {        
+            initialize: (inputExperiences) => {        
                 if (get().isInitialized) return;
 
                 set({
+                    experiences: inputExperiences,
                     isInitialized: true
                 })
             },
@@ -55,14 +62,17 @@ export const useApplicationStore = create(
             },
 
             addExperience: () => {
+                let uuid = uuidv7();
                 set(state => ({
                     experiences: [
                         ...state.experiences,
                         {
-                            title: "",
-                            companyName: "",
-                            dateStart: "",
-                            dateEnd: "",
+                            id: uuid,
+                            experienceTitle: "",
+                            experienceCompany: "",
+                            experienceStartDate: "",
+                            experienceEndDate: "",
+                            expeirenceTasks: "DET HER ER OVERFLØDIGT",
                             description: "",
                         },
                     ],
@@ -91,7 +101,30 @@ export const useApplicationStore = create(
             },
 
             
-            saveApplication: () => {
+            saveApplication: async (studentId, section) => {
+                switch (section) {
+                    case "general":
+                        await saveApplication(studentId, get().application);
+                        break;
+                    case "experience":
+                        const request = {
+                            experiences: get().experiences
+                        }
+                        console.log(request);
+                        await saveExperience(studentId, request);
+                        break;
+                    case "education":
+                        const TEMP = [get().education]; // CHANGE THIS AFTER UPDATING EDUCATION TO BE A LIST
+                        await saveEducation(studentId, TEMP);
+                        break;
+                    case "personality":
+                        await savePersonality(studentId, get().personality);
+                        break;
+                    default:
+                        console.log("Et eller andet gik galt");
+                        break;
+                }
+
                 set ({
                     unsaved: false
                 })
