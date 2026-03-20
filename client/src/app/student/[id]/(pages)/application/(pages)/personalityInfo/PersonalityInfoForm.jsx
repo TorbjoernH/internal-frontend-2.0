@@ -4,7 +4,7 @@ import InputField from "@/app/(global)/components/InputField";
 import StudentNavigationBar from "@/app/(global)/components/StudentNavigationBar";
 import { getApplicationMenuItems } from "../../ApplicationMenuItems";
 import { useState } from "react";
-import { useApplicationStore } from "@/app/(global)/store/useApplicationStore";
+import { useApplicationStore } from "@/app/(global)/store/application/useApplicationStore";
 
 const PersonalityInfoForm = ({sideMenuItems}) => {
     const updateApplication = useApplicationStore(state => state.updateApplication);

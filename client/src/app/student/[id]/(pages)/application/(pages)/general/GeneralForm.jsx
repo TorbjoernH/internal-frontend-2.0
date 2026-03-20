@@ -5,7 +5,7 @@ import StudentNavigationBar from "@/app/(global)/components/StudentNavigationBar
 import { useState } from "react"
 import { getApplicationMenuItems } from "../../ApplicationMenuItems"
 import LinkedIn from "../../components/LinkedIn"
-import { useApplicationStore } from "@/app/(global)/store/useApplicationStore"
+import { useApplicationStore } from "@/app/(global)/store/application/useApplicationStore"
 
 const GeneralForm = ({sideMenuItems}) => {
     const updateApplication = useApplicationStore(state => state.updateApplication);

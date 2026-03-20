@@ -14,16 +14,16 @@ export const useApplicationStore = create(
                 status: "",
                 linkedInUrl: ""
             },
-            experiences: [{
-                    id: "019d0b64-3d2b-7e42-95b0-b09ae9ce84af",
-                    experienceTitle: "",
-                    experienceCompany: "",
-                    experienceStartDate: "",
-                    experienceEndDate: "",
-                    expeirenceTasks: "DET HER ER OVERFLØDIGT",
-                    description: "",
-                },
-            ],
+            // experiences: [{
+            //         id: "019d0b64-3d2b-7e42-95b0-b09ae9ce84af",
+            //         experienceTitle: "",
+            //         experienceCompany: "",
+            //         experienceStartDate: "",
+            //         experienceEndDate: "",
+            //         expeirenceTasks: "DET HER ER OVERFLØDIGT",
+            //         description: "",
+            //     },
+            // ],
             education: {
                 educationName: "",
                 educationOther: "",
@@ -41,11 +41,11 @@ export const useApplicationStore = create(
             isInitialized: false,
             unsaved: false,
             
-            initialize: (inputExperiences) => {        
+            initialize: (inputApplication) => {        
                 if (get().isInitialized) return;
 
                 set({
-                    experiences: inputExperiences,
+                    experiences: inputApplication,
                     isInitialized: true
                 })
             },
@@ -61,31 +61,31 @@ export const useApplicationStore = create(
                 }))
             },
 
-            addExperience: () => {
-                let uuid = uuidv7();
-                set(state => ({
-                    experiences: [
-                        ...state.experiences,
-                        {
-                            id: uuid,
-                            experienceTitle: "",
-                            experienceCompany: "",
-                            experienceStartDate: "",
-                            experienceEndDate: "",
-                            expeirenceTasks: "DET HER ER OVERFLØDIGT",
-                            description: "",
-                        },
-                    ],
-                    unsaved: true,
-                }));
-            },
+            // addExperience: () => {
+            //     let uuid = uuidv7();
+            //     set(state => ({
+            //         experiences: [
+            //             ...state.experiences,
+            //             {
+            //                 id: uuid,
+            //                 experienceTitle: "",
+            //                 experienceCompany: "",
+            //                 experienceStartDate: "",
+            //                 experienceEndDate: "",
+            //                 expeirenceTasks: "DET HER ER OVERFLØDIGT",
+            //                 description: "",
+            //             },
+            //         ],
+            //         unsaved: true,
+            //     }));
+            // },
 
-            removeExperience: (index) => {
-                set(state => ({
-                    experiences: state.experiences.filter((_, i) => i !== index),
-                    unsaved: true,
-                }));
-            },
+            // removeExperience: (index) => {
+            //     set(state => ({
+            //         experiences: state.experiences.filter((_, i) => i !== index),
+            //         unsaved: true,
+            //     }));
+            // },
 
             updateExperience: (index, field, value) => {
                 set(state => {
@@ -106,13 +106,13 @@ export const useApplicationStore = create(
                     case "general":
                         await saveApplication(studentId, get().application);
                         break;
-                    case "experience":
-                        const request = {
-                            experiences: get().experiences
-                        }
-                        console.log(request);
-                        await saveExperience(studentId, request);
-                        break;
+                    // case "experience":
+                    //     const request = {
+                    //         experiences: get().experiences
+                    //     }
+                    //     console.log(request);
+                    //     await saveExperience(studentId, request);
+                    //     break;
                     case "education":
                         const TEMP = [get().education]; // CHANGE THIS AFTER UPDATING EDUCATION TO BE A LIST
                         await saveEducation(studentId, TEMP);

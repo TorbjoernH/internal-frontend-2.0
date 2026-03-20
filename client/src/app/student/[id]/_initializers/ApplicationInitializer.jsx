@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { useApplicationStore } from "@/app/(global)/store/useApplicationStore";
+import { useApplicationStore } from "@/app/(global)/store/application/useApplicationStore";
 
 export default function ApplicationInitializer({ children }) {
     const initialize = useApplicationStore(state => state.initialize);

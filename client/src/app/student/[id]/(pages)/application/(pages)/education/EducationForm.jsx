@@ -4,7 +4,7 @@ import { getApplicationMenuItems } from "../../ApplicationMenuItems";
 import StudentNavigationBar from "../../../../../../(global)/components/StudentNavigationBar";
 import InputField from "@/app/(global)/components/InputField";
 import { useState } from "react";
-import { useApplicationStore } from "@/app/(global)/store/useApplicationStore";
+import { useApplicationStore } from "@/app/(global)/store/application/useApplicationStore";
 
 
 const EducationForm = ({ sideMenuItems }) => {
