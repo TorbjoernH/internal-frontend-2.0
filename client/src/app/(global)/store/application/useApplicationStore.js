@@ -50,19 +50,6 @@ export const useApplicationStore = create(
                 }))
             },
 
-            updateExperience: (index, field, value) => {
-                set(state => {
-                    const updated = state.experiences.map((exp, i) =>
-                        i === index ? {...exp, [field]: value} : exp
-                    );
-
-                    return {
-                        experiences: updated,
-                        unsaved: true,
-                    }
-                })
-            },
-
             
             saveApplication: async (studentId) => {
                 console.log("gemt", get().application);
