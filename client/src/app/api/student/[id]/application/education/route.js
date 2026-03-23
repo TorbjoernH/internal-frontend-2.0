@@ -16,7 +16,7 @@ export async function GET(request, { params }) {
 
 export async function PUT(request, { params }) {
     const { id } = params;
-    const body = request.json();
+    const body = await request.json();
 
     const res = await fetch(`${BACKEND_URL}/Student/${id}/UpdateEducations`, {
         method: 'PUT',

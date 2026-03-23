@@ -2,7 +2,7 @@ import { BACKEND_URL } from "@/lib/config";
 import { NextResponse } from "next/server";
 
 export async function GET({ params }) {
-    const { id } = params; 
+    const { id } = await params; 
 
     const res = await fetch(`${BACKEND_URL}/Student/${id}/GetAllSkills`);
     if (!res.ok) {
@@ -15,7 +15,7 @@ export async function GET({ params }) {
 }
 
 export async function PUT(request, { params }) {
-    const { id } = params; 
+    const { id } = await params; 
     const body = await request.json();
 
     const res = await fetch(`${BACKEND_URL}/Student/${id}/UpdateSkills`, {

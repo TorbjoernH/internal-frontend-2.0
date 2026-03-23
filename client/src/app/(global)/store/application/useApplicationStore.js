@@ -12,18 +12,8 @@ export const useApplicationStore = create(
             application: {
                 motivatedApplication: "",
                 status: "",
-                linkedInUrl: ""
+                linkedInLink: ""
             },
-            // experiences: [{
-            //         id: "019d0b64-3d2b-7e42-95b0-b09ae9ce84af",
-            //         experienceTitle: "",
-            //         experienceCompany: "",
-            //         experienceStartDate: "",
-            //         experienceEndDate: "",
-            //         expeirenceTasks: "DET HER ER OVERFLØDIGT",
-            //         description: "",
-            //     },
-            // ],
             education: {
                 educationName: "",
                 educationOther: "",
@@ -45,13 +35,12 @@ export const useApplicationStore = create(
                 if (get().isInitialized) return;
 
                 set({
-                    experiences: inputApplication,
+                    application: inputApplication,
                     isInitialized: true
                 })
             },
 
             updateApplication: (field, value, category) => {
-                console.log(field, value, category);
                 set (state => ({
                     [category]: {
                         ...state[category],
@@ -60,32 +49,6 @@ export const useApplicationStore = create(
                     unsaved: true
                 }))
             },
-
-            // addExperience: () => {
-            //     let uuid = uuidv7();
-            //     set(state => ({
-            //         experiences: [
-            //             ...state.experiences,
-            //             {
-            //                 id: uuid,
-            //                 experienceTitle: "",
-            //                 experienceCompany: "",
-            //                 experienceStartDate: "",
-            //                 experienceEndDate: "",
-            //                 expeirenceTasks: "DET HER ER OVERFLØDIGT",
-            //                 description: "",
-            //             },
-            //         ],
-            //         unsaved: true,
-            //     }));
-            // },
-
-            // removeExperience: (index) => {
-            //     set(state => ({
-            //         experiences: state.experiences.filter((_, i) => i !== index),
-            //         unsaved: true,
-            //     }));
-            // },
 
             updateExperience: (index, field, value) => {
                 set(state => {
@@ -101,29 +64,27 @@ export const useApplicationStore = create(
             },
 
             
-            saveApplication: async (studentId, section) => {
-                switch (section) {
-                    case "general":
-                        await saveApplication(studentId, get().application);
-                        break;
-                    // case "experience":
-                    //     const request = {
-                    //         experiences: get().experiences
-                    //     }
-                    //     console.log(request);
-                    //     await saveExperience(studentId, request);
-                    //     break;
-                    case "education":
-                        const TEMP = [get().education]; // CHANGE THIS AFTER UPDATING EDUCATION TO BE A LIST
-                        await saveEducation(studentId, TEMP);
-                        break;
-                    case "personality":
-                        await savePersonality(studentId, get().personality);
-                        break;
-                    default:
-                        console.log("Et eller andet gik galt");
-                        break;
-                }
+            saveApplication: async (studentId) => {
+                console.log("gemt", get().application);
+
+                const temp = get().application;
+                // delete temp.id; // TODO: REMOVE THIS AFTER ENDPOINT IN BACKEND IS UPDATED TO NOT RETURN ID
+                // delete temp.status;
+                await saveApplication(studentId, temp);
+                // switch (section) {
+                //     case "general":
+                //         break;
+                //     case "education":
+                //         const TEMP = [get().education]; // CHANGE THIS AFTER UPDATING EDUCATION TO BE A LIST
+                //         await saveEducation(studentId, TEMP);
+                //         break;
+                //     case "personality":
+                //         await savePersonality(studentId, get().personality);
+                //         break;
+                //     default:
+                //         console.log("Et eller andet gik galt");
+                //         break;
+                // }
 
                 set ({
                     unsaved: false

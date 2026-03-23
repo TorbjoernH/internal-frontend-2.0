@@ -15,8 +15,8 @@ export async function GET(request, {params}) {
 }
 
 export async function PUT(request, {params}) {
-    const { id } = params;
-    const body = request.json();
+    const { id } = await params;
+    const body = await request.json();
 
     const res = await fetch(`${BACKEND_URL}/Student/${id}/UpdateApplication`, {
         method: 'PUT',
@@ -27,6 +27,8 @@ export async function PUT(request, {params}) {
     });
 
     if (!res.ok) {
+        let ah = await res.text();
+        console.log(ah);
         return NextResponse.json({ error: "Failed to update application for studentid:", id}, { status: 500 });
     }
 

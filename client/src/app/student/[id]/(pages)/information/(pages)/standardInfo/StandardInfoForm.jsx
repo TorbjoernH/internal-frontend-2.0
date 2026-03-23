@@ -27,7 +27,6 @@ const StandardInfoForm = ({sideMenuItems}) => {
     }
     
     const handleChange = (compositeId, value, type = "text") => {
-        console.log(compositeId);
         const [section, key] = compositeId.split('.');
 
         let parsedValue = value;
