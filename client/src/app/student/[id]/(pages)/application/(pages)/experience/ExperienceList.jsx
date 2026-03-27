@@ -21,7 +21,7 @@ const ExperienceList = ({sideMenuItems}) => {
         e.preventDefault();
         
         console.log(experiences);
-        saveExperience(studentId, "experience");
+        saveExperience(studentId);
     }
 
     return <div className="fullbleed">
