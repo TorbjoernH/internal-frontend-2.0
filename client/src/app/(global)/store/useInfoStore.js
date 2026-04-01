@@ -61,7 +61,6 @@ export const useInfoStore = create(
             },
             
             saveInfo: async (studentId) => {
-                console.log("Gemt", get().information);
                 await saveInformation(studentId, get().information)
                 set({
                     unsaved: false

@@ -24,7 +24,7 @@ export const useEducationStore = create(
 
             initialize: (inputEducation) => {
                 if (get().isInitialized) return;
-
+                
                 set({
                     educations: inputEducation,
                     isInitialized: true,

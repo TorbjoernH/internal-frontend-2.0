@@ -6,7 +6,6 @@ import { fetchInformation } from "@/lib/api/information";
 
 export default function InfoInitializer({ children, studentId }) {
     const initialize = useInfoStore(state => state.initialize);
-    const isInitialized = useInfoStore(state => state.isInitialized);
 
     useEffect(() => {
         async function loadInfo() {

@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
+import { removeStudent } from "@/lib/api/student";
 
 export const useStudentStore = create(
     persist(
@@ -21,6 +22,13 @@ export const useStudentStore = create(
                     isInitialized: true
                 })
             },
+
+            removeStudent: async () => {
+                const removeWindow = window.confirm("Er du helt sikker på du vil fjerne studenten?")
+                if (removeWindow) {
+                    await removeStudent(get().studentId);
+                }
+            }
             
         }),
         {

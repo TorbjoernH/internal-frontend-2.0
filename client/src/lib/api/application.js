@@ -82,7 +82,6 @@ export async function fetchEducation(studentId) {
 }
 
 export async function saveEducation(studentId, education) {
-    console.log(education);
     const res = await fetch(`/api/student/${studentId}/application/education`, {
         method: "PUT",
         headers: {
