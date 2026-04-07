@@ -21,7 +21,7 @@ export async function createStudent(body) {
 }
 
 export async function fetchAllStudents() {
-    const res = await fetch (`/api/student`);
+    const res = await fetch(`${process.env.BACKEND_URL}/Student/GetAllStudents`);
 
     if (!res.ok) throw new Error("Failed to get all students");
 

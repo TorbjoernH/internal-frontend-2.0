@@ -1,7 +1,6 @@
 import Link from "next/link";
 
-const StudentRow = ({id, number, test, name, status, salaryStatus}) => {
-  console.log(id, number, test, name, status, salaryStatus)
+const StudentRow = ({id, number, name, status, salaryStatus}) => {
   return (
     <Link
       className="grid grid-cols-[1fr_7fr_2fr_2fr] gap-x-0.5rem hover:bg-textlightblack"
