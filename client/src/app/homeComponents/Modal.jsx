@@ -1,0 +1,34 @@
+"use client"
+
+import { useEffect } from "react";
+
+
+
+export default function Modal({ isOpen, onClose, children}) {
+    
+
+    useEffect(() => {
+    const handleEsc = (e) => {
+        if (e.key === "Escape") onClose();
+    };
+
+    window.addEventListener("keydown", handleEsc);
+        return () => window.removeEventListener("keydown", handleEsc);
+    }, [onClose]);
+
+    if (!isOpen) return null;
+
+    return (
+        <div className="fixed inset-0 flex items-center justify-center border-8 rounded-2xl z-50">
+
+            <div
+                className="absolute inset-0 bg-blend-overlay"
+                onClick={onClose}
+            />
+
+            <div className="relative bg-white p-2rem rounded z-10">
+                {children}
+            </div>
+        </div>
+    )
+}
