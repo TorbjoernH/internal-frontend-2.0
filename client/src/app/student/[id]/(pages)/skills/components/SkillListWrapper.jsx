@@ -4,6 +4,7 @@ import StudentNavigationBar from "@/app/(global)/components/StudentNavigationBar
 import InputField from "@/app/(global)/components/InputField";
 import SkillList from "./SkillList";
 import { useSkillStore } from "@/app/(global)/store/useSkillStore";
+import { useStudentStore } from "@/app/(global)/store/useStudentStore";
 
 
 export default function SkillListWrapper ({sideMenuItems, suggestedSkills, addSkill, category}) {
@@ -12,12 +13,18 @@ export default function SkillListWrapper ({sideMenuItems, suggestedSkills, addSk
     const activeSkills = useSkillStore(state => state.activeSkills);
     const sampleSkills = addSkill ? suggestedSkills.filter((s) => !findAppliedSkill(s, activeSkills)) : suggestedSkills;
     const categorySkills = addSkill ? [] : activeSkills.filter((s) => (s.tags.some((t) => category === t)))
+    const studentId = useStudentStore(state => state.studentId);
     
     function findAppliedSkill(skill, targetList) {
         for (const s of targetList) {
-            if (skill.title === s.title)
+            if (skill.label === s.label)
                 return true;
         }
+    }
+
+    const handleSubmit = (e) => {
+        if (e) e.preventDefault();
+        saveSkills(studentId);
     }
 
     return (
@@ -36,7 +43,7 @@ export default function SkillListWrapper ({sideMenuItems, suggestedSkills, addSk
             
             )}
             
-            <StudentNavigationBar categories={sideMenuItems} sidebar={true} showButton={true} saved={saved} onClick={saveSkills}/>
+            <StudentNavigationBar categories={sideMenuItems} sidebar={true} showButton={true} saved={saved} onClick={handleSubmit}/>
         </div>
         ) 
 }

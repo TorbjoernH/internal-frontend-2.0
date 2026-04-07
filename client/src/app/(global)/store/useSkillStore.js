@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import { persist, createJSONStorage} from "zustand/middleware"
+import { saveSkills } from "@/lib/api/skills";
 
 export const useSkillStore = create(
         persist(
@@ -21,9 +22,10 @@ export const useSkillStore = create(
                 },
 
                 addSkill: (skill) => {
+                    console.log(skill);
                     const active = get().activeSkills;
 
-                    if (active.some((s) => s.title === skill.title)) return;
+                    if (active.some((s) => s.label === skill.label)) return;
                     
                     set((state) => ({
                         activeSkills: [...state.activeSkills, skill],
@@ -32,14 +34,16 @@ export const useSkillStore = create(
                 },
                 
                 
-                removeSkill: (title) => {
+                removeSkill: (label) => {
                     set((state) => ({
-                        activeSkills: state.activeSkills.filter((s) => s.title !== title),
+                        activeSkills: state.activeSkills.filter((s) => s.label !== label),
                         unsaved: true,
                     }));
                 },
 
-                saveSkills: () => {
+                saveSkills: async (studentId) => {
+                    console.log(get().activeSkills);
+                    await saveSkills(studentId, get().activeSkills)
                     set({
                         unsaved: false
                     })
