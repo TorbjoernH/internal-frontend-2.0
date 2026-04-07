@@ -1,9 +1,11 @@
+import { fetchAllStudents } from "@/lib/api/student";
 import Header from "./(global)/components/Header";
 import { SampleStudents } from "./(global)/store/SampleStudents";
 import StudentRow from "./homeComponents/StudentRow";
 
-export default function Home() {
+export default async function Home() {
   const sampleStudent = SampleStudents;
+  const students = await fetchAllStudents();
   
   return (
     <main>
@@ -31,12 +33,12 @@ export default function Home() {
           <h4 className="bg-white p-0.5rem">STATUS LØN</h4>
         </div>
 
-        {sampleStudent.map((student) => (
+        {students.map((student) => (
           <StudentRow
             key={student.id}
             id={student.id}
-            number={student.number}
-            name={student.name}
+            number={student.studentNumber}
+            name={`${student.firstName} ${student.lastName}`}
             status={student.status}
             salaryStatus={student.salaryStatus}
           />
