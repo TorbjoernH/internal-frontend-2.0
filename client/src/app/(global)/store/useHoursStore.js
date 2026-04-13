@@ -2,6 +2,7 @@ import { create } from "zustand";
 import { persist, createJSONStorage} from "zustand/middleware";
 import { buildHoursIndex } from "@/app/student/[id]/(pages)/hours/BuildHoursIndex";
 import { BuildMonthIndex } from "@/app/student/[id]/(pages)/hours/BuildMonthIndex";
+import { extractMonths } from "@/app/student/[id]/(pages)/hours/ExtractMonths";
 
 export const useHoursStore = create(
     persist(
@@ -10,9 +11,10 @@ export const useHoursStore = create(
             isInitialized: false,
             unsaved: false,
 
-            initialize: (hours, months) => {
+            initialize: (hours) => {
                 if (get().isInitialized) return;
-                
+                console.log(hours)
+                const months = extractMonths(hours); // TEMP UNTIL API FOR GETTING ALL MONTHS
                 const monthIndex = BuildMonthIndex(months);
                 const index = buildHoursIndex(hours, monthIndex);
 
