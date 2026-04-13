@@ -2,6 +2,8 @@ import Header from "@/app/(global)/components/Header";
 import { getMainMenuItems } from "@/app/(global)/store/MainMenuItems";
 import { getInformationMenuItem } from "../../InformationMenuItem";
 import StudentNavigationBar from "../../../../../../(global)/components/StudentNavigationBar";
+import { removeStudent } from "@/lib/api/student";
+import RemoveButton from "./RemoveButton";
 
 export default async function RemoveStudent({ params }) {
   const { id } = await params;
@@ -10,9 +12,11 @@ export default async function RemoveStudent({ params }) {
 
   return (
     <main>
-      <Header />
       <StudentNavigationBar categories={mainMenuItems} />
+      <RemoveButton/> 
       <StudentNavigationBar categories={sideMenuItems} sidebar={true}/>
     </main>
   );
 }
+
+

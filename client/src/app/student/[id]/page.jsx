@@ -7,7 +7,6 @@ export default async function StudentPage({ params }) {
   const mainMenuItems = getMainMenuItems(id);
   return (
     <main>
-      <Header />
       <StudentNavigationBar categories={mainMenuItems} />
     </main>
   );

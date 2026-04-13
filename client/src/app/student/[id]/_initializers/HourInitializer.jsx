@@ -2,21 +2,26 @@
 
 import { useEffect } from "react";
 import { useHoursStore } from "@/app/(global)/store/useHoursStore";
-import { SampleStudents } from "@/app/(global)/store/SampleStudents";
+import { fetchWorkdays } from "@/lib/api/hours";
+import { useStudentStore } from "@/app/(global)/store/useStudentStore";
 
 
 // Helper component for initializing the zustand store for the student
-export default function HoursInitializer({ children, userId }) {
-  const id = Number(userId);
-  const student = SampleStudents.find(s => s.id === id);
+export default function HoursInitializer({ children}) {
   const initialize = useHoursStore(
     state => state.initialize
   );
+  const studentId = useStudentStore(state => state.studentId);
 
   useEffect(() => {
-    if (!student) return;
-    initialize(student.workHours, student.months);
-  }, [student?.id]);
+    async function loadWorkDays() {
+      if (studentId) {
+        const workDays = await fetchWorkdays(studentId);
+        initialize(workDays);
+      }
+    }
+    loadWorkDays();
+  }, [studentId]);
 
   return children;
 }

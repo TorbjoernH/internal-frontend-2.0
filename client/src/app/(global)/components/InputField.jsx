@@ -45,22 +45,40 @@ function renderInput({type, id, placeholder, options, value, onChange}) {
         case "textarea":
             return (
                 <textarea
-                className={`input h-full`}
-                placeholder={placeholder} 
-                id={id}
-                value={value}
-                onChange={onChange}
+                    className={`input h-full`}
+                    placeholder={placeholder} 
+                    id={id}
+                    value={value}
+                    onChange={onChange}
                 />
             )
         case "select":
             return (
-                <select className={`input`} id={id} value={value} onChange={onChange}>
+                <select 
+                    className={`input`} 
+                    id={id} 
+                    value={value ?? ""} 
+                    onChange={onChange}
+                >
                     <option value="">Vælg...</option>
-                    {options.map((option) => (
-                        <option key={option}>{option}</option>
-                    ))}        
+
+                    {options.map((option) => {
+                        if (typeof option === "object") {
+                            return (
+                                <option key={option.value} value={option.value}>
+                                    {option.label}
+                                </option>
+                            );
+                        }
+
+                        return (
+                            <option key={option} value={option}>
+                                {option}
+                            </option>
+                        );
+                    })}        
                 </select>
-            )
+            );
         case "checkbox":
             return (
                 <input

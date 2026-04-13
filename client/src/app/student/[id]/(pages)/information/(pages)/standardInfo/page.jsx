@@ -14,7 +14,6 @@ export default async function StandardInfo({ params }) {
 
   return (
     <main>
-      <Header />
       <StudentNavigationBar categories={mainMenuItems} />
       <StandardInfoForm sideMenuItems={sideMenuItems}/>
       {/* <StudentNavigationBar categories={sideMenuItems} sidebar={true}/> */}

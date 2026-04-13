@@ -3,17 +3,18 @@
 import { useHoursStore } from "@/app/(global)/store/useHoursStore";
 import getHourMenuItems from "./HourMenuItems";
 import StudentNavigationBar from "@/app/(global)/components/StudentNavigationBar";
+import { useStudentStore } from "@/app/(global)/store/useStudentStore";
 
 
 // Component for retrieving side menu items and creating side menu
-export default function HourMenu({ selectedYear, id }) {
+export default function HourMenu({ selectedYear}) {
   const saved = !useHoursStore(state => state.unsaved);
   const setunsaved = useHoursStore(state => state.setunsaved);
   const hoursIndex = useHoursStore(state => state.hoursIndex);
-  const userId = useHoursStore(state => state.userId);
+  const studentId = useStudentStore(state => state.studentId);
 
-  const overview = { name: "overview", title: "Oversigt", path: `/student/${id}/hours/overview` };
-  const items = getHourMenuItems(hoursIndex, userId, selectedYear);
+  const overview = { name: "overview", title: "Oversigt", path: `/student/${studentId}/hours/overview` };
+  const items = getHourMenuItems(hoursIndex, studentId, selectedYear);
 
   items.unshift(overview)
   

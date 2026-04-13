@@ -9,44 +9,37 @@ const Levels = [
 ];
 
 
-const Skill = ({title, level, selected, tags = []}) => {
-    const store = useSkillStore();
-
-    const [skillLevel, setSkillLevel] = useState(level?.toString() || "1");
-
+const Skill = ({skillId, label, rating, selected, tags = []}) => {
+    const [skillRating, setSkillRating] = useState(rating?.toString() || "1");
+    
     const addSkill = useSkillStore((state) => state.addSkill);
     const removeSkill = useSkillStore((state) => state.removeSkill);
     
 
     function ApplySkill() {
-        // const skilllevel = skillData.skillLevel;
-        addSkill({title, level: Number(skillLevel), tags: tags});
-        store.setUnsaved(true);
+        addSkill({skillId, label, rating: Number(skillRating), tags: tags, skillGroup: 1});
     }
 
     function RemoveSkill() {
-        removeSkill(title);
-        store.setUnsaved(true);
+        removeSkill(skillId);
     }
 
     function handleChange(e){
-        setSkillLevel(e.target.value)
+        setSkillRating(e.target.value)
     }
 
-
-
     return <div className="flex gap-[5]">
-        <p className="bg-offwhite-primary rounded-sm p-1rem  w-2xl flex items-center justify-center h-3rem">{title}</p>
+        <p className="bg-offwhite-primary rounded-sm p-1rem  w-2xl flex items-center justify-center h-3rem">{label}</p>
         {(selected)? 
         <>
-            <p className="flex items-center justify-center w-4rem h-3rem text-h5size bg-offblack-secondary text-white rounded-sm ">{level}</p>
+            <p className="flex items-center justify-center w-4rem h-3rem text-h5size bg-offblack-secondary text-white rounded-sm ">{rating}</p>
             <button className="bg-red w-3rem h-3rem rounded-sm text-h1size font-bold flex items-center justify-center hover:cursor-pointer hover:border-4" onClick={RemoveSkill}>-</button>
         </> 
         :
         <>
             <select className="flex items-center justify-center w-4rem h-3rem text-h5size bg-offblack-secondary rounded-sm text-white text-center" 
                     onChange={handleChange}
-                    value={skillLevel}>
+                    value={skillRating}>
                 {Levels.map((lvl) => (
                     <option key={lvl} value={lvl}>
                         {lvl}

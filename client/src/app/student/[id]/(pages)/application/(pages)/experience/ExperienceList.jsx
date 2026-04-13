@@ -3,22 +3,25 @@ import WorkExperience from "../../components/Experience";
 import StudentNavigationBar from "@/app/(global)/components/StudentNavigationBar";
 import { useState } from "react";
 import { getApplicationMenuItems } from "../../ApplicationMenuItems";
-import { useApplicationStore } from "@/app/(global)/store/useApplicationStore";
+import { useApplicationStore } from "@/app/(global)/store/application/useApplicationStore";
+import { useExperienceStore } from "@/app/(global)/store/application/useExperienceStore";
+import { useStudentStore } from "@/app/(global)/store/useStudentStore";
 
 
 const ExperienceList = ({sideMenuItems}) => {
-    const saved = !useApplicationStore(state => state.unsaved);
-    const saveApplication = useApplicationStore(state => state.saveApplication);
-    const experiences = useApplicationStore(state => state.experiences);
-    const addExperience = useApplicationStore(state => state.addExperience);
-    const updateExperience = useApplicationStore(state => state.updateExperience);
-    const removeExperience = useApplicationStore(state => state.removeExperience);
+    const saved = !useExperienceStore(state => state.unsaved);
+    const saveExperience = useExperienceStore(state => state.saveExperience);
+    const experiences = useExperienceStore(state => state.experiences);
+    const addExperience = useExperienceStore(state => state.addExperience);
+    const updateExperience = useExperienceStore(state => state.updateExperience);
+    const removeExperience = useExperienceStore(state => state.removeExperience);
+    const studentId = useStudentStore(state => state.studentId)
 
     const handleSubmit = (e) => {
         e.preventDefault();
         
-        
-        saveApplication();
+        console.log(experiences);
+        saveExperience(studentId);
     }
 
     return <div className="fullbleed">

@@ -10,7 +10,6 @@ export default async function Application({ params }) {
 
   return (
     <main>
-      <Header />
       <StudentNavigationBar categories={mainMenuItems} />
       <StudentNavigationBar categories={sideMenuItems} sidebar={true} />
     </main>

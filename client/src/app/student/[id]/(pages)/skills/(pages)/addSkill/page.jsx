@@ -18,14 +18,13 @@ export default async function AddSkill ({params}) {
     
     function findAppliedSkill(skill, targetList) {
         for (const s of targetList) {
-            if (skill.title === s.title)
+            if (skill.label === s.label)
                 return true;
         }
     }
 
     return (
         <main>
-            <Header/>
             <StudentNavigationBar categories={mainMenuItems}/>
             <SkillListWrapper sideMenuItems={sideMenuItems} savedSkills={savedSkills} suggestedSkills={sampleSkills} userId={id} addSkill={true}/>
         </main>

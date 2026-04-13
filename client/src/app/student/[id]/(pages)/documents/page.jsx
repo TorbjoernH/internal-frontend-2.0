@@ -8,7 +8,6 @@ export default async function Documents({ params }) {
 
   return (
     <main>
-      <Header />
       <StudentNavigationBar categories={mainMenuItems} />
     </main>
   );
