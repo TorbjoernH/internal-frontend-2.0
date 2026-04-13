@@ -74,8 +74,6 @@ export const useExperienceStore = create(
                     experiences: get().experiences,
                 };
 
-                console.log(request);
-
                 await saveExperience(studentId, request);
 
                 set({

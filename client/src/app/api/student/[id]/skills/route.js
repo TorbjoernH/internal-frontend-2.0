@@ -6,7 +6,6 @@ export async function GET(request, { params }) {
 
     const res = await fetch(`${BACKEND_URL}/Student/${id}/GetAllSkills`);
     if (!res.ok) {
-        console.log("response: ",  res);
         return NextResponse.json({ error: "Failed to fetch skills for studentid:" + id}, { status: 500 });
     }
 
@@ -27,7 +26,6 @@ export async function PUT(request, { params }) {
     });
 
     if (!res.ok) {
-        console.log("response: ",  res);
         return NextResponse.json({ error: "Failed to update skills for studentid:" + id}, { status: 500 });
     }
 

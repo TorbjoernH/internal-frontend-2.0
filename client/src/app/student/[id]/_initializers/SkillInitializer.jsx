@@ -6,7 +6,6 @@ import { getSkills } from "@/lib/api/skills";
 import { useStudentStore } from "@/app/(global)/store/useStudentStore";
 
 export default function SkillInitializer ({children}) {
-    const isInitialized = useSkillStore(state => state.isInitialized)
     const initialize = useSkillStore(state => state.initialize)
     const studentId = useStudentStore(state => state.studentId);
 

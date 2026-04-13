@@ -7,7 +7,7 @@ import { useStudentStore } from "@/app/(global)/store/useStudentStore";
 
 
 // Component for retrieving side menu items and creating side menu
-export default function HourMenu({ selectedYear, id }) {
+export default function HourMenu({ selectedYear}) {
   const saved = !useHoursStore(state => state.unsaved);
   const setunsaved = useHoursStore(state => state.setunsaved);
   const hoursIndex = useHoursStore(state => state.hoursIndex);

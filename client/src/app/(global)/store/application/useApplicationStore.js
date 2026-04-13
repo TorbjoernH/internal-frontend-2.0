@@ -14,20 +14,6 @@ export const useApplicationStore = create(
                 status: "",
                 linkedInLink: ""
             },
-            education: {
-                educationName: "",
-                educationOther: "",
-                educationInstitutionName: "",
-                educationLevel: "",
-                educationStart: "",
-                educationEnd: "",
-                semester: ""
-            },
-            personality: {
-                workplaceOffer: "",
-                preferredWorkMethod: "",
-                other: ""
-            },
             isInitialized: false,
             unsaved: false,
             
@@ -52,26 +38,9 @@ export const useApplicationStore = create(
 
             
             saveApplication: async (studentId) => {
-                console.log("gemt", get().application);
-
                 const temp = get().application;
-                // delete temp.id; // TODO: REMOVE THIS AFTER ENDPOINT IN BACKEND IS UPDATED TO NOT RETURN ID
-                // delete temp.status;
+    
                 await saveApplication(studentId, temp);
-                // switch (section) {
-                //     case "general":
-                //         break;
-                //     case "education":
-                //         const TEMP = [get().education]; // CHANGE THIS AFTER UPDATING EDUCATION TO BE A LIST
-                //         await saveEducation(studentId, TEMP);
-                //         break;
-                //     case "personality":
-                //         await savePersonality(studentId, get().personality);
-                //         break;
-                //     default:
-                //         console.log("Et eller andet gik galt");
-                //         break;
-                // }
 
                 set ({
                     unsaved: false

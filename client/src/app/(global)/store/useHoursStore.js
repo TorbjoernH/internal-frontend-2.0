@@ -13,8 +13,7 @@ export const useHoursStore = create(
 
             initialize: (hours) => {
                 if (get().isInitialized) return;
-                console.log(hours)
-                const months = extractMonths(hours); // TEMP UNTIL API FOR GETTING ALL MONTHS
+                const months = extractMonths(hours); // TEMP UNTIL API FOR GETTING ALL MONTHS IS IMPLEMENTED
                 const monthIndex = BuildMonthIndex(months);
                 const index = buildHoursIndex(hours, monthIndex);
 

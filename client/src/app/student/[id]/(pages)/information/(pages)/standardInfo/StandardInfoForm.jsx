@@ -13,18 +13,6 @@ const StandardInfoForm = ({sideMenuItems}) => {
     const saveInfo = useInfoStore(state => state.saveInfo);
     const saved = !useInfoStore(state => state.unsaved);
     const studentId = useStudentStore(state => state.studentId);
-
-    async function testGet() {
-        const testId = "019d0602-cce8-73fd-9d14-accbf8624752";
-        try {
-            const response = await fetchInformation(testId);
-
-            console.log(response);
-        } catch (err) {
-            console.error(err);
-        }
-
-    }
     
     const handleChange = (compositeId, value, type = "text") => {
         const [section, key] = compositeId.split('.');
@@ -49,7 +37,6 @@ const StandardInfoForm = ({sideMenuItems}) => {
     ];
 
     return <div className="fullbleed">
-        <button className="hover:cursor-pointer hover:border-2" onClick={testGet}>TEST GET</button>
         <form className="content-grid">
             <InputField type={"text"} id={"generalInfo.firstName"} placeholder={"Fornavn"} title={"Fornavn"} size={"s"} value={information.generalInfo.firstName} onChange={handleChange}/>
             <InputField type={"text"} id={"generalInfo.lastName"} placeholder={"Efternavn"} title={"Efternavn"} size={"s"} value={information.generalInfo.lastName} onChange={handleChange}/>
