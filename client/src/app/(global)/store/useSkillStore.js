@@ -22,7 +22,6 @@ export const useSkillStore = create(
                 },
 
                 addSkill: (skill) => {
-                    console.log(skill);
                     const active = get().activeSkills;
 
                     if (active.some((s) => s.label === skill.label)) return;
@@ -34,16 +33,20 @@ export const useSkillStore = create(
                 },
                 
                 
-                removeSkill: (label) => {
+                removeSkill: (id) => {
+                    console.log(id);
                     set((state) => ({
-                        activeSkills: state.activeSkills.filter((s) => s.label !== label),
+                        activeSkills: state.activeSkills.filter((s) => s.id !== id),
                         unsaved: true,
                     }));
                 },
 
                 saveSkills: async (studentId) => {
-                    console.log(get().activeSkills);
-                    await saveSkills(studentId, get().activeSkills)
+                    const request = {
+                        skills: get().activeSkills
+                    }
+                    
+                    await saveSkills(studentId, request)
                     set({
                         unsaved: false
                     })

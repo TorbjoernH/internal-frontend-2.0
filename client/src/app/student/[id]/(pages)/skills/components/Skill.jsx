@@ -9,31 +9,24 @@ const Levels = [
 ];
 
 
-const Skill = ({id, label, rating, selected, tags = []}) => {
-    const store = useSkillStore();
-
+const Skill = ({skillId, label, rating, selected, tags = []}) => {
     const [skillRating, setSkillRating] = useState(rating?.toString() || "1");
-
+    
     const addSkill = useSkillStore((state) => state.addSkill);
     const removeSkill = useSkillStore((state) => state.removeSkill);
     
 
     function ApplySkill() {
-        // const skillrating = skillData.skillRating;
-        addSkill({id, label, rating: Number(skillRating), tags: tags});
-        store.setUnsaved(true);
+        addSkill({skillId, label, rating: Number(skillRating), tags: tags, skillGroup: 1});
     }
 
     function RemoveSkill() {
-        removeSkill(id);
-        store.setUnsaved(true);
+        removeSkill(skillId);
     }
 
     function handleChange(e){
         setSkillRating(e.target.value)
     }
-
-
 
     return <div className="flex gap-[5]">
         <p className="bg-offwhite-primary rounded-sm p-1rem  w-2xl flex items-center justify-center h-3rem">{label}</p>
