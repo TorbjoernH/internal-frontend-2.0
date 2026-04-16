@@ -5,6 +5,7 @@ import InputField from "@/app/(global)/components/InputField";
 import SkillList from "./SkillList";
 import { useSkillStore } from "@/app/(global)/store/useSkillStore";
 import { useStudentStore } from "@/app/(global)/store/useStudentStore";
+import { SkillCategories } from "../SkillCategories";
 
 
 export default function SkillListWrapper ({sideMenuItems, suggestedSkills, addSkill, category}) {
@@ -12,8 +13,10 @@ export default function SkillListWrapper ({sideMenuItems, suggestedSkills, addSk
     const saveSkills = useSkillStore(state => state.saveSkills);
     const activeSkills = useSkillStore(state => state.activeSkills);
     const sampleSkills = addSkill ? suggestedSkills.filter((s) => !findAppliedSkill(s, activeSkills)) : suggestedSkills;
-    const categorySkills = addSkill ? [] : activeSkills.filter((s) => (s.tags.some((t) => category === t)))
+    const categorySkills = addSkill ? suggestedSkills.filter((s) => (s.tags.some((t) => category === t))) : [];
     const studentId = useStudentStore(state => state.studentId);
+
+    
     
     function findAppliedSkill(skill, targetList) {
         for (const s of targetList) {
@@ -38,8 +41,15 @@ export default function SkillListWrapper ({sideMenuItems, suggestedSkills, addSk
                 </div>
                 <SkillList skills={sampleSkills || []} selected={false}/>
             </div> )
-            : (
-                <SkillList skills={categorySkills || []} selected={true}/>
+            : ( 
+            <div>
+                <div className="content-grid">
+                    <InputField type={"search"} id={"skillSearch"} placeholder="Søg efter kompetencer" size={"l"}/>
+                    <InputField type={"select"} size={"s"}/>
+                    <InputField type={"select"} size={"s"}/>
+                </div>
+                <SkillList skills={activeSkills || []} selected={true}/>
+            </div>
             
             )}
             

@@ -1,5 +1,5 @@
 export const getSkillMenuItems = (id) => [
-    {name: "addSkill", title: "Tilføj Kompetencer", path: `/student/${id}/skills/addSkill`},
+    {name: "currentSkills", title: "Nuværende Kompetencer", path: `/student/${id}/skills/currentSkills`},
     {name: "personalGeneral", title: "Personlige & Generelle Kompetencer", path: `/student/${id}/skills/personalGeneral`},
     {name: "economyAccountingFinance", title: "Økonomi, Regnskab & Finans", path: `/student/${id}/skills/economyAccountingFinance`},
     {name: "programsTools", title: "Programmer & Værktøjer", path: `/student/${id}/skills/programsTools`},

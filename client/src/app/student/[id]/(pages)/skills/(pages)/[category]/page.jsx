@@ -22,9 +22,9 @@ export default async function SkillCategory ({params}) {
             <SkillListWrapper 
                 sideMenuItems={sideMenuItems} 
                 savedSkills={savedSkills} 
-                suggestedSkills={sampleSkills} 
+                suggestedSkills={skills} 
                 userId={id} 
-                addSkill={false}
+                addSkill={true}
                 category={category}
             />
             {/* <SkillList category={skills} selected={true}/> */}
