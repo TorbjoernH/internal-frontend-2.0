@@ -4,6 +4,4 @@ export const getMainMenuItems = (id) => [
     { name: "skills", title: "Kompetencer", path: `/student/${id}/skills/addSkill` },
     { name: "hours", title: "Timer", path: `/student/${id}/hours/overview` },
     { name: "documents", title: "Dokumenter", path: `/student/${id}/documents` }
-]
-
-return getMainMenuItems;
+];
