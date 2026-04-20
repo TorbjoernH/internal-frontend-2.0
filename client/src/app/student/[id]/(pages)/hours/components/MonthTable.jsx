@@ -27,7 +27,7 @@ const MonthTable = ({id, month, year}) => {
                 </thead>
                 <tbody>
                     {workDays.map(day => (
-                        <MonthTableRow key={day.date} date={day.date} hours={day.hours} minutes={day.minutes} notes={day.notes}/>
+                        <MonthTableRow key={day.date} date={day.date} hours={day.hours} minutes={day.minutes} notes={day.note}/>
                     ))}
                 </tbody>
             </table>
