@@ -25,6 +25,6 @@ export function extractMonths(workHours) {
     if (a.year !== b.year) return a.year - b.year;
     return a.month - b.month;
   });
-
+  
   return result;
 }

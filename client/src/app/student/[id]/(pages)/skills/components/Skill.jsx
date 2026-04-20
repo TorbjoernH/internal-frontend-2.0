@@ -22,7 +22,7 @@ const Skill = ({skillId, label, rating, selected, tags = [], category}) => {
     }
 
     function RemoveSkill() {
-        removeSkill(skillId);
+        removeSkill(label);
     }
 
     function handleChange(e){

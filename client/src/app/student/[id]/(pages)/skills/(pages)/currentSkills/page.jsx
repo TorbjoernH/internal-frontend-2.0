@@ -18,7 +18,7 @@ export default async function CurrentSkills ({params}) {
     
     function findAppliedSkill(skill, targetList) {
         for (const s of targetList) {
-            if (skill.label === s.label)
+            if (skill.id === s.id)
                 return true;
         }
     }
