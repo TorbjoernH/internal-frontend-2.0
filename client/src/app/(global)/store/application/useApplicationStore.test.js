@@ -1,10 +1,12 @@
+// Test setup start.
 // Import Zustand store hook to directly access and manipulate state in tests.
 import { useApplicationStore } from "@/app/(global)/store/application/useApplicationStore";
 
-// Import the API function that will be mocked to isolate store logic from real network calls.
+// Import API function that will be mocked to isolate store logic from real network calls.
 import { saveApplication as saveApplicationApi } from "@/lib/api/application";
 
-// Mock the API module to prevent real HTTP calls and allow assertion of interactions.
+// Mock API module to prevent real HTTP calls and allow assertion of interactions.
+// // https://jestjs.io/docs/mock-functions#mock-property.
 jest.mock("@/lib/api/application", () => ({
   saveApplication: jest.fn(),
   saveEducation: jest.fn(),
@@ -19,6 +21,7 @@ jest.mock("uuid", () => ({
 jest.mock("uuidv7", () => ({
   uuidv7: jest.fn(() => "mock-uuidv7"),
 }));
+// Test setup end.
 
 // Test suite for the application store logic.
 describe("useApplicationStore", () => {
@@ -52,9 +55,12 @@ describe("useApplicationStore", () => {
     // First initialization should populate state and mark store as initialized.
     useApplicationStore.getState().initialize(inputApplication);
 
+    // https://jestjs.io/docs/expect#expect
+    // https://jestjs.io/docs/expect#toequalvalue
     expect(useApplicationStore.getState().application)
       .toEqual(inputApplication);
 
+    // https://jestjs.io/docs/expect#tobevalue
     expect(useApplicationStore.getState().isInitialized)
       .toBe(true);
 
@@ -89,7 +95,7 @@ describe("useApplicationStore", () => {
       .toBe(true);
   });
 
-  // Test 3: saveApplication:
+  // Test 3; saveApplication:
   test("saveApplication calls API and resets unsaved", async () => {
     // Prepare store with data and mark it as having unsaved changes.
     useApplicationStore.setState({

@@ -1,3 +1,4 @@
+// Test setup start.
 // Import Zustand store hook to directly access and manipulate state in tests.
 import { useHoursStore } from "@/app/(global)/store/useHoursStore";
 
@@ -6,6 +7,7 @@ import { buildHoursIndex } from "@/app/student/[id]/(pages)/hours/BuildHoursInde
 import { BuildMonthIndex } from "@/app/student/[id]/(pages)/hours/BuildMonthIndex";
 import { extractMonths } from "@/app/student/[id]/(pages)/hours/ExtractMonths";
 
+// https://jestjs.io/docs/mock-functions#mock-property.
 // Mock helper modules to control their output and verify interactions.
 jest.mock("@/app/student/[id]/(pages)/hours/BuildHoursIndex", () => ({
     buildHoursIndex: jest.fn(),
@@ -18,9 +20,11 @@ jest.mock("@/app/student/[id]/(pages)/hours/BuildMonthIndex", () => ({
 jest.mock("@/app/student/[id]/(pages)/hours/ExtractMonths", () => ({
     extractMonths: jest.fn(),
 }));
+// Test setup end.
 
 // Test suite for the hours store logic.
 describe("useHoursStore", () => {
+
     // Baseline state used to reset the store before each test.
     const initialState = {
         hoursIndex: {},
@@ -32,7 +36,7 @@ describe("useHoursStore", () => {
     beforeEach(() => {
         sessionStorage.clear();                 // Clear persisted state between tests.
         jest.clearAllMocks();                   // Reset all mock call history and implementations.
-        useHoursStore.setState(initialState);   // Reset Zustand store state.
+        useHoursStore.setState(initialState);   // Manually reset Zustand store state.
     });
   
     // Test 1; initialize:
@@ -48,6 +52,7 @@ describe("useHoursStore", () => {
         useHoursStore.getState().initialize(mockHours);
     
         // Verify helper functions are called with correct inputs.
+        // https://jestjs.io/docs/expect#expect
         expect(extractMonths).toHaveBeenCalledWith(mockHours);
         expect(BuildMonthIndex).toHaveBeenCalledWith(["Jan"]);
         expect(buildHoursIndex).toHaveBeenCalledWith(
@@ -58,11 +63,13 @@ describe("useHoursStore", () => {
         const state = useHoursStore.getState();
     
         // Verify derived state is stored correctly.
+        // https://jestjs.io/docs/expect#toequalvalue
         expect(state.hoursIndex).toEqual({
             2024: { Jan: { status: "open" } },
         });
     
         // Verify store is marked as initialized.
+        // https://jestjs.io/docs/expect#tobevalue
         expect(state.isInitialized).toBe(true);
     });
   

@@ -1,14 +1,18 @@
+// Test setup start.
 // Import Zustand store hook to directly access and manipulate state in tests.
 import { useInfoStore } from "@/app/(global)/store/useInfoStore";
 
 // Import API function that will be mocked to isolate store logic from real network calls.
 import { saveInformation as saveInformationApi } from "@/lib/api/information";
 
+// https://jestjs.io/docs/mock-functions#mock-property.
 // Mock API module to prevent real HTTP calls and allow assertion of interactions.
 jest.mock("@/lib/api/information", () => ({
   saveInformation: jest.fn(),
 }));
+// Test setup end.
 
+// Test suite for the information store logic.
 describe("useInfoStore", () => {
 
   // Baseline state used to reset the store before each test.
@@ -50,7 +54,7 @@ describe("useInfoStore", () => {
   beforeEach(() => {
     sessionStorage.clear();               // Clear persisted state between tests.
     jest.clearAllMocks();                 // Reset all mock call history and implementations.
-    useInfoStore.setState(initialState);  // Reset Zustand store state.
+    useInfoStore.setState(initialState);  // Manually reset Zustand store state.
   });
 
   // Test 1; initialize:
@@ -62,6 +66,9 @@ describe("useInfoStore", () => {
     // First initialization should populate state and mark store as initialized.
     useInfoStore.getState().initialize(input);
 
+    // https://jestjs.io/docs/expect#expect
+    // https://jestjs.io/docs/expect#toequalvalue
+    // https://jestjs.io/docs/expect#tobevalue
     expect(useInfoStore.getState().information).toEqual(input);
     expect(useInfoStore.getState().isInitialized).toBe(true);
 

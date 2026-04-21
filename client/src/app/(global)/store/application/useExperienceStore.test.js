@@ -1,9 +1,11 @@
+// Test setup start.
 // Import Zustand store hook to directly access and manipulate state in tests.
 import { useExperienceStore } from "@/app/(global)/store/application/useExperienceStore";
 
 // Import API function that will be mocked to isolate store logic from real network calls.
 import { saveExperience as saveExperienceApi } from "@/lib/api/application";
 
+// https://jestjs.io/docs/mock-functions#mock-property.
 // Mock API module to prevent real HTTP calls and allow assertion of interactions.
 jest.mock("@/lib/api/application", () => ({
   saveExperience: jest.fn(),
@@ -13,6 +15,7 @@ jest.mock("@/lib/api/application", () => ({
 jest.mock("uuidv7", () => ({
   uuidv7: jest.fn(() => "mock-uuid"),
 }));
+// Test setup end.
 
 // Test suite for the experience store logic.
 describe("useExperienceStore", () => {
@@ -26,7 +29,7 @@ describe("useExperienceStore", () => {
         experienceCompany: "",
         experienceStartDate: "",
         experienceEndDate: "",
-        experienceTasks: "DET HER ER OVERFLØDIGT", //???
+        experienceTasks: "DET HER ER OVERFLØDIGT",  //???
         description: "",
       },
     ],
@@ -38,7 +41,7 @@ describe("useExperienceStore", () => {
   beforeEach(() => {
     sessionStorage.clear();                     // Clear persisted state between tests.
     jest.clearAllMocks();                       // Reset all mock call history and implementations.
-    useExperienceStore.setState(initialState);  // Reset Zustand store state.
+    useExperienceStore.setState(initialState);  // Manually reset Zustand store state.
   });
 
   // Test 1; initialize:
@@ -50,9 +53,12 @@ describe("useExperienceStore", () => {
     // First initialization should populate state and mark store as initialized.
     useExperienceStore.getState().initialize(input);
 
+    // https://jestjs.io/docs/expect#expect
+    // https://jestjs.io/docs/expect#toequalvalue
     expect(useExperienceStore.getState().experiences)
       .toEqual(input);
 
+    // https://jestjs.io/docs/expect#tobevalue
     expect(useExperienceStore.getState().isInitialized)
       .toBe(true);
 

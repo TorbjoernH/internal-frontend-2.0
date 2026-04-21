@@ -1,13 +1,16 @@
+// Test setup start.
 // Import Zustand store hook to directly access and manipulate state in tests.
 import { useSkillStore } from "@/app/(global)/store/useSkillStore";
 
 // Import API function that will be mocked to isolate store logic from real network calls.
 import { saveSkills as saveSkillsApi } from "@/lib/api/skills";
 
+// https://jestjs.io/docs/mock-functions#mock-property.
 // Mock API module to prevent real HTTP calls and allow assertion of interactions.
 jest.mock("@/lib/api/skills", () => ({
     saveSkills: jest.fn(),
 }));
+// Test setup end.
 
 // Test suite for the skill store logic.
 describe("useSkillStore", () => {
@@ -34,6 +37,9 @@ describe("useSkillStore", () => {
         // First initialization should populate state and mark store as initialized.
         useSkillStore.getState().initialize(skills);
 
+        // https://jestjs.io/docs/expect#expect
+        // https://jestjs.io/docs/expect#toequalvalue
+        // https://jestjs.io/docs/expect#tobevalue
         expect(useSkillStore.getState().activeSkills).toEqual(skills);
         expect(useSkillStore.getState().isInitialized).toBe(true);
 

@@ -1,9 +1,11 @@
+// Test setup start.
 // Import Zustand store hook to directly access and manipulate state in tests.
 import { useEducationStore } from "@/app/(global)/store/application/useEducationStore";
 
 // Import API function that will be mocked to isolate store logic from real network calls.
 import { saveEducation as saveEducationApi } from "@/lib/api/application";
 
+// https://jestjs.io/docs/mock-functions#mock-property.
 // Mock API module to prevent real HTTP calls and allow assertion of interactions.
 jest.mock("@/lib/api/application", () => ({
   saveEducation: jest.fn(),
@@ -13,6 +15,7 @@ jest.mock("@/lib/api/application", () => ({
 jest.mock("uuidv7", () => ({
   uuidv7: jest.fn(() => "mock-uuid"),
 }));
+// Test setup end.
 
 // Test suite for the education store logic.
 describe("useEducationStore", () => {
@@ -40,7 +43,7 @@ describe("useEducationStore", () => {
   beforeEach(() => {
     sessionStorage.clear();                   // Clear persisted state between tests.
     jest.clearAllMocks();                     // Reset all mock call history and implementations.
-    useEducationStore.setState(initialState); // Reset Zustand store state.
+    useEducationStore.setState(initialState); // Manually reset Zustand store state.
   });
 
   // Test 1; initialize:
@@ -55,6 +58,9 @@ describe("useEducationStore", () => {
     // First initialization should populate state and mark store as initialized.
     useEducationStore.getState().initialize(input);
 
+    // https://jestjs.io/docs/expect#expect
+    // https://jestjs.io/docs/expect#toequalvalue
+    // https://jestjs.io/docs/expect#tobevalue
     expect(useEducationStore.getState().educations).toEqual(input);
     expect(useEducationStore.getState().isInitialized).toBe(true);
 

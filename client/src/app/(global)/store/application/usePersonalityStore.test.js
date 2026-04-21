@@ -1,13 +1,16 @@
+// Test setup start.
 // Import Zustand store hook to directly access and manipulate state in tests.
 import { usePersonalityStore } from "@/app/(global)/store/application/usePersonalityStore";
 
 // Import API function that will be mocked to isolate store logic from real network calls.
 import { savePersonality as savePersonalityApi } from "@/lib/api/application";
 
+// https://jestjs.io/docs/mock-functions#mock-property.
 // Mock API module to prevent real HTTP calls and allow assertion of interactions.
 jest.mock("@/lib/api/application", () => ({
   savePersonality: jest.fn(),
 }));
+// Test setup end.
 
 // Test suite for the personality store logic.
 describe("usePersonalityStore", () => {
@@ -41,9 +44,12 @@ describe("usePersonalityStore", () => {
     // First initialization should populate state and mark store as initialized.
     usePersonalityStore.getState().initialize(input);
 
+    // https://jestjs.io/docs/expect#expect
+    // https://jestjs.io/docs/expect#toequalvalue
     expect(usePersonalityStore.getState().personality)
       .toEqual(input);
 
+    // https://jestjs.io/docs/expect#tobevalue
     expect(usePersonalityStore.getState().isInitialized)
       .toBe(true);
 
