@@ -1,20 +1,10 @@
-// 🧪 Jest: import the store you want to test
+// Import Zustand store hook to directly access and manipulate state in tests.
 import { useApplicationStore } from "@/app/(global)/store/application/useApplicationStore";
 
-// 🧪 Jest: import the API function so we can mock it
+// Import the API function that will be mocked to isolate store logic from real network calls.
 import { saveApplication as saveApplicationApi } from "@/lib/api/application";
 
-// 🧪 Jest: mock uuid
-jest.mock("uuid", () => ({
-  v4: jest.fn(() => "mock-uuid"),
-}));
-
-// 🧪 Jest: mock uuidv7
-jest.mock("uuidv7", () => ({
-  uuidv7: jest.fn(() => "mock-uuidv7"),
-}));
-
-// 🧪 Jest: mock the entire API module
+// Mock the API module to prevent real HTTP calls and allow assertion of interactions.
 jest.mock("@/lib/api/application", () => ({
   saveApplication: jest.fn(),
   saveEducation: jest.fn(),
@@ -22,10 +12,18 @@ jest.mock("@/lib/api/application", () => ({
   savePersonality: jest.fn(),
 }));
 
-// 🧪 Jest: group tests
+// Mock uuid generators to avoid ESM/runtime issues and ensure deterministic IDs in tests.
+jest.mock("uuid", () => ({
+  v4: jest.fn(() => "mock-uuid"),
+}));
+jest.mock("uuidv7", () => ({
+  uuidv7: jest.fn(() => "mock-uuidv7"),
+}));
+
+// Test suite for the application store logic.
 describe("useApplicationStore", () => {
   
-  // 🧪 Jest: reusable initial state
+  // Baseline state used to reset the store before each test.
   const initialState = {
     application: {
       motivatedApplication: "",
@@ -36,24 +34,22 @@ describe("useApplicationStore", () => {
     unsaved: false,
   };
 
-  // 🧪 Jest: runs before each test
+  // Ensure each test runs in isolation with a clean store and no leftover mocks.
   beforeEach(() => {
-    sessionStorage.clear();             // reset persisted storage
-    jest.clearAllMocks();               // reset mocks
-
-    // reset Zustand store manually
-    useApplicationStore.setState(initialState);
+    sessionStorage.clear();                     // Clear persisted state between tests.
+    jest.clearAllMocks();                       // Reset all mock call history and implementations.
+    useApplicationStore.setState(initialState); // Manually reset Zustand store state.
   });
 
-  // 🧪 TEST 1: initialize
+  // Test 1; Initialize:
   test("initialize sets application only once", () => {
     const inputApplication = {
-      motivatedApplication: "I am motivated",
+      motivatedApplication: "I am motivated, I think",
       status: "draft",
       linkedInLink: "https://linkedin.com/in/test",
     };
 
-    // first call
+    // First initialization should populate state and mark store as initialized.
     useApplicationStore.getState().initialize(inputApplication);
 
     expect(useApplicationStore.getState().application)
@@ -62,7 +58,7 @@ describe("useApplicationStore", () => {
     expect(useApplicationStore.getState().isInitialized)
       .toBe(true);
 
-    // second call (should do nothing)
+    // Second initialization attempt should be ignored to prevent overwriting existing state.
     const newApplication = {
       motivatedApplication: "Changed",
       status: "final",
@@ -71,18 +67,21 @@ describe("useApplicationStore", () => {
 
     useApplicationStore.getState().initialize(newApplication);
 
+    // State should remain unchanged after second call.
     expect(useApplicationStore.getState().application)
       .toEqual(inputApplication); // unchanged
   });
 
-  // 🧪 TEST 2: updateApplication
+  // Test 2; updateApplication:
   test("updateApplication updates field and sets unsaved", () => {
+    // Update a specific field in the application slice.
     useApplicationStore.getState().updateApplication(
       "status",
       "submitted",
       "application"
     );
 
+    // Verify the field was updated correctly.
     expect(useApplicationStore.getState().application.status)
       .toBe("submitted");
 
@@ -90,37 +89,37 @@ describe("useApplicationStore", () => {
       .toBe(true);
   });
 
-  // 🧪 TEST 3: saveApplication
+  // Test 3: saveApplication:
   test("saveApplication calls API and resets unsaved", async () => {
-    // prepare state
+    // Prepare store with data and mark it as having unsaved changes.
     useApplicationStore.setState({
       application: {
-        motivatedApplication: "Hello",
+        motivatedApplication: "Hello world",
         status: "draft",
         linkedInLink: "https://linkedin.com/in/test",
       },
       unsaved: true,
     });
 
-    // mock resolved API call
+    // Mock successful API response.
     saveApplicationApi.mockResolvedValueOnce(undefined);
 
-    // call store action
+    // Trigger save action.
     await useApplicationStore
       .getState()
       .saveApplication("student-123");
 
-    // assert API call
+    // Verify API was called with expected payload.
     expect(saveApplicationApi).toHaveBeenCalledWith(
       "student-123",
       {
-        motivatedApplication: "Hello",
+        motivatedApplication: "Hello world",
         status: "draft",
         linkedInLink: "https://linkedin.com/in/test",
       }
     );
 
-    // assert state update
+    // Verify unsaved flag is reset after successful save.
     expect(useApplicationStore.getState().unsaved)
       .toBe(false);
   });

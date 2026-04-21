@@ -1,86 +1,94 @@
-// 🧪 Jest: import store
+// Import Zustand store hook to access and manipulate state directly in tests.
 import { useStudentStore } from "@/app/(global)/store/useStudentStore";
 
-// 🧪 Jest: import API
+// Import API function to be mocked to isolate store logic from real network calls.
 import { removeStudent as removeStudentApi } from "@/lib/api/student";
 
-// 🧪 Jest: mock API
+// Mock API module to prevent real HTTP calls and allow interaction assertions.
 jest.mock("@/lib/api/student", () => ({
-  removeStudent: jest.fn(),
+    removeStudent: jest.fn(),
 }));
 
 describe("useStudentStore", () => {
-
-  const initialState = {
-    studentNumber: null,
-    studentId: null,
-    studentName: "",
-    student: {},
-    isInitialized: false,
-  };
-
-  beforeEach(() => {
-    sessionStorage.clear();
-    jest.clearAllMocks();
-
-    useStudentStore.setState(initialState);
-  });
-
-  // 🧪 TEST 1: initialize
-  test("initialize sets student data once", () => {
-    const input = {
-      id: "123",
-      studentNumber: "s123",
-      firstName: "John",
+    // Baseline state used to reset the store before each test.
+    const initialState = {
+        studentNumber: null,
+        studentId: null,
+        studentName: "",
+        student: {},
+        isInitialized: false,
     };
 
-    useStudentStore.getState().initialize(input);
-
-    const state = useStudentStore.getState();
-
-    expect(state.studentId).toBe("123");
-    expect(state.studentNumber).toBe("s123");
-    expect(state.studentName).toBe("John");
-    expect(state.student).toEqual(input);
-    expect(state.isInitialized).toBe(true);
-
-    // second call should do nothing
-    useStudentStore.getState().initialize({ id: "999" });
-
-    expect(useStudentStore.getState().studentId).toBe("123");
-  });
-
-  // 🧪 TEST 2: removeStudent when user CONFIRMS
-  test("removeStudent calls API when confirmed", async () => {
-    // mock confirm → user clicks OK
-    window.confirm = jest.fn(() => true);
-
-    useStudentStore.setState({
-      studentId: "student-123",
+    // Ensure each test runs in isolation with clean state and mocks.
+    beforeEach(() => {
+        sessionStorage.clear();                 // Clear persisted state between tests.
+        jest.clearAllMocks();                   // Reset all mock call history.
+        useStudentStore.setState(initialState); // Reset Zustand store state.
     });
 
-    removeStudentApi.mockResolvedValueOnce(undefined);
+    // Test 1; initialize:
+    test("initialize sets student data once", () => {
+        const input = {
+            id: "123",
+            studentNumber: "s123",
+            firstName: "John",
+        };
 
-    await useStudentStore.getState().removeStudent();
+      // First initialization populates derived state fields and marks store as initialized.
+      useStudentStore.getState().initialize(input);
 
-    expect(window.confirm).toHaveBeenCalled();
+      const state = useStudentStore.getState();
 
-    expect(removeStudentApi).toHaveBeenCalledWith("student-123");
-  });
+      expect(state.studentId).toBe("123");
+      expect(state.studentNumber).toBe("s123");
+      expect(state.studentName).toBe("John");
+      expect(state.student).toEqual(input);
+      expect(state.isInitialized).toBe(true);
 
-  // 🧪 TEST 3: removeStudent when user CANCELS
-  test("removeStudent does NOT call API when cancelled", async () => {
-    // mock confirm → user clicks Cancel
-    window.confirm = jest.fn(() => false);
+      // Second initialization attempt should be ignored to prevent overwriting existing data.
+      useStudentStore.getState().initialize({ id: "999" });
 
-    useStudentStore.setState({
-      studentId: "student-123",
+      expect(useStudentStore.getState().studentId).toBe("123");
     });
 
-    await useStudentStore.getState().removeStudent();
+    // Test 2; removeStudent when user CONFIRMS:
+    test("removeStudent calls API when confirmed", async () => {
+        // Mock confirm dialog → simulate user clicking "OK".
+        window.confirm = jest.fn(() => true);
+    
+        useStudentStore.setState({
+            studentId: "student-123",
+        });
+    
+        // Mock successful API response.
+        removeStudentApi.mockResolvedValueOnce(undefined);
+    
+        // Trigger removal action.
+        await useStudentStore.getState().removeStudent();
+    
+        // Verify user confirmation was requested.
+        expect(window.confirm).toHaveBeenCalled();
+    
+        // Verify API was called with correct student ID.
+        expect(removeStudentApi).toHaveBeenCalledWith("student-123");
+    });
 
-    expect(window.confirm).toHaveBeenCalled();
-
-    expect(removeStudentApi).not.toHaveBeenCalled();
-  });
+    // Test 3; removeStudent when user CANCELS:
+    test("removeStudent does NOT call API when cancelled", async () => {
+        // Mock confirm dialog → simulate user clicking "Cancel".
+        window.confirm = jest.fn(() => false);
+        
+        useStudentStore.setState({
+            studentId: "student-123",
+        });
+      
+        // Trigger removal action.
+        await useStudentStore.getState().removeStudent();
+      
+        // Verify confirmation dialog was shown.
+        expect(window.confirm).toHaveBeenCalled();
+      
+        // Verify API is NOT called when user cancels.
+        expect(removeStudentApi).not.toHaveBeenCalled();
+    });
 });

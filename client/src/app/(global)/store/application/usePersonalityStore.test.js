@@ -1,16 +1,18 @@
-// 🧪 Jest: import store
+// Import Zustand store hook to directly access and manipulate state in tests.
 import { usePersonalityStore } from "@/app/(global)/store/application/usePersonalityStore";
 
-// 🧪 Jest: import API for mocking
+// Import API function that will be mocked to isolate store logic from real network calls.
 import { savePersonality as savePersonalityApi } from "@/lib/api/application";
 
-// 🧪 Jest: mock API
+// Mock API module to prevent real HTTP calls and allow assertion of interactions.
 jest.mock("@/lib/api/application", () => ({
   savePersonality: jest.fn(),
 }));
 
+// Test suite for the personality store logic.
 describe("usePersonalityStore", () => {
 
+  // Baseline state used to reset the store before each test.
   const initialState = {
     personality: {
       workPlaceOffer: "",
@@ -21,14 +23,14 @@ describe("usePersonalityStore", () => {
     isInitialized: false,
   };
 
+  // Ensure each test runs in isolation with a clean store and no leftover mocks.
   beforeEach(() => {
-    sessionStorage.clear();
-    jest.clearAllMocks();
-
-    usePersonalityStore.setState(initialState);
+    sessionStorage.clear();                     // Clear persisted state between tests.
+    jest.clearAllMocks();                       // Reset all mock call history and implementations.
+    usePersonalityStore.setState(initialState); // Manually reset Zustand store state.
   });
 
-  // 🧪 TEST 1: initialize
+  // Test 1; initialize:
   test("initialize sets personality only once", () => {
     const input = {
       workPlaceOffer: "Remote",
@@ -36,6 +38,7 @@ describe("usePersonalityStore", () => {
       additionalInfo: "None",
     };
 
+    // First initialization should populate state and mark store as initialized.
     usePersonalityStore.getState().initialize(input);
 
     expect(usePersonalityStore.getState().personality)
@@ -44,34 +47,39 @@ describe("usePersonalityStore", () => {
     expect(usePersonalityStore.getState().isInitialized)
       .toBe(true);
 
-    // second call should do nothing
+    // Second initialization should be ignored to prevent overwriting existing state.
     const newInput = {
       workPlaceOffer: "Office",
     };
 
     usePersonalityStore.getState().initialize(newInput);
 
+    // State should remain unchanged after second call.
     expect(usePersonalityStore.getState().personality)
       .toEqual(input);
   });
 
-  // 🧪 TEST 2: updatePersonality
+  // Test 2; updatePersonality:
   test("updatePersonality updates field and sets unsaved", () => {
+    // Update a specific field in the personality slice.
     usePersonalityStore
       .getState()
       .updatePersonality("workPreference", "Remote");
 
     const state = usePersonalityStore.getState();
 
+    // Verify the field was updated correctly.
     expect(state.personality.workPreference)
       .toBe("Remote");
 
+    // Verify that the store is marked as having unsaved changes.
     expect(state.unsaved)
       .toBe(true);
   });
 
-  // 🧪 TEST 3: savePersonality
+  // Test 3; savePersonality:
   test("savePersonality calls API and resets unsaved", async () => {
+    // Prepare store with data and mark it as having unsaved changes.
     usePersonalityStore.setState({
       personality: {
         workPlaceOffer: "Remote",
@@ -81,12 +89,15 @@ describe("usePersonalityStore", () => {
       unsaved: true,
     });
 
+    // Mock successful API response.
     savePersonalityApi.mockResolvedValueOnce(undefined);
 
+    // Trigger save action.
     await usePersonalityStore
       .getState()
       .savePersonality("student-123");
 
+    // Verify API was called with expected payload.
     expect(savePersonalityApi).toHaveBeenCalledWith(
       "student-123",
       {
@@ -96,6 +107,7 @@ describe("usePersonalityStore", () => {
       }
     );
 
+    // Verify unsaved flag is reset after successful save.
     expect(usePersonalityStore.getState().unsaved)
       .toBe(false);
   });
