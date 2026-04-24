@@ -162,3 +162,5 @@ describe("useEducationStore", () => {
       .toBe(false);
   });
 });
+
+// NOTE: If you want to execute these tests you will need to delete the return function under: client\src\app\student\[id]\(pages)\application\ApplicationMenuItems.jsx and client\src\app\(global)\store\MainMenuItems.jsx, all to ensure a functional test inviroment.
