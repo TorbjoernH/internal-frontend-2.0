@@ -9,19 +9,20 @@ const Levels = [
 ];
 
 
-const Skill = ({skillId, label, rating, selected, tags = []}) => {
+const Skill = ({skillId, label, rating, selected, tags = [], category}) => {
     const [skillRating, setSkillRating] = useState(rating?.toString() || "1");
     
     const addSkill = useSkillStore((state) => state.addSkill);
     const removeSkill = useSkillStore((state) => state.removeSkill);
-    
+
+
 
     function ApplySkill() {
         addSkill({skillId, label, rating: Number(skillRating), tags: tags, skillGroup: 1});
     }
 
     function RemoveSkill() {
-        removeSkill(skillId);
+        removeSkill(label);
     }
 
     function handleChange(e){

@@ -53,7 +53,7 @@ export function buildHoursIndex(workHours, monthIndex) {
                 day,
                 hours: entry.hours,
                 minutes: entry.minutes,
-                notes: entry.notes,
+                note: entry.note,
                 date: entry.date,
             });
     });

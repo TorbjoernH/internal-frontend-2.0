@@ -7,5 +7,5 @@ export const SkillCategories = [
 export const DanishSkillCategoryTitles = [
     "Personlige & Generelle", "Økonomi, Regnskab & Finans", "Programmer & Værktøjer", 
     "Digitalisering & AI", "Marketing & Forretningsudvikling", "Ledelse, Organisation, & HR", 
-    "Supply Chain, Drift, & Bæredygtighed", "Sproglige kompetencer"
+    "Supply Chain, Drift, & Bæredygtighed", "Sproglige"
 ]

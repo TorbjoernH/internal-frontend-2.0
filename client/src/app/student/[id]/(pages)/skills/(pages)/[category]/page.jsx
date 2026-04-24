@@ -13,18 +13,15 @@ export default async function SkillCategory ({params}) {
     const mainMenuItems = getMainMenuItems(id);
     const sideMenuItems = getSkillMenuItems(id);
 
-    const sampleSkills = [];
-    const savedSkills = []; // Update when database connection has been implemented
     const skills = SampleSkills.filter((skill) => skill.tags.includes(category));
     return (
         <main>
             <StudentNavigationBar categories={mainMenuItems}/>
             <SkillListWrapper 
                 sideMenuItems={sideMenuItems} 
-                savedSkills={savedSkills} 
-                suggestedSkills={sampleSkills} 
+                suggestedSkills={skills} 
                 userId={id} 
-                addSkill={false}
+                addSkill={true}
                 category={category}
             />
             {/* <SkillList category={skills} selected={true}/> */}

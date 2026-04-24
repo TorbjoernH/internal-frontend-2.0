@@ -1,14 +1,14 @@
 import { SkillCategories } from "./SkillCategories";
 import { DanishSkillCategoryTitles } from "./SkillCategories";
-import { uuidv7 } from "uuidv7";
+
 
 
 class Skill {
-    constructor(label, rating, tags) {
-        this.id = uuidv7();
+    constructor(label, rating, tags, skillGroup) {
         this.label = label;
         this.rating = rating;
         this.tags = tags;
+        this.skillGroup = skillGroup
     }
 }
 
@@ -20,6 +20,7 @@ SkillCategories.forEach((category, index) => {
             label: `${DanishSkillCategoryTitles[index]} ${i}`,
             rating: 3,
             tags: [category],
+            skillGroup: category
         });
     }
 

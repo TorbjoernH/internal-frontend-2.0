@@ -9,6 +9,8 @@ export const useSkillStore = create(
                 suggestedSkills: [],
                 unsaved: false,
                 isInitialized: false,
+                searchQuery: "",
+                tagOptions: [],
 
                 initialize: (savedSkills) => {
                     
@@ -32,11 +34,10 @@ export const useSkillStore = create(
                     }));
                 },
                 
-                
-                removeSkill: (id) => {
-                    console.log(id);
+                // Should be changed to use id properly skills are properly implemented in the backend
+                removeSkill: (label) => {
                     set((state) => ({
-                        activeSkills: state.activeSkills.filter((s) => s.id !== id),
+                        activeSkills: state.activeSkills.filter((s) => s.label !== label),
                         unsaved: true,
                     }));
                 },
@@ -52,8 +53,9 @@ export const useSkillStore = create(
                     })
                 },
                 
-
                 setUnsaved: (value) => set({ unsaved: value}),
+            
+                setSearchQuery: (query) => set({ searchQuery: query})
             }),
             {
                 name: `skill-session`,

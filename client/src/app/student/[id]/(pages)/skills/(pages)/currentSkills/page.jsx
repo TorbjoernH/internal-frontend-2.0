@@ -9,16 +9,16 @@ import { SampleSkills } from "../../SampleSkills";
 
 
 
-export default async function AddSkill ({params}) {
+export default async function CurrentSkills ({params}) {
     const { id } = await params;
     const mainMenuItems = getMainMenuItems(id);
     const sideMenuItems = getSkillMenuItems(id);
     const savedSkills = []; // Update when database connection has been implemented
-    const sampleSkills = SampleSkills.filter((s) => !findAppliedSkill(s, savedSkills));
+    const sampleSkills = SampleSkills.filter((s) => findAppliedSkill(s, savedSkills));
     
     function findAppliedSkill(skill, targetList) {
         for (const s of targetList) {
-            if (skill.label === s.label)
+            if (skill.id === s.id)
                 return true;
         }
     }
@@ -26,7 +26,7 @@ export default async function AddSkill ({params}) {
     return (
         <main>
             <StudentNavigationBar categories={mainMenuItems}/>
-            <SkillListWrapper sideMenuItems={sideMenuItems} savedSkills={savedSkills} suggestedSkills={sampleSkills} userId={id} addSkill={true}/>
+            <SkillListWrapper sideMenuItems={sideMenuItems} savedSkills={savedSkills} suggestedSkills={sampleSkills} userId={id} addSkill={false}/>
         </main>
     )
 }
