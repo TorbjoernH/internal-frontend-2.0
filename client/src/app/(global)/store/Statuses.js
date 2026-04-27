@@ -1,16 +1,16 @@
 export const StudentStatus = [
-    "Ansøgt",
-    "Afvist",
+    "Tilmeldt",
+    "Screenet",
+    "Matchet",
     "Samtale",
-    "Optaget",
-    "Underovervejelse",
-    "Ansat",
-    "Flereansættelser",
+    "Ansættelse",
+    "Aktiv",
+    "Inaktiv",
 ]
 
 export const SalaryStatus = [
     "Ingen",
     "Igangværende",
-    "Betalt",
-    "Udregnet"
+    "Beregnet",
+    "Udbetalt"
 ]
