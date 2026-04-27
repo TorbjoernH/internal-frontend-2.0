@@ -1,47 +1,41 @@
-// THIS IS UNUSED, BODY IS CREATED IN THE page.js
+"use client"
 
+import { useState } from "react";
 import StudentRow from "./StudentRow";
-import { SampleStudents } from "../(global)/store/SampleStudents";
+import { fetchAllStudents } from "@/lib/api/student";
 
-const StudentBody = () => {
-    const sampleStudents = SampleStudents;
-   
-    return ( 
-        <div className="bg-offblack-secondary grid w-full justify-self-center p-1rem gap-0.5rem">
-        <div className="grid grid-cols-[4fr_1fr_1fr] gap-x-0.5rem">
-          <input
-            type="search"
-            placeholder="SØG EFTER STUDERENDE"
-            className="bg-white bord"
-          />
-          <select className="bg-white bord">
-            <option>STATUS</option>
-            <option>STATUS LØN</option>
-          </select>
-          <button className="bg-white hover:bg-offwhite-primary hover:cursor-pointer">
-            +
-          </button>
-        </div>
+const StudentBody = ({students}) => {
 
-        <div className="grid grid-cols-[1fr_7fr_2fr_2fr] gap-x-0.5rem">
+  const [status, setStatus] = useState("status");
+  
+  
+
+
+  return ( 
+      <div className="bg-offblack-secondary grid w-full justify-self-center gap-0.5rem">
+
+        <div className="grid grid-cols-[1fr_7fr_3fr] gap-x-0.5rem w-full">
           <h4 className="bg-white p-0.5rem">ID</h4>
           <h4 className="bg-white p-0.5rem">NAVN</h4>
-          <h4 className="bg-white p-0.5rem">STATUS</h4>
-          <h4 className="bg-white p-0.5rem">STATUS LØN</h4>
+          <select className="bg-white bord" value={status} onChange={(e) => {setStatus(e.target.value)}}>
+            <option value="status">STATUS</option>
+            <option value="salary">STATUS LØN</option>
+          </select>
         </div>
 
-        {sampleStudent.map((student) => (
+        {students.map((student) => (
           <StudentRow
             key={student.id}
             id={student.id}
-            number={student.number}
-            name={student.name}
+            number={student.studentNumber}
+            name={`${student.firstName} ${student.lastName}`}
+            foo={status}
             status={student.status}
             salaryStatus={student.salaryStatus}
           />
         ))}
       </div>
-    );
+  );
 }
 
 export default StudentBody;

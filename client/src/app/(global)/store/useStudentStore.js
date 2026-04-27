@@ -8,6 +8,8 @@ export const useStudentStore = create(
             studentNumber: null,
             studentId: null,
             studentName: "",
+            studentStatus: "",
+            studentSalaryStatus: "",
             student: {},
             isInitialized: false,
             
@@ -18,6 +20,8 @@ export const useStudentStore = create(
                     studentNumber: inputStudent.studentNumber,
                     studentId: inputStudent.id,
                     studentName: inputStudent.firstName,
+                    studentStatus: inputStudent.status,
+                    studentSalaryStatus: inputStudent.salaryStatus,
                     student: inputStudent,
                     isInitialized: true
                 })
@@ -28,7 +32,13 @@ export const useStudentStore = create(
                 if (removeWindow) {
                     await removeStudent(get().studentId);
                 }
-            }
+            },
+
+            updateStatus: (value) => {
+                set({
+                    studentStatus: value
+                })
+            },
             
         }),
         {

@@ -73,16 +73,13 @@ export default function HomeControls() {
 
     return (
         <>
-            <div className="grid grid-cols-[4fr_1fr_1fr] gap-x-0.5rem">
+            <div className="grid grid-cols-[7fr_1fr] gap-x-0.5rem">
                 <input
                     type="search"
                     placeholder="SØG EFTER STUDERENDE"
                     className="bg-white bord"
                 />
-                <select className="bg-white bord">
-                    <option>STATUS</option>
-                    <option>STATUS LØN</option>
-                </select>
+                
                 <button 
                     className="bg-white hover:bg-offwhite-primary hover:cursor-pointer"
                     onClick={() => setOpen(true)}
