@@ -11,16 +11,16 @@ const StudentStatusSelect = () => {
 
 
     function handleChange(e) {
-        const confirmDelete = window.confirm("Er du sikker");
+        const confirmDelete = window.confirm("Er du sikker på at du vil ændre statussen til " + statuses[Number(e.target.value)] + "?");
         if (confirmDelete) {
-            updateStatus(e.target.value)
+            updateStatus(Number(e.target.value));
         }
     }
 
     return (
         <div className="mt-[50px]">
-            <p>Status:</p>
-            <select value={currentStatus} onChange={handleChange} className="text-h6size border-3 rounded-sm w-full" >
+            <p className="text-textlightblack text-h6size">Status:</p>
+            <select value={currentStatus} onChange={handleChange} className="text-h6size border-3 rounded-sm w-full border-textlightblack text-textlightblack hover:border-offblack-secondary hover:text-offblack-secondary" >
                 {statuses.map((s, index) => (<option key={s} value={index}>{s}</option>))}
             </select>
         </div>

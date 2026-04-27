@@ -6,7 +6,7 @@ import { fetchAllStudents } from "@/lib/api/student";
 
 const StudentBody = ({students}) => {
 
-  const [status, setStatus] = useState();
+  const [status, setStatus] = useState("status");
   
   
 
