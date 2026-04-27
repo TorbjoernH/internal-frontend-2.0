@@ -3,8 +3,9 @@
 import Link from "next/link";
 import SaveButton from "./SaveButton";
 import { usePathname } from "next/navigation";
+import StudentStatusSelect from "./StudentStatus";
 
-const StudentNavigationBar = ({ categories , sidebar = false, showButton = true, onClick, type, saved}) => {
+const StudentNavigationBar = ({ categories, sidebar = false, showButton = true, onClick, type, saved}) => {
   
   const pathname = usePathname();
   
@@ -22,7 +23,13 @@ const StudentNavigationBar = ({ categories , sidebar = false, showButton = true,
       }
      )
     }
-    {(sidebar && showButton) && (<SaveButton saved={saved} onClick={onClick} type={type}/>)}
+    {(sidebar && showButton) && (
+      <>
+        <SaveButton saved={saved} onClick={onClick} type={type}/>
+        <StudentStatusSelect/>
+      </>
+      )
+    }
     
     </ul>
   );
