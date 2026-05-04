@@ -27,13 +27,24 @@ const StudentBody = ({students}) => {
       router.push(`?${query.toString()}`);
   }
 
+  function getSortIndicator(field) {
+    if (currentSort !== field) return "↕";
+    return currentOrder === "asc" ? "↑" : "↓";
+}
+
   return ( 
       <div className="bg-offblack-secondary grid w-full justify-self-center gap-0.5rem">
 
         <div className="grid grid-cols-[1fr_7fr_3fr] gap-x-0.5rem w-full">
-          <h4 className="bg-white p-0.5rem" onClick={() => handleSort("id")}>ID</h4>
-          <h4 className="bg-white p-0.5rem" onClick={() => handleSort("name")}>NAVN</h4>
-          <select className="bg-white bord" value={status} onChange={(e) => {setStatus(e.target.value)}}>
+          <h4 className="bg-white p-0.5rem hover:bg-textlightblack hover:cursor-pointer" onClick={() => handleSort("id")}>
+            ID
+            <span className="ml-0.5rem">{getSortIndicator("id")}</span>
+          </h4>
+          <h4 className="bg-white p-0.5rem hover:bg-textlightblack hover:cursor-pointer" onClick={() => handleSort("name")}>
+            NAVN
+            <span className="ml-0.5rem text-xs">{getSortIndicator("name")}</span>
+          </h4>
+          <select className="bg-white hover:bg-textlightblack hover:cursor-pointer" value={status} onChange={(e) => {setStatus(e.target.value)}}>
             <option value="status">STATUS</option>
             <option value="salary">STATUS LØN</option>
           </select>

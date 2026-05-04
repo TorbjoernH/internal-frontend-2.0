@@ -75,7 +75,11 @@ export default function HomeControls() {
         const query = new URLSearchParams(window.location.search);
 
         Object.entries(params).forEach(([key, value]) => {
-            query.set(key, value)
+            if (!value) {
+                query.delete(key);
+            } else {
+                query.set(key, value);
+            }
         });
 
         router.push(`?${query.toString()}`)
