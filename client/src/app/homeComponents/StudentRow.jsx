@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { StudentStatus, SalaryStatus } from "../(global)/store/Statuses";
 
-const StudentRow = ({id, number, name, foo, status, salaryStatus}) => {
+const StudentRow = ({id, number, name, statusType, status, salaryStatus}) => {
 
-  const insertBetterNameForVarHere = foo === "status" ? StudentStatus[status] : SalaryStatus[salaryStatus]
+  const displayStatus = statusType === "status" ? StudentStatus[status] : SalaryStatus[salaryStatus]
 
   return (
     <Link
@@ -13,7 +13,7 @@ const StudentRow = ({id, number, name, foo, status, salaryStatus}) => {
     >
       <h4 className="text-offwhite-primary p-0.5rem ">{number}</h4>
       <h4 className="text-offwhite-primary p-0.5rem">{name}</h4>
-      <h4 className="text-offwhite-primary p-0.5rem">{insertBetterNameForVarHere}</h4>
+      <h4 className="text-offwhite-primary p-0.5rem">{displayStatus}</h4>
     </Link>
   );
 };

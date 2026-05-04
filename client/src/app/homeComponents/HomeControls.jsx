@@ -9,6 +9,7 @@ import { useRouter } from "next/navigation";
 
 export default function HomeControls() {
     const router = useRouter();
+    
 
     const [open, setOpen] = useState(false);
     const [student, setStudent] =  useState({
@@ -70,6 +71,15 @@ export default function HomeControls() {
         router.refresh();
     }
 
+    function updateQuery(params) {
+        const query = new URLSearchParams(window.location.search);
+
+        Object.entries(params).forEach(([key, value]) => {
+            query.set(key, value)
+        });
+
+        router.push(`?${query.toString()}`)
+    }
 
     return (
         <>
@@ -78,6 +88,7 @@ export default function HomeControls() {
                     type="search"
                     placeholder="SØG EFTER STUDERENDE"
                     className="bg-white bord"
+                    onChange={(e) => updateQuery({ search: e.target.value })}
                 />
                 
                 <button 
