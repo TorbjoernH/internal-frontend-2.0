@@ -11,7 +11,8 @@ const InputField = ({
     value,
     onChange,
     checked,
-    multiple = false
+    multiple = false,
+    accept
 }) => {
 
     let boxSize = "";
@@ -34,10 +35,8 @@ const InputField = ({
         } else if (type === "file") {
             const filesArray = Array.from(e.target.files);
         
-            // Return array if multiple, otherwise single file
             inputValue = multiple ? filesArray : filesArray[0];
         
-            // Reset input so same file can be selected again
             e.target.value = null;
         
         } else {
@@ -59,7 +58,8 @@ const InputField = ({
                 value,
                 checked,
                 onChange: handleChange,
-                multiple
+                multiple,
+                accept
             })}
         </div>
     )
@@ -73,7 +73,8 @@ function renderInput({
     options,
     value,
     onChange,
-    multiple
+    multiple,
+    accept
 }) {
     switch (type) {
 
@@ -135,6 +136,7 @@ function renderInput({
                     id={id}
                     onChange={onChange}
                     multiple={multiple}
+                    accept={accept}
                 />
             )
 

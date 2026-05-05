@@ -2,21 +2,22 @@
 
 import InputField from "@/app/(global)/components/InputField";
 
-const DocumentUpload = ({ files, onAdd, title, inputId }) => {
-  const handleChange = (_, newFiles) => {
+const DocumentUpload = ({ files, onAdd, title, inputId, accept, multiple }) => {
+const handleChange = (_, newFiles) => {
     onAdd(Array.isArray(newFiles) ? newFiles : [newFiles]);
-  };
+};
 
-  return (
+return (
     <InputField
-      type="file"
-      id={inputId}
-      title={title}
-      multiple={true}
-      value={files}
-      onChange={handleChange}
+        type="file"
+        id={inputId}
+        title={title}
+        multiple={multiple}
+        value={files}
+        onChange={handleChange}
+        accept={accept}
     />
-  );
+);
 };
 
 export default DocumentUpload;

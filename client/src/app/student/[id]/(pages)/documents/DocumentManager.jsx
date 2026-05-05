@@ -4,12 +4,12 @@ import DocumentUpload from "./DocumentUpload";
 import DocumentList from "./DocumentList";
 import { useDocuments } from "./useDocuments";
 
-const DocumentManager = ({ title, inputId, onChange }) => {
+const DocumentManager = ({ title, inputId, accept, multiple = true, onChange }) => {
 const {
     files,
     addFiles,
     removeFile
-} = useDocuments(onChange);
+    } = useDocuments(onChange, multiple);
 
 return (
   <div className="flex flex-col gap-4">
@@ -18,6 +18,8 @@ return (
             onAdd={addFiles}
             title={title}
             inputId={inputId}
+            accept={accept}
+            multiple={multiple}
         />
 
         <DocumentList

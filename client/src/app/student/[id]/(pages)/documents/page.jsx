@@ -12,7 +12,22 @@ export default async function Documents({ params }) {
   return (
     <main>
       <StudentNavigationBar categories={mainMenuItems}/>
-      <DocumentManager title="Interview" inputId="interview-documents"/>
+      <DocumentManager
+        title="Interview"
+        inputId="interview-documents"
+        // .pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx for documents.
+        // Other possible umbrella terms used (officially called MIME types. Yes, really): 
+        // image/*, video/*, audio/, they're self-explanatory
+        accept=".pdf,.doc,.docx*"
+        multiple={false}
+      />
+
+      <DocumentManager
+        title="Transskribering"
+        inputId="transkription-documents"
+        accept=".pdf,.doc,.docx*"
+        multiple={true}
+      />
     </main>
   );
 }

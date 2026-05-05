@@ -1,7 +1,7 @@
 export const getDocumentsMenuItem = (id) => [
-    {name: "application", title: "Tilmeldelse", path: `#S1`},
-    {name: "generel", title: "Screening", path: `#S2`},
-    {name: "matching", title: "Matching", path: `#S3`}
+    {name: "interview", title: "Interview", path: `#S1`},
+    {name: "generalInfo", title: "Generel Information", path: `#S2`},
+    {name: "company", title: "Virksomheder", path: `#S3`}
 ]
 
 return getDocumentsMenuItem;

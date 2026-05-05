@@ -1,6 +1,8 @@
 "use client"
 
 import { useEffect, useState } from "react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faTrash } from "@fortawesome/free-solid-svg-icons";
 
 const DocumentList = ({ files, onRemove }) => {
 const [fileUrls, setFileUrls] = useState([]);
@@ -30,7 +32,7 @@ return (
             </a>
 
             <button onClick={() => onRemove(index)}>
-                Fjern
+                <FontAwesomeIcon icon={faTrash}/>
             </button>
 
         </li>

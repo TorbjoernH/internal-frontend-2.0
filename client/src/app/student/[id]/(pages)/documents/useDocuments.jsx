@@ -2,11 +2,14 @@
 
 import { useState } from "react";
 
-export const useDocuments = (onChange) => {
+export const useDocuments = (onChange, multiple = true) => {
 const [files, setFiles] = useState([]);
 
 const addFiles = (newFiles) => {
-    const updated = [...files, ...newFiles];
+    const updated = multiple
+        ? [...files, ...newFiles]
+        : newFiles.slice(0, 1);
+
     setFiles(updated);
     onChange?.(updated);
 };
