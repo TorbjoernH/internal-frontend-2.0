@@ -1,63 +1,100 @@
 "use client"
 
-const InputField = ({type, id, title, placeholder = "", size, options = [], otherCSS = "", value, onChange, checked}) => {
+const InputField = ({
+    type,
+    id,
+    title,
+    placeholder = "",
+    size,
+    options = [],
+    otherCSS = "",
+    value,
+    onChange,
+    checked,
+    multiple = false,
+    accept
+}) => {
+
     let boxSize = "";
     switch (size) {
-        case "xs":
-            boxSize = "md:col-span-1";
-            break;
-        case "s":
-            boxSize = "md:col-span-2";
-            break;
-        case "m":
-            boxSize = "md:col-span-3";
-            break;
-        case "l":
-            boxSize = "md:col-span-4";
-            break;
-        case "xl":
-            boxSize = "md:col-span-5";
-            break;
-        case "2xl":
-            boxSize = "md:col-span-8";
-            break;
-        default:
-            boxSize = "md:col-span-2";
-            break;
+        case "xs":  boxSize = "md:col-span-1"; break;
+        case "s":   boxSize = "md:col-span-2"; break;
+        case "m":   boxSize = "md:col-span-3"; break;
+        case "l":   boxSize = "md:col-span-4"; break;
+        case "xl":  boxSize = "md:col-span-5"; break;
+        case "2xl": boxSize = "md:col-span-8"; break;
+        default:    boxSize = "md:col-span-2"; break;
     }
 
     const handleChange = (e) => {
-        const inputValue = type === "checkbox" ? e.target.checked : e.target.value;
+    let inputValue;
+
+        if (type === "checkbox") {
+            inputValue = e.target.checked;
+        
+        } else if (type === "file") {
+            const filesArray = Array.from(e.target.files);
+        
+            inputValue = multiple ? filesArray : filesArray[0];
+        
+            e.target.value = null;
+        
+        } else {
+            inputValue = e.target.value;
+        }
+    
         onChange?.(id, inputValue);
-    }
+    };
 
     return (
         <div className={`flex flex-col ${boxSize} ${otherCSS}`}>
             <label htmlFor={id} className="font-bold">{title}</label>
-            { renderInput({type, id, placeholder, options, value, checked, onChange: handleChange} ) }
+
+            {renderInput({
+                type,
+                id,
+                placeholder,
+                options,
+                value,
+                checked,
+                onChange: handleChange,
+                multiple,
+                accept
+            })}
         </div>
     )
 }
 
 
-function renderInput({type, id, placeholder, options, value, onChange}) {
+function renderInput({
+    type,
+    id,
+    placeholder,
+    options,
+    value,
+    onChange,
+    multiple,
+    accept
+}) {
     switch (type) {
+
         case "textarea":
             return (
                 <textarea
-                    className={`input h-full`}
-                    placeholder={placeholder} 
+                    className="input h-full"
+                    placeholder={placeholder}
                     id={id}
                     value={value}
                     onChange={onChange}
                 />
             )
+
         case "select":
             return (
-                <select 
-                    className={`input`} 
-                    id={id} 
-                    value={value ?? ""} 
+                <select
+                    className="input"
+                    id={id}
+                    value={value ?? ""}
                     onChange={onChange}
                 >
                     <option value="">Vælg...</option>
@@ -76,29 +113,43 @@ function renderInput({type, id, placeholder, options, value, onChange}) {
                                 {option}
                             </option>
                         );
-                    })}        
+                    })}
                 </select>
             );
+
         case "checkbox":
             return (
                 <input
-                id={id}
-                className="input w-5 h-5 mt-2"
-                type="checkbox"
-                checked={value}
-                onChange={onChange}
+                    id={id}
+                    className="input w-5 h-5 mt-2"
+                    type="checkbox"
+                    checked={value}
+                    onChange={onChange}
                 />
             )
+
+        case "file":
+            return (
+                <input
+                    className="input"
+                    type="file"
+                    id={id}
+                    onChange={onChange}
+                    multiple={multiple}
+                    accept={accept}
+                />
+            )
+
         default:
             return (
-                <input 
-                className="input"
-                type={type} 
-                placeholder={placeholder} 
-                id={id}
-                value={value}
-                onChange={onChange}
-                />
+                <input
+                    className="input"
+                    type={type}
+                    placeholder={placeholder}
+                    id={id}
+                    value={value}
+                    onChange={onChange}
+                />      
             )
     }
 }
