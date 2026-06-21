@@ -6,4 +6,5 @@ export const getMainMenuItems = (id) => [
     { name: "documents", title: "Dokumenter", path: `/student/${id}/documents` }
 ]
 
+//This one here. Remember the ; in the above function.
 return getMainMenuItems;

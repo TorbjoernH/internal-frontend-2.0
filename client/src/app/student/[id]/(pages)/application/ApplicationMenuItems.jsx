@@ -5,4 +5,5 @@ export const getApplicationMenuItems = (id) => [
     {name: "personalityInfo", title: "Personligsinformationer", path: `/student/${id}/application/personalityInfo`}
 ]
 
+//This one here. Remember the ; in the above function.
 return getApplicationMenuItems;
